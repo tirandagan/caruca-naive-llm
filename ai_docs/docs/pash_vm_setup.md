@@ -9,11 +9,11 @@
 
 **Written 5 October 2026**, updated the same day with the verification results, and again on
 13 October 2026 when the per-command decision probe was solved (§3.3). Phase 0 of
-[`../tasks/012_pash_downstream_study.md`](../tasks/012_pash_downstream_study.md). PaSh is the
+[`../tasks/012_pash_downstream_study.md`](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/tasks/012_pash_downstream_study.md). PaSh is the
 compiler that rewrites a shell script so its pipelines run in parallel; the downstream study feeds
 it annotations from v1 and from v2 and checks what it does with them.
 
-This is the counterpart of [`caruca_v1 pipeline instructions.md`](caruca_v1%20pipeline%20instructions.md),
+This is the counterpart of [`caruca_v1 pipeline instructions.md`](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/docs/caruca_v1%20pipeline%20instructions.md),
 which covers v1's own pipeline. **Two separate virtual machines, on purpose** — see §2.
 
 ---

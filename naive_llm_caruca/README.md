@@ -76,7 +76,7 @@ linked in the table above, beside the `.excalidraw` source and the `.spec.json` 
 | Information flow | What the agent read or ran, and which of its output files each source fed | each run, `information_flow.png` |
 | Caruca's design vs the agent | Caruca's five jobs as the paper designs them, beside what the agent did for each | runs 4 to 9, `v1_design_vs_agent.png` |
 | Run 3 vs run 4 | The same command with and without web access | run 4, `run3_vs_run4.png` |
-| v2 system architecture (dated) | The September plan for the step-by-step rebuild, not the naive approach | [`001_…png`](../ai_docs/archive_2026-09_rebuild/diagrams/001_caruca_v2_system_architecture.png), [`002_…png`](../ai_docs/archive_2026-09_rebuild/diagrams/002_architecture_widescreen.png) |
+| v2 system architecture (dated) | The September plan for the step-by-step rebuild, not the naive approach | [`001_…png`](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/diagrams/001_caruca_v2_system_architecture.png), [`002_…png`](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/diagrams/002_architecture_widescreen.png) |
 
 ## 5. Tools and raw data
 
@@ -91,11 +91,11 @@ linked in the table above, beside the `.excalidraw` source and the `.spec.json` 
 
 | Document | Last changed | What it establishes |
 |---|---|---|
-| [E0: artifact pinning](../ai_docs/analysis/e0_artifact_pinning.md) | 2026-10-13 | 82.7% of Caruca's generated test lines are repeats; the paper's three divergence claims checked |
-| [What Caruca is for, and the grep case](../ai_docs/analysis/caruca_purpose_grep_case.md) | 2026-10-13 | Caruca's purpose (Greenberg); `grep`'s three pattern forms, one held by all of Caruca's grammars |
+| [E0: artifact pinning](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/analysis/e0_artifact_pinning.md) | 2026-10-13 | 82.7% of Caruca's generated test lines are repeats; the paper's three divergence claims checked |
+| [What Caruca is for, and the grep case](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/analysis/caruca_purpose_grep_case.md) | 2026-10-13 | Caruca's purpose (Greenberg); `grep`'s three pattern forms, one held by all of Caruca's grammars |
 | [PaSh VM setup](../ai_docs/docs/pash_vm_setup.md) · [PaSh work scheduling](../ai_docs/analysis/pash_work_scheduling.md) | 2026-10-13 | How PaSh reads descriptions today; its speedups and their limits |
-| [Caruca v1 pipeline instructions](../ai_docs/docs/caruca_v1%20pipeline%20instructions.md) | 2026-09-03 | How to run Caruca itself (Lima VM) |
-| [The Caruca paper, transcribed](../ai_docs/refs/caruca_white_paper.md) | reference | The paper the comparison is measured against |
+| [Caruca v1 pipeline instructions](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/docs/caruca_v1%20pipeline%20instructions.md) | 2026-09-03 | How to run Caruca itself (Lima VM) |
+| [The Caruca paper, transcribed](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/refs/caruca_white_paper.md) | reference | The paper the comparison is measured against |
 
 ## 7. Dated: the step-by-step rebuild (September to early October 2026)
 
@@ -105,15 +105,15 @@ but it is no longer the focus, and some of its plans were overtaken. Read these 
 
 | Document | Last changed | What it was |
 |---|---|---|
-| [Parity study](../ai_docs/archive_2026-09_rebuild/analysis/v1_v2_parity_study.md) | 2026-10-13 | v2 pipeline vs Caruca, step by step, nine commands |
-| [v2 fidelity to v1](../ai_docs/archive_2026-09_rebuild/analysis/v2_fidelity_to_v1.md) | 2026-10-13 | How the rebuild matched Caruca's code |
-| [Status report 2026-10-13](../ai_docs/archive_2026-09_rebuild/analysis/status_reports/status_report_2026-10-13.md) · [2026-09-22](../ai_docs/archive_2026-09_rebuild/analysis/status_reports/status_report_2026-09-22.md) | 2026-10-13 | Where the rebuild stood |
-| [Addendum (rebuild)](../ai_docs/archive_2026-09_rebuild/analysis/white_paper_addendum.md) | 2026-09-29 | Proposals for the paper from the rebuild; superseded in focus by the naive-LLM addendum |
-| [Experiment designs](../ai_docs/archive_2026-09_rebuild/analysis/experiment_designs.md) · [implementation plan](../ai_docs/archive_2026-09_rebuild/analysis/experiment_implementation_plan.md) | 2026-09-29 | Planned experiments for the rebuild; most never ran |
-| [Evaluation gaps](../ai_docs/archive_2026-09_rebuild/analysis/evaluation_gaps.md) · [Scientific vs engineering contributions](../ai_docs/archive_2026-09_rebuild/analysis/scientific_vs_engineering_contributions.md) | 2026-10-13, 2026-09-29 | Early framing of what the paper leaves unmeasured |
-| [Reflections on the 2023 proposal reviews](../ai_docs/archive_2026-09_rebuild/analysis/reflections_on_caruca_v1_submission_reviews.md) | 2026-10-13 | The NSF grant-proposal reviews (not the paper's reviews) |
-| [v2 chain vs v1](../ai_docs/archive_2026-09_rebuild/docs/v2_chain_vs_v1.md) · [v2 pipeline usage guide](../ai_docs/archive_2026-09_rebuild/docs/caruca_v2_pipeline_usage_guide.md) · [v2 prompts inventory](../ai_docs/archive_2026-09_rebuild/docs/caruca_v2_llm_prompts.md) · [console walkthrough](../ai_docs/archive_2026-09_rebuild/docs/console_walkthrough_grep_rm.md) | 2026-09-13 to 2026-10-13 | Operating the rebuild |
-| [Planning documents](../ai_docs/prep/) (master idea, roadmap, architecture, data schema, component functionality) and [the September handouts](../ai_docs/archive_2026-09_rebuild/docs/presentations) | 2026-09-29 | The August–September project plan |
+| [Parity study](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/v1_v2_parity_study.md) | 2026-10-13 | v2 pipeline vs Caruca, step by step, nine commands |
+| [v2 fidelity to v1](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/v2_fidelity_to_v1.md) | 2026-10-13 | How the rebuild matched Caruca's code |
+| [Status report 2026-10-13](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/status_reports/status_report_2026-10-13.md) · [2026-09-22](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/status_reports/status_report_2026-09-22.md) | 2026-10-13 | Where the rebuild stood |
+| [Addendum (rebuild)](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/white_paper_addendum.md) | 2026-09-29 | Proposals for the paper from the rebuild; superseded in focus by the naive-LLM addendum |
+| [Experiment designs](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/experiment_designs.md) · [implementation plan](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/experiment_implementation_plan.md) | 2026-09-29 | Planned experiments for the rebuild; most never ran |
+| [Evaluation gaps](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/evaluation_gaps.md) · [Scientific vs engineering contributions](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/scientific_vs_engineering_contributions.md) | 2026-10-13, 2026-09-29 | Early framing of what the paper leaves unmeasured |
+| [Reflections on the 2023 proposal reviews](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/analysis/reflections_on_caruca_v1_submission_reviews.md) | 2026-10-13 | The NSF grant-proposal reviews (not the paper's reviews) |
+| [v2 chain vs v1](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/docs/v2_chain_vs_v1.md) · [v2 pipeline usage guide](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/docs/caruca_v2_pipeline_usage_guide.md) · [v2 prompts inventory](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/docs/caruca_v2_llm_prompts.md) · [console walkthrough](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/docs/console_walkthrough_grep_rm.md) | 2026-09-13 to 2026-10-13 | Operating the rebuild |
+| [Planning documents](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/prep) (master idea, roadmap, architecture, data schema, component functionality) and [the September handouts](https://github.com/tirandagan/caruca_v2/blob/cddf39f609036573ce92ba332306b1d0ce68b689/ai_docs/archive_2026-09_rebuild/docs/presentations) | 2026-09-29 | The August–September project plan |
 
 ---
 
@@ -677,7 +677,7 @@ limactl shell naive-golden -- bash -lc 'curl -fsSL https://claude.ai/install.sh 
 limactl shell naive-golden -- bash -lc 'claude --version'
 
 # 3. copy the package in (README and sync script are left out by the script)
-cd "$HOME/dev/stevens/caruca_v2/naive_llm_caruca" && ./sync_to_vm.sh naive-golden
+cd "$HOME/dev/stevens/caruca-naive-llm/naive_llm_caruca" && ./sync_to_vm.sh naive-golden
 ```
 
 **Sign in once** (by hand; the VM has no browser):
@@ -703,7 +703,7 @@ stop naive-golden`. Note the change in this README; clones made afterwards carry
 ### The short way (scripts)
 
 ```sh
-cd "$HOME/dev/stevens/caruca_v2/naive_llm_caruca"
+cd "$HOME/dev/stevens/caruca-naive-llm/naive_llm_caruca"
 ./new_run_vm.sh naive-run-sed-v2        # 1. fresh clone of naive-golden, package copied in fresh, helper installed
 limactl shell naive-run-sed-v2          # 2. the welcome message lands you in ~/naive-arm and shows the commands
 ```
