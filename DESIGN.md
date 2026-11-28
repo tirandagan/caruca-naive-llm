@@ -319,7 +319,7 @@ ACM `acmart` look (Tiran's call, ISSTA 2027 target): Libertinus Serif 10/12 pt j
 headings in ink (no blue), Inconsolata code, numbered sections with appendix A.1..A.n, booktabs tables (1.2 pt top
 and bottom rules, 0.6 pt under the head, no vertical rules), captions in 8.8 pt sans with a bold "Figure n:" label.
 The source-colour family, the comparison board, the tinted reference column and the page-break rules above are kept.
-First instance: `naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/report/` (the academic block at the
+First instance: `naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/report/` (in the naive repo `tirandagan/caruca-naive-llm` since 2026-11-28) (the academic block at the
 end of its `report.css`; fonts in `scripts/md-to-pdf/fonts/academic/`).
 
 ### Conference variant, Draft 2.3 additions (2026-11-27)
