@@ -16,4 +16,4 @@ After any new naive run, re-run `python3 naive_llm_caruca/pash_annotations_lates
 (`--dry-run` to preview); it rebuilds the folder and README from the run folders and the campaign ledger.
 Notes on reruns live in `RUN_NOTES` / `SUPERSEDED_WHY` at the top of the script. Two run layouts exist:
 `output/pash/` (October pilot runs) and `output/annotation/` (campaign runs). Related:
-[[project_fig7_campaign]] (in caruca-naive-llm), [[project_naive_claude_code_arm]] (in caruca-naive-llm).
+[[project_fig7_campaign]], [[project_naive_claude_code_arm]].

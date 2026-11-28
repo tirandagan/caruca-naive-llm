@@ -22,4 +22,4 @@ relative to each other, so the comparison has to live in one place.
 - Task 016's revision log still gets its one-line entry; the README carries the description and the
   behaviour, the task document carries the decision history.
 
-Related: [[project_naive_claude_code_arm]] (in caruca-naive-llm).
+Related: [[project_naive_claude_code_arm]].

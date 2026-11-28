@@ -21,4 +21,4 @@ it too early. Counting must still be reproducible, so it stays in code.
   front matter, but never judges.
 - Any v1-vs-naive annotation report leads with the IO-set difference answer for Greenberg.
 - Where it was applied: `ai_docs/tasks/021_pash_annotations_v1_vs_naive_comparison.md` sections 4, 6, 8.
-  Related: [[project-naive-claude-code-arm]] (in caruca-naive-llm), [[feedback-be-brief]].
+  Related: [[project-naive-claude-code-arm]], [[feedback-be-brief]].

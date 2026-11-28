@@ -15,7 +15,7 @@ own earlier reactions (addendum v0.6 rewritten as simple insights, "be brief", p
 observation, keep the body short, and move method detail and records to an appendix or linked files.
 A report-design pass by a separate high-effort agent (`orchestration/brief_report_ideation.md` in the
 2026-11-24 run folder) is the pattern Tiran asked for.
-Related: [[feedback-plain-language]], [[feedback-be-brief]], [[feedback-addendum-style]] (in caruca-naive-llm),
+Related: [[feedback-plain-language]], [[feedback-be-brief]], [[feedback-addendum-style]],
 [[feedback-v1-v2-framing]], [[project-key-people]].
 
 **Addition (Tiran, 2026-11-24):** he wants the path to every test script in the report, but in an

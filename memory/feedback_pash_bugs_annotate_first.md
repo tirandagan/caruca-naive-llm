@@ -13,7 +13,7 @@ not open a PR or an issue, and do not contact PaSh's authors before that discuss
 **Why:** his words were "annotate them first so that we can review them, and then we can discuss". My
 reading of the reason (not stated by him): PaSh's authors overlap with Caruca's co-authors, so what goes
 upstream and how it is worded is his call. It also fits the standing rule not to modify PaSh's source
-([[pash-work-scheduling]] (in caruca-naive-llm)).
+([[pash-work-scheduling]]).
 
 **How to apply:**
 - Keep one review list: `naive_llm_caruca/comparisons/2026-11-11_pash_annotations_v1_vs_naive/pash_runs/pash_bugs_for_review.md`
@@ -42,6 +42,6 @@ in the review list.
 - No AI-credit lines in the commit, the pull request or the issue ([[feedback-no-ai-credit]]). PaSh's
   guide asks for a signed-off commit (`git commit -s`).
 
-Related: [[reference-pash-annotations-runtime]] (in caruca-naive-llm), [[feedback-never-modify-v1-source]].
+Related: [[reference-pash-annotations-runtime]], [[feedback-never-modify-v1-source]].
 
 **2026-11-24:** Tiran asked directly to file the operand-quoting issue (PaSh formats a quoted operand as `"…"` before annotation generators see it): filed as binpash/pash#796 with a repro, the code path and two suggested fixes. Listed in `orchestration/judgment_errors.md` of the 2026-11-24 run.

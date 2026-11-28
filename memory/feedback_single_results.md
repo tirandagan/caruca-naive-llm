@@ -15,4 +15,4 @@ in tables and figures read as two results and invite the wrong question (he took
 **How to apply:** when sources are measured in different runs, normalise each to its own run's reference (bash,
 PaSh's own) and show one figure per source; pool the reference across runs (geometric mean) and pool noise controls.
 Describe the runs once in the method appendix and list both record folders in the records table; nowhere else.
-Related: [[feedback_greenberg_report_style]] (in caruca-naive-llm), [[project_pash_suite_comparison]] (in caruca-naive-llm).
+Related: [[feedback_greenberg_report_style]], [[project_pash_suite_comparison]].

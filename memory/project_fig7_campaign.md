@@ -164,7 +164,7 @@ missing for `uglifyjs` and `unzip`. v1's curated `mogrify` file lists 3 options.
 - Lesson repeated twice that day: `pgrep -f "<name>"` inside a shell whose own command line contains
   `<name>` matches itself and loops forever; use `pgrep -f "[n]ame"` or chain jobs sequentially.
 
-Related: [[project-naive-claude-code-arm]] (in caruca-naive-llm), [[reference-naive-run-playbook]] (in caruca-naive-llm), [[project-v1-llm-via-openrouter]] (in caruca_v2),
+Related: [[project-naive-claude-code-arm]], [[reference-naive-run-playbook]], [[project-v1-llm-via-openrouter]] (in caruca_v2),
 [[caruca-v1-llm-retry-mechanics]] (in caruca_v2), [[caruca-v1-value-generation]].
 
 **2026-10-28 12:40 (observed in the ledger):** OpenRouter's usage counter can lag past run_campaign.py's

@@ -7,8 +7,8 @@ metadata:
 
 How a run was done on 2026-10-20 (runs 4 `grep` and 5 `rm`), written so a future agent can repeat it
 exactly. Operator docs: `naive_llm_caruca/README.md` (authoritative for the VM steps); design record:
-`ai_docs/tasks/016_naive_claude_code_arm.md`. Related: [[project-naive-claude-code-arm]] (in caruca-naive-llm),
-[[feedback-naive-llm-standalone]] (in caruca-naive-llm), [[reference-md-to-pdf-wide-diagrams]] (in caruca-naive-llm), [[feedback-readme-is-prompt-variant-log]] (in caruca-naive-llm).
+`ai_docs/tasks/016_naive_claude_code_arm.md`. Related: [[project-naive-claude-code-arm]],
+[[feedback-naive-llm-standalone]], [[reference-md-to-pdf-wide-diagrams]], [[feedback-readme-is-prompt-variant-log]].
 
 ## 1. Before the run (Mac, repo root)
 
@@ -118,7 +118,7 @@ before the run can finish (run 5 ended in 60 s, before the monitor attached). ma
    not technical).
 8. **Load the agent's PaSh files into PaSh's real code** (first done for runs 7 and 9, 2026-10-20; it
    found run 9's class silently broken): copy of `pash_annotations` 0.2.4 in the pash VM with the agent's
-   files laid over it; recipe and PaSh's run-time rules in [[reference-pash-annotations-runtime]] (in caruca-naive-llm). Compare
+   files laid over it; recipe and PaSh's run-time rules in [[reference-pash-annotations-runtime]]. Compare
    against the same invocations with PaSh's own files.
 9. **Feed the agent's syntax file to v1's generator and run every distinct line on the binary** (runs 7, 9):
    `PYTHONPATH=<scratch> caruca generate <cmd> --path <pkg> --max-count N | sort -u`, then run each line in

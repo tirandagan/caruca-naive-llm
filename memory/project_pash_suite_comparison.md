@@ -61,11 +61,11 @@ execute.sh adds `/usr/local/legacy-bin`. minimap2 fails to build on ARM (Koala u
 bio.sh doesn't need it. Free disk afterwards: 9.3 GB.
 
 **Why Koala groups, not PaSh's `evaluation/benchmarks`:** those scripts exist in the VM but their
-inputs can't be fetched ([[reference-pash-annotations-runtime]] (in caruca-naive-llm)).
-Related: [[feedback-pash-runs-test-our-annotations]] (in caruca-naive-llm), [[reference-pash-comparison-scorer]] (in caruca-naive-llm).
+inputs can't be fetched ([[reference-pash-annotations-runtime]]).
+Related: [[feedback-pash-runs-test-our-annotations]], [[reference-pash-comparison-scorer]].
 
 **Progress 2026-11-24 (afternoon).** Pilot `spell.sh` done and accepted (see
-[[reference-pash-annotations-runtime]] (in caruca-naive-llm) for the numbers). Report design by an Opus-xhigh agent:
+[[reference-pash-annotations-runtime]] for the numbers). Report design by an Opus-xhigh agent:
 `orchestration/report_plan.md` (3-page body: 4 tables, 3 charts; section 5 = record changes, given to the
 builder as Amendment 2; section 5.4 = a count-only `count_report.py` → `numbers.md`, every report number
 copied from it; delivery = Markdown → PDF, no results page). Tiran's decisions: naive LLM run on

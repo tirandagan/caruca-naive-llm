@@ -19,4 +19,4 @@ Caruca checks"; a short not-yet-checked list; runs table, per-finding sources ta
 File-and-line evidence was left in version 0.5, linked as a GitHub permalink (commit 5ea191c).
 
 **Why:** the addendum goes to the Caruca co-authors; they need the insight, not the forensic trail.
-Related: [[feedback-plain-language]], [[feedback-v1-v2-framing]], [[feedback-naive-llm-standalone]] (in caruca-naive-llm).
+Related: [[feedback-plain-language]], [[feedback-v1-v2-framing]], [[feedback-naive-llm-standalone]].

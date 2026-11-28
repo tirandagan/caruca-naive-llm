@@ -16,7 +16,7 @@ the body must reference it; and examples (e.g. concise diffs of wrong outputs) b
 **How to apply:** for every table row and body claim ask "what will he ask next?"; answer it in a sentence or a small
 overlap table right there, or cite the section/appendix part that does; one number per cell; explain anything
 counter-intuitive (e.g. slower than bash at small inputs: per-part start-up/compile overhead) where it first appears.
-Related: [[feedback_single_results]] (in caruca-naive-llm), [[feedback_greenberg_report_style]] (in caruca-naive-llm), [[feedback_report_metrics_in_pdf]] (in caruca-naive-llm).
+Related: [[feedback_single_results]], [[feedback_greenberg_report_style]], [[feedback_report_metrics_in_pdf]].
 
 2026-11-27 addition: the callout under the title said "With Caruca's it was wrong in 9 and 10". Tiran: confusing, "I
 don't know what that means". A headline number must carry its unit, its denominator and what each of a pair belongs

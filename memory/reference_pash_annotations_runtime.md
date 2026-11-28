@@ -6,8 +6,8 @@ metadata:
 ---
 
 Established 2026-10-20 while analysing naive runs 7 (cut) and 9 (sort), by reading and running
-`pash_annotations` 0.2.4 in the Lima VM `pash`. Related: [[project-naive-claude-code-arm]] (in caruca-naive-llm),
-[[reference-naive-run-playbook]] (in caruca-naive-llm), [[pash-grep-annotation-current-vs-json]].
+`pash_annotations` 0.2.4 in the Lima VM `pash`. Related: [[project-naive-claude-code-arm]],
+[[reference-naive-run-playbook]], [[pash-grep-annotation-current-vs-json]].
 
 **Location.** `/home/tirandagan.guest/pash/python_pkgs/lib/python3.12/site-packages/pash_annotations`
 (parser tables in `parser/command_flag_option_info/data/<cmd>.json`, classes in
@@ -81,8 +81,8 @@ Read in source and confirmed by running unless marked.
 - The Mac home is mounted read-only in the pash VM (`mount`), and only `/Users/tirandagan`, so pipe scripts
   in with care: **a script fed on stdin can be eaten by a PaSh-split command that reads stdin**.
 Full list with reproducers: `naive_llm_caruca/comparisons/2026-11-11_pash_annotations_v1_vs_naive/pash_runs/pash_bugs_for_review.md`
-(for Tiran's review, nothing sent upstream: [[feedback-pash-bugs-annotate-first]] (in caruca-naive-llm)).
-Related: [[project-pash-downstream-study]] (in caruca_v2), [[reference-pash-comparison-scorer]] (in caruca-naive-llm).
+(for Tiran's review, nothing sent upstream: [[feedback-pash-bugs-annotate-first]]).
+Related: [[project-pash-downstream-study]] (in caruca_v2), [[reference-pash-comparison-scorer]].
 
 **Facts established 2026-11-20 (PaSh `main` at `42a8b87c`, same VM), while preparing binpash/pash#795.**
 - **The fallback is not fully silent.** `compiler/compilation_server.py` prints, at the default debug
@@ -157,7 +157,7 @@ Same family, not the same files. The VM's `~/pash` was clean at `42a8b87c` on 20
 **Decision 2026-11-22 (Tiran):** with the OSDI'22 inputs unreachable, run PaSh on **Koala's** versions of
 the same groups (oneliners, unixfun, covid, nlp, weather, web-search) at `--small`, checked against Koala's
 stored hashes. That first driver and its results were **deleted 2026-11-24 at Tiran's request** (it ran only
-PaSh's stock annotations, see [[feedback-pash-runs-test-our-annotations]] (in caruca-naive-llm)). Koala stays checked out at `~/koala`
+PaSh's stock annotations, see [[feedback-pash-runs-test-our-annotations]]). Koala stays checked out at `~/koala`
 (`ccf25a57`) with its small inputs downloaded (15 GB). Koala's `validate.sh` prints `<output> 0` when the hash
 matches. Each group runs scripts as `$KOALA_SHELL script args…`, so a wrapper set as `KOALA_SHELL` can run PaSh.
 **How to tell PaSh really parallelized a script (observed 2026-11-22, `-d 2` logs):** count
