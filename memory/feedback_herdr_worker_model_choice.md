@@ -17,8 +17,8 @@ counting, indexing); most of those tasks do not need that.
 counting scripts, HTML edits from a precise brief, README fixes) goes to `--kind agy`; judgment-heavy work
 (vetting causes, design review, writing for Michael) may use a Claude pane, stating why; pass the lowest
 effort that fits. Antigravity gotchas seen 2026-11-24: a "trust folder" prompt needs `enter`; prompts sent while
-an overlay is open do not submit (send `esc`, resend). Related: [[project_pash_suite_comparison]],
-[[project_requesty_llm_billing]].
+an overlay is open do not submit (send `esc`, resend). Related: [[project_pash_suite_comparison]] (in caruca-naive-llm),
+[[project_requesty_llm_billing]] (in caruca-naive-llm).
 
 ## Layout rules (Tiran, 2026-11-26, same day)
 

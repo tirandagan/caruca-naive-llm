@@ -11,7 +11,7 @@ issues with V1, but we have an opportunity to improve it with V2 and note what w
 incrementally different. We're not touching the source code for V1."
 
 **Why:** v1 is the baseline being measured. A modified baseline is not the paper's system, and
-co-authors (Greenberg) own it. The same rule already applies to PaSh ([[pash_work_scheduling]]:
+co-authors (Greenberg) own it. The same rule already applies to PaSh ([[pash_work_scheduling]] (in caruca-naive-llm):
 "don't modify PaSh source").
 
 **How to apply:**
