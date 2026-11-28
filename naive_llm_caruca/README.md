@@ -15,6 +15,10 @@ from `ai_docs/naive_llm_vs_v1/` the same day, so the experiment and the document
 The [operator notes](#operator-notes-for-the-experimenter) (how the agent is set up and run, and the log of every
 prompt version and run) follow below.
 
+**Every finished report and analysis, newest first and marked current or superseded, is catalogued in
+[`../analyses_and_reports/README.md`](../analyses_and_reports/README.md) (added 2026-11-28); the latest is the PaSh
+benchmark suite report, Draft 2.5.**
+
 **The naive agent never sees this file or `observations.md`.** `sync_to_vm.sh` copies only the prompts,
 `formats/` and `samples/` into a run's virtual machine, by name.
 

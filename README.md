@@ -12,6 +12,10 @@ entry point to the experiment: what to read first, where every piece of evidence
 operator notes. This file only says what the repository is, how it is laid out, and how to set up a
 machine to use it.
 
+**Latest report:** [PaSh benchmark suite: naive LLM vs Caruca vs PaSh's own annotations, Draft 2.5, 27 November 2026 (PDF)](analyses_and_reports/current/2026-11-27_pash_benchmark_suite_report_draft-2.5.pdf).
+Every report and analysis, newest first, each marked current or superseded, is catalogued in
+[`analyses_and_reports/README.md`](analyses_and_reports/README.md).
+
 ## 1. Where this comes from
 
 [Caruca](https://arxiv.org/abs/2510.14279) (Lamprou, Jung, Keoliya, Lazarek, Kallas, Greenberg, Vasilakis,
@@ -64,6 +68,11 @@ and every run is logged in the operator notes of `naive_llm_caruca/README.md`.
 caruca-naive-llm/
 ├── README.md                      this file
 ├── CLAUDE.md                      instructions for a Claude Code session working here
+├── analyses_and_reports/          THE READING ROOM: every report and analysis, dated copies, newest first
+│   ├── README.md                  the catalogue: what is current, what superseded what, reading order
+│   ├── current/                   the documents that stand today (the suite report, the addendum, figures)
+│   ├── earlier/                   earlier documents, kept as the record of their runs
+│   └── publish.sh                 copies the finished PDFs here from the experiment folders (--check for drift)
 ├── naive_llm_caruca/              THE EXPERIMENT (start at its README.md)
 │   ├── README.md                  start page: what to read, where everything is, operator notes, run log
 │   ├── observations.md            the short answer: naive LLM vs Caruca, with samples side by side
@@ -107,8 +116,13 @@ caruca-naive-llm/
 
 ## 4. Where the results are
 
+**Start with [`analyses_and_reports/README.md`](analyses_and_reports/README.md):** every report and
+analysis, newest first, with its date and whether it is current or was superseded, and dated copies of the
+PDFs. The table below says where each kind of result is produced.
+
 | Question | Where |
 |---|---|
+| The current report for the co-authors | [PaSh benchmark suite report, Draft 2.5 (PDF)](analyses_and_reports/current/2026-11-27_pash_benchmark_suite_report_draft-2.5.pdf) |
 | The short answer: which is better, which is faster, how they differ | [`naive_llm_caruca/observations.md`](naive_llm_caruca/observations.md) |
 | Every finding, dated | [`naive_llm_caruca/latest_findings.md`](naive_llm_caruca/latest_findings.md) |
 | What the paper should add (for the co-authors) | [`naive_llm_caruca/white_paper_addendum_naive_llm.pdf`](naive_llm_caruca/white_paper_addendum_naive_llm.pdf) |
