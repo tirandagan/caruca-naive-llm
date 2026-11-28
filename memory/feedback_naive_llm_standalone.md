@@ -21,4 +21,4 @@ earlier findings would mix evidence from two designs.
 **How to apply:** when a fact first came from an earlier note, re-verify it at the source and cite the source
 (as done 2026-10-20 for grep's single-form grammars, by loading them through v1's DSL and running
 `caruca generate grep --max-count 1`, and for the references' provenance, via `git log`). Related:
-[[project-naive-claude-code-arm]], [[feedback-v1-v2-framing]].
+[[project-naive-claude-code-arm]] (in caruca-naive-llm), [[feedback-v1-v2-framing]].

@@ -15,4 +15,4 @@ annotation set was never stated, and the run went ahead without asking.
 Caruca's) and confirm the comparison if the request doesn't say. Load a set with PaSh's
 `--local-annotations-dir` on a private copy of the package (task 022's `run_pash.py`, `build_set`), never by
 editing the installed package. Results of naive-LLM PaSh runs go under `naive_llm_caruca/runs/`.
-Related: [[reference-pash-annotations-runtime]], [[reference-pash-comparison-scorer]].
+Related: [[reference-pash-annotations-runtime]] (in caruca-naive-llm), [[reference-pash-comparison-scorer]] (in caruca-naive-llm).

@@ -23,4 +23,4 @@ single-run analysis for the current comparison.
 **How to apply:** after finishing or re-building a report: add its source → published-name line to
 `publish.sh`, run it, add or update the catalogue row (move the superseded one's status), and update the
 "Latest report" line in the root README if the headline document changed. Never edit the copies in
-`analyses_and_reports/` by hand. Related: [[feedback_single_entry_point]], [[feedback_greenberg_report_style]].
+`analyses_and_reports/` by hand. Related: [[feedback_single_entry_point]] (in caruca-naive-llm), [[feedback_greenberg_report_style]] (in caruca-naive-llm).

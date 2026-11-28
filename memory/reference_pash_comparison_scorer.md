@@ -35,4 +35,4 @@ Built 2026-11-11 for task 021. Folder: `naive_llm_caruca/comparisons/2026-11-11_
   329 runs. Whole scripts (46): all outputs right; split 35 (agent) / 35 (PaSh's own) / 35 (v1 main) / 27 (v1 PaSh
   grammar); v1 never splits `sort`. Heavy grep: 6.4x with v1's files, 6.1-6.3x agent/own.
 - Not done: other worker counts; more than 8 commands; the suites' own inputs.
-Related: [[feedback-qualitative-by-claude-in-session]], [[reference-pash-annotations-runtime]], [[feedback-pash-bugs-annotate-first]].
+Related: [[feedback-qualitative-by-claude-in-session]] (in caruca-naive-llm), [[reference-pash-annotations-runtime]] (in caruca-naive-llm), [[feedback-pash-bugs-annotate-first]] (in caruca-naive-llm).

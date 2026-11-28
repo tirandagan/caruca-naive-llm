@@ -36,4 +36,4 @@ licence. The pinned `render_template.html` and the `.orig` copy were uncommitted
 
 **Where the prompt is:** `naive_llm_caruca/README.md`, section "Analysing a collected run: a prompt
 to start from". Runs on the Mac in the repo, never in a VM; writes to `runs/<run>/analysis/` and the
-README's Observed entry only. Related: [[project_naive_claude_code_arm]].
+README's Observed entry only. Related: [[project_naive_claude_code_arm]] (in caruca-naive-llm).

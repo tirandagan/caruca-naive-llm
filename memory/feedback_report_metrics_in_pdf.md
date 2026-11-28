@@ -15,4 +15,4 @@ document contains. A metric that exists only in a numbers file is, to Tiran, not
 
 **How to apply:** before calling a report ready, check every item of the metrics spec against the PDF (body or
 addendum) and list where each appears; per-script tables, crash counts with exception text and causes per part
-go in addendum tables. Related: [[feedback_greenberg_report_style]], [[project_pash_suite_comparison]].
+go in addendum tables. Related: [[feedback_greenberg_report_style]] (in caruca-naive-llm), [[project_pash_suite_comparison]] (in caruca-naive-llm).

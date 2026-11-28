@@ -242,7 +242,7 @@ Tiran to decide. **Measured through v1's generator** (every distinct line run on
 grammar and v1's model output give 0 lines doing real work at max-count 4, v1's reference 360 (cause:
 `=` on short options, copied from the uniq sample = v1's reference). v1's committed `save/sort.json` calls
 all 6 cases `stateless` (false in general; cause not established). Details:
-[[reference-pash-annotations-runtime]], [[caruca-v1-value-generation]]. Convert (run 8) was run and written up by
+[[reference-pash-annotations-runtime]] (in caruca-naive-llm), [[caruca-v1-value-generation]]. Convert (run 8) was run and written up by
 another session; see the run 8 paragraph below.
 
 **Run 8 (convert, 13:58, 2026-10-20): collected, analysed + PDF** (folder
@@ -250,7 +250,7 @@ another session; see the run 8 paragraph below.
 task 016 ledger). ImageMagick 6.9.12-98 (`imagemagick 8:6.9.12.98+dfsg1-5.2build2`, already in the golden
 image; recorded by hand in the run folder's `package_version.txt`). Not a sample, not a v1 few-shot example.
 PROMPT_v1, Fable 5.1 medium, no web. 1,291 s session time but 2 h 14 min wall clock (Mac slept, see
-[[reference-naive-run-playbook]]); 33 calls (31 Bash, ToolSearch + TaskStop to stop a hung background
+[[reference-naive-run-playbook]] (in caruca-naive-llm)); 33 calls (31 Bash, ToolSearch + TaskStop to stop a hung background
 call); **$6.04**; 0 URLs. Read all 4 samples + whole manual; diffed manual (248 names) vs `-help` (250);
 tried 352 words from `libMagickWand` strings as names → 261 accepted (10 in neither manual nor `-help`;
 manual's `-connected-component` rejected; `-view` takes a value, v1 has it as a flag — both checked in the

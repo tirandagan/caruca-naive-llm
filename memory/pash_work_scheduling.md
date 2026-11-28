@@ -61,4 +61,4 @@ One slip in it: it calls 300 KB "PaSh's default"; the default is 1 MB.
 **Host facts that matter for timing:** Mac is an M5 Pro with 18 cores (6 + 12 across two
 performance levels); the `pash` VM has 8 vCPUs. Widths above 8 oversubscribe the VM.
 
-Related: [[project-pash-downstream-study]] (task 012; Phase 0 measured a 4.47x speedup at width 8).
+Related: [[project-pash-downstream-study]] (in caruca_v2) (task 012; Phase 0 measured a 4.47x speedup at width 8).

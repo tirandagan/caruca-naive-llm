@@ -45,7 +45,7 @@ between documents (a "numbers that disagree" table lives at the end of latest_fi
   (`console/src/data/paths.ts` line 106). 53 files' references were rewritten; the link check showed no new
   broken links against a pre-move baseline of 92 (all older). `CLAUDE.md` points at the new layout.
 
-Related: [[feedback-plain-language]], [[project-naive-claude-code-arm]], [[feedback-naive-llm-standalone]].
+Related: [[feedback-plain-language]], [[project-naive-claude-code-arm]] (in caruca-naive-llm), [[feedback-naive-llm-standalone]] (in caruca-naive-llm).
 
 **Moved 2026-10-27 (Tiran's call):** the start page and `observations.md` were first written to
 `ai_docs/naive_llm_vs_v1/`; Tiran said that folder was "part of the mess of documents" and had them moved

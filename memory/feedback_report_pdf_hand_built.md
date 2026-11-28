@@ -21,7 +21,7 @@ annotation sources as four colour-topped columns through every table, PaSh's own
 reference column). Keep: numbered tables/figures with captions, rates as "a of b", no kicker labels, forced
 page breaks only before the paper comparison and the addendum, everything else flows. Finish with the
 skill's reviewer on the page renders. The Markdown draft stays only as a record.
-Related: [[feedback-greenberg-report-style]], [[reference-md-to-pdf-wide-diagrams]].
+Related: [[feedback-greenberg-report-style]] (in caruca-naive-llm), [[reference-md-to-pdf-wide-diagrams]] (in caruca-naive-llm).
 
 **Build facts (2026-11-24, verified by `pdffonts` and page renders):** Chromium's puppeteer header/footer
 templates cannot load the brand font even as an inline data-URI `@font-face` (they rendered Times), so

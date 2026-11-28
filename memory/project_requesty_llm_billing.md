@@ -22,4 +22,4 @@ metadata:
 **Verified in this repo 2026-11-24:** three naive runs (tr $1.87, xargs $3.04, awk $4.32, Claude Code's own cost figures; Requesty's prices match OpenRouter's) went through `ANTHROPIC_BASE_URL=https://router.requesty.ai`; ledger rows carry `"billing": "requesty"`. The naive arm's billing path (`naive_llm_caruca/vm/naive-run`, `fig7_campaign/run_campaign.py`,
 `credit_watch.py`) is being given a `requesty` mode by the `naive-runs` worker (2026-11-24) for the
 `tr`/`xargs`/`awk` runs; the OpenRouter mode stays for the record.
-Related: [[project-fig7-campaign]], [[project-pash-suite-comparison]].
+Related: [[project-fig7-campaign]] (in caruca-naive-llm), [[project-pash-suite-comparison]] (in caruca-naive-llm).

@@ -16,4 +16,4 @@ Built 2026-10-13: a YouTube edit of Tiran's screen recording of naive Claude Cod
   permissions; account allows **3 concurrent requests** (more returns HTTP 429).
 - The source recording's audio is uneven (measured 2026-10-13 with ffmpeg loudnorm): about -38 LUFS for 0:00-2:01, -23 to -26 LUFS after; L and R channels identical. The edit plays a leveled rebuild, `assets/audio/recording_voice.m4a` (-21 LUFS per segment), with the video muted; the ffmpeg chain is in the project BRIEF.md.
 - YouTube description limit is 5,000 chars; the full transcript (~7,100) does not fit, so it ships as an uploadable captions file.
-Related: [[feedback-large-media-out-of-git]], [[project-naive-claude-code-arm]].
+Related: [[feedback-large-media-out-of-git]], [[project-naive-claude-code-arm]] (in caruca-naive-llm).
