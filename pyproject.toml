@@ -1,0 +1,20 @@
+[project]
+name = "caruca-naive-llm"
+version = "0.1.0"
+description = "The naive-LLM experiment of the Caruca v2 research project: a fresh Claude Code session writes shell-command syntax and PaSh annotation files; its runs, scoring, PaSh suite comparisons, reports and findings."
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.9",
+    "python-dotenv>=1.0",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+]
+
+# This repo is scripts and records, not an installable package (task 023, 2026-11-28).
+# The scripts under naive_llm_caruca/ run with .venv/bin/python after `uv sync`. Eight comparison
+# scripts under comparisons/2026-10-26_syntax_files_vs_v1/ need v1's own interpreter instead (see CLAUDE.md).
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 100

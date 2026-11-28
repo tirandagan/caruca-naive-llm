@@ -4,6 +4,7 @@ __pycache__/
 *.egg-info/
 .venv/
 venv/
+pashvenv/
 .pytest_cache/
 
 # Secrets / env
@@ -11,12 +12,12 @@ venv/
 .env.*
 !.env.example
 
-# Experiment artifacts
+# Run logs and scratch (campaign logs, audit logs, stream.actions.log, tracer logs)
 outputs/
 traces/
 *.log
 
-# Node
+# Node (the PDF converter and the hand-built reports)
 node_modules/
 
 # Editor / OS
@@ -28,15 +29,6 @@ node_modules/
 # Claude Code local state
 .claude/settings.local.json
 
-# caruca_v2 run artifacts (task 001, decision 4): raw runs embed text read from v1's
-# private, unlicensed checkout, and metrics.db is a rebuildable per-machine cache.
-# eval/runs/
-# eval/metrics.db
-eval/campaigns/
-# eval/docs_variants/
-# eval/parity_diffs/
-eval/_archive/**/campaigns/
-
 # HyperFrames video projects: keep large media out of git (GitHub's 100 MB limit).
 # Source recordings and rendered videos live in ~/Documents; the project links to them.
 videos/*/assets/walkthrough.mp4
@@ -46,8 +38,7 @@ videos/*/node_modules/
 videos/**/*.mp4
 videos/**/*.mov
 
-# raw per-use records are tracked as a gzipped snapshot (file exceeds GitHub limits)
-naive_llm_caruca/runs/*/full_run/occurrences.jsonl
+# raw per-use records are tracked as a gzipped snapshot (an uncompressed copy once exceeded GitHub limits)
 naive_llm_caruca/comparisons/*/full_run/occurrences.jsonl
 
 # report build scratch (page labels, written by report/build.ts)

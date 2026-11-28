@@ -38,6 +38,16 @@ Two things in the tree are **not** covered, because they are not this project's 
 **Caruca v1 is a separate repository and nothing here licenses it.** It is private and
 unlicensed; caruca_v2 reads it at runtime and contains none of its text.
 
+**This copy lives in `caruca-naive-llm`.** On 2026-11-28 (task 023) the naive-LLM experiment under
+`naive_llm_caruca/`, its task documents, its PaSh material, its video project and part of `memory/` were
+moved out of `caruca_v2` into the private repository `tirandagan/caruca-naive-llm`, with their git
+history, and this licence file came with them. It applies to that repository in full, under the same
+terms. Files that originated in `caruca_v2` keep attribution notices that say "caruca_v2": that names
+their origin, not a different licence. New files written in `caruca-naive-llm` say "caruca-naive-llm" in
+their notice. The table above describes `caruca_v2`'s layout; in this repository the covered paths are
+`naive_llm_caruca/`, `ai_docs/`, `scripts/`, `eval/`, `videos/`, `memory/` and `.claude/skills/`, with the
+same third-party exclusions.
+
 > **Note on the filename.** This file is named `LICENSE-TEMPLATES.md` for historical
 > reasons — it originally covered only the templates and skills, and the attribution notice
 > embedded in dozens of files points at it by that name. It is the repository-wide license.

@@ -10,7 +10,7 @@ command are compared: v1's reference (`caruca/src/caruca/syntax_specs/<cmd>.py`)
 Run everything from one working folder that holds the scripts and four grammar packages:
 
 ```sh
-V1=~/dev/stevens/caruca; R=~/dev/stevens/caruca_v2/naive_llm_caruca/runs
+V1=~/dev/stevens/caruca; R=~/dev/stevens/caruca-naive-llm/naive_llm_caruca/runs
 mkdir -p work/{g_ref,g_model,g_agent,g_pash} work/out && cd work
 for p in g_ref g_model g_agent g_pash; do touch $p/__init__.py; done
 for c in rm cut sort convert; do

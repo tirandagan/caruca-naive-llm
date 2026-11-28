@@ -133,7 +133,7 @@ Run 2 (19:05) is still unanalysed.
 
 **Status.** Package built 2026-10-13; runs 1 to 3 done the same day (see above). **Task 017** (created
 2026-10-13) is the comprehensive write-up of how the arm was built, for the advisors; deliverable
-`ai_docs/docs/naive_claude_code_arm_how_it_was_built.md`, not started. Related: [[caruca_v2_baseline_scope]] (the naive
+`ai_docs/docs/naive_claude_code_arm_how_it_was_built.md`, not started. Related: [[caruca_v2_baseline_scope]] (in caruca_v2) (the naive
 single-prompt control, task 001) and task 007 (agentic SDK arm) are the other two LLM arms.
 
 **No web lookups + fixed model (Tiran, 2026-10-20).** Prompted by run 3 (grep), which used `curl` from

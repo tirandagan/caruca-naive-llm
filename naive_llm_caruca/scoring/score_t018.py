@@ -29,10 +29,11 @@ from datetime import datetime
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(REPO / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from caruca_v2 import v1  # noqa: E402
-from caruca_v2.harness.score import score_spec  # noqa: E402
+# Task 023 (2026-11-28): the two caruca_v2 modules this scorer needs are vendored next to it in
+# caruca_v2_vendored/ (copied from caruca_v2 at cddf39f); caruca_v2 itself is no longer required.
+from caruca_v2_vendored import v1  # noqa: E402
+from caruca_v2_vendored.harness.score import score_spec  # noqa: E402
 from facts import program_facts  # noqa: E402
 
 V1 = Path.home() / "dev/stevens/caruca"

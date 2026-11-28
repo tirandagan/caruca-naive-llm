@@ -338,3 +338,7 @@ end of its `report.css`; fonts in `scripts/md-to-pdf/fonts/academic/`).
   legend and figure row.
 - **Chrome**: running head = the current section (page 1: the short title); foot = "Page n of N" only; PDF outline
   from headings and captions; PDF title = the visible title.
+
+## Shared copy
+
+**Shared copy (task 023, 2026-11-28):** `DESIGN.md` and `.impeccable/design.json` are kept in both `caruca_v2` and `caruca-naive-llm`; the newer edit wins, copy it to the other repo (`memory/check_shared.sh` diffs them).

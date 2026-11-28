@@ -947,6 +947,7 @@ goes through task 016's revision log. Do not copy anything into a VM.
   - Did it stall on a question, and if so which one?
   (The command, prompt version, mode, timestamps and versions are already in the run folder's `run.env`.)
 
-Bring the outputs back to the caruca_v2 repo under `eval/` (the Mac home is mounted in the VM, so
-`cp` straight into `/Users/tirandagan/dev/stevens/caruca_v2/eval/...` works) for scoring against v1 and the ground truth;
-the harness and scorers there already accept v1's two formats.
+Bring the outputs back to this repo (the Mac home is mounted in the VM, so `cp` straight into
+`/Users/tirandagan/dev/stevens/caruca-naive-llm/naive_llm_caruca/...` works) for scoring against v1 and the
+ground truth with `scoring/score_t018.py`; the two `caruca_v2` modules it needs are vendored in
+`scoring/caruca_v2_vendored/` (task 023, 2026-11-28; until then this said to copy into `caruca_v2/eval/`).
