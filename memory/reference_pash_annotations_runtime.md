@@ -160,6 +160,15 @@ stored hashes. That first driver and its results were **deleted 2026-11-24 at Ti
 PaSh's stock annotations, see [[feedback-pash-runs-test-our-annotations]]). Koala stays checked out at `~/koala`
 (`ccf25a57`) with its small inputs downloaded (15 GB). Koala's `validate.sh` prints `<output> 0` when the hash
 matches. Each group runs scripts as `$KOALA_SHELL script args…`, so a wrapper set as `KOALA_SHELL` can run PaSh.
+**PaSh's `--log_file` is lossy for the shell side (read 2026-12-01, PaSh `42a8b87`):** the compilation server opens
+the log with Python logging `filemode="w"` (`compiler/config.py`) and keeps its own offset, the shell side appends with
+`>>` (`pa.sh`); the server's later writes overwrite what the shell appended (visible as the preprocessor's first line
+ending mid-word in `...scrDaemon:  Received data:`). The shell's `(4) Will execute script in <path>:` line survives for
+compiled parts (nothing written after them) but for only 50 of 5,292 original-text runs in whole suite logs. `pash_<digits>`
+path = compiled script ran; `tmp<letters>` = original text ran. Lines can be lost, never invented. Safer capture: `-d 2
+2> file` without `--log_file`. The `Process: N exited. Exec time` lines are sent before a foreground part runs (useless
+as timings). Proof over the suite runs: `naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/jit_check/`.
+
 **How to tell PaSh really parallelized a script (observed 2026-11-22, `-d 2` logs):** count
 `Received data: Compile` (regions sent) vs `Optimized script saved in` (regions run in parallel). The
 `Got response from compilation-server: ERROR` line is **not** reliable: Koala's bi-grams (the `Arg`

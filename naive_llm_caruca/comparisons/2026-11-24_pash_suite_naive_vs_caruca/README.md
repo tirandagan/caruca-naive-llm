@@ -1,5 +1,7 @@
 # PaSh on Koala's `spell.sh` with three sources of annotation files (pilot, 2026-11-24)
 
+**This folder has grown past the pilot.** The full runs are `full_run/` (first session), `full_run_caruca_all/` (second session) and `full_run_large/` (larger inputs); the report for Michael is `report/` (Draft 2.6, 2026-12-01); the numbers behind it are `numbers_full.md`, `per_command.md` and `overhead_adjusted.md`; and `jit_check/jit_check.md` (2026-12-01) shows that PaSh ran every parallel script it compiled and why the small inputs show no speedup, with the OSDI'22 paper's conditions beside ours. The rest of this page is the pilot.
+
 **What this is.** PaSh is a tool that speeds up shell scripts by running parts of them as several
 copies at once on pieces of the input ("splitting" a command), then joining the results. It decides
 what it may split from *annotation files*: three small files per command describing what the command

@@ -327,3 +327,16 @@ drafts had them swapped. Figure scripts: `--no-caruca-full`.
   every script >1.4x Caruca has such a tr use (observed, not isolated). Tiran's insight (to report, Draft 2.5): PaSh's own
   files are hand-written by PaSh's authors for this suite and carry cost knowledge (split worth it), the naive LLM only
   safety knowledge; it says yes to every safe split (cat, tr cc-only), Caruca splits too little.
+- **JIT check + Draft 2.6 (2026-12-01):** Tiran suspected the 0.97/1.26/1.05 "start-up removed" row meant compiled
+  parallel regions were not being executed, or the VM too small. `jit_check/count_jit.py` (stdlib, `python3 -I`) recounts
+  every saved `-d 2` log of the three runs: all 901 compiled parts in whole logs ran from the compiled script (the `(4) Will
+  execute script in …/pash_N` line), 0 unexecuted; instrumented pass shows copies at work (nfa-regex 10 MB: grep/tr +9
+  starts, covid 3.6 GB: cut +3,596); VM 8 vCPU, `Selected width: 8` in 32,997/32,997 lines. Cause of no speedup = 1 MB
+  batches + 45/86 scripts under 1 s under bash + raw PaSh/bash 1.65-1.92; OSDI'22 used 64 cores, 16 copies, 14-100 GB,
+  its 20-33x are loop scripts not in this suite ([[reference_osdi22_pash_paper_numbers]]). **Defect found and fixed:**
+  `overhead_adjusted.py` filtered `phase == "main"`, which in session 1 is repeat 1 alone incl. web-search's broken run;
+  now reads records through `prep_full_records.py` (all repeats) and prints a pooled PaSh-own row. Naive 1.26 → 1.14
+  (measured 1.95 → 1.92, one-pass 0.88 → 0.93), own pooled one-pass 0.63 → 0.64, Caruca unchanged; report republished as
+  **Draft 2.6 (1 Dec 2026)**, Draft 2.5's published copy removed per the catalogue rule. Logs: session 2's cut marker is
+  `... [N lines cut] ...` (session 1: `=== [cut for the Mac copy …] ===`); large-run logs are whole. Tiran chose records
+  only (no VM started).

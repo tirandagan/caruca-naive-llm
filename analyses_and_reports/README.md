@@ -25,8 +25,8 @@ date the document was finished and ends with its version, so two drafts can neve
 
 | Document | Date | What it is | Status |
 |---|---|---|---|
-| **[PaSh benchmark suite: naive LLM vs Caruca vs PaSh's own annotations, Draft 2.5](current/2026-11-27_pash_benchmark_suite_report_draft-2.5.pdf)** | 27 Nov 2026 | The report for Prof. Greenberg. PaSh's current benchmark suite (Koala, 86 scripts, three timed runs each, smallest inputs; one larger-input set) run under three sets of annotation files: the naive LLM's, Caruca's (two grammars) and PaSh's own. Which scripts PaSh split, how often the output stayed right, how long it took. Source: `naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/report/` | **Current.** Supersedes drafts 1.0 (26 Nov) and 2.0 to 2.3 (27 Nov), which are not kept |
-| **[Latest findings](../naive_llm_caruca/latest_findings.md)** | living, last entry 28 Nov 2026 | Every finding of the project, dated, newest first, each linked to its evidence | **Current, always.** New findings are added here first |
+| **[PaSh benchmark suite: naive LLM vs Caruca vs PaSh's own annotations, Draft 2.6](current/2026-12-01_pash_benchmark_suite_report_draft-2.6.pdf)** | 1 Dec 2026 | The report for Prof. Greenberg. PaSh's current benchmark suite (Koala, 86 scripts, three timed runs each, smallest inputs; one larger-input set) run under three sets of annotation files: the naive LLM's, Caruca's (two grammars) and PaSh's own. Which scripts PaSh split, how often the output stayed right, how long it took. Source: `naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/report/` | **Current.** Supersedes drafts 1.0 (26 Nov), 2.0 to 2.3 and 2.5 (27 Nov), which are not kept. Draft 2.6 corrects one row of Draft 2.5 (the naive LLM's time with start-up removed, 1.26 to 1.14; see `jit_check`) |
+| **[Latest findings](../naive_llm_caruca/latest_findings.md)** | living, last entry 1 Dec 2026 | Every finding of the project, dated, newest first, each linked to its evidence | **Current, always.** New findings are added here first |
 
 ## 2. All reports and analyses, newest first
 
@@ -38,7 +38,8 @@ lines. Folder: [`naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_car
 
 | Document | Date | What it is | Status |
 |---|---|---|---|
-| [Report, Draft 2.5 (PDF)](current/2026-11-27_pash_benchmark_suite_report_draft-2.5.pdf) | 27 Nov | As in section 1 | **Current** |
+| [Report, Draft 2.6 (PDF)](current/2026-12-01_pash_benchmark_suite_report_draft-2.6.pdf) | 1 Dec | As in section 1 | **Current** |
+| [`jit_check/jit_check.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/jit_check/jit_check.md) | 1 Dec | Did PaSh run the parallel scripts it compiled? Counts over every saved log of the three runs (all 901 compiled parts executed), the copies that ran, the machine (8 virtual CPUs, 8 copies per split), the OSDI'22 paper's conditions beside ours, and the one-row correction that made Draft 2.6 | Current |
 | [`numbers_full.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/numbers_full.md), [`per_command.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/per_command.md), [`overhead_adjusted.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/overhead_adjusted.md) | 27 Nov | The counted numbers behind the report: per set, per command, and PaSh's start-up overhead taken out | Current (the report's tables come from these) |
 | [`full_run/README.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/full_run/README.md), `full_run_caruca_all/`, `full_run_large/` | 25 to 28 Nov | The three record sets: the main run, Caruca's full set of converted commands, the larger inputs; each README says what was run and what went wrong | Current (records) |
 | `numbers_pilot.md`, `validation_2026-11-24/`, `figures_pilot/` | 24 Nov | The pilot on one script (`spell.sh`) that vetted the method; its judgment calls are in `orchestration/judgment_errors.md` | Superseded by the full run; kept as the record of why the method is what it is |

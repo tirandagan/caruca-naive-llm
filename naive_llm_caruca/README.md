@@ -17,7 +17,7 @@ prompt version and run) follow below.
 
 **Every finished report and analysis, newest first and marked current or superseded, is catalogued in
 [`../analyses_and_reports/README.md`](../analyses_and_reports/README.md) (added 2026-11-28); the latest is the PaSh
-benchmark suite report, Draft 2.5.**
+benchmark suite report, Draft 2.6 (1 December 2026).**
 
 **The naive agent never sees this file or `observations.md`.** `sync_to_vm.sh` copies only the prompts,
 `formats/` and `samples/` into a run's virtual machine, by name.

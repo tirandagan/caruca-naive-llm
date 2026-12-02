@@ -10,7 +10,7 @@ set -e
 here=$(cd "$(dirname "$0")" && pwd); root=$(cd "$here/.." && pwd); N=$root/naive_llm_caruca
 # "source|published name" one per line; the published name says date, subject and version.
 MAP="
-$N/comparisons/2026-11-24_pash_suite_naive_vs_caruca/report/report.pdf|current/2026-11-27_pash_benchmark_suite_report_draft-2.5.pdf
+$N/comparisons/2026-11-24_pash_suite_naive_vs_caruca/report/report.pdf|current/2026-12-01_pash_benchmark_suite_report_draft-2.6.pdf
 $N/white_paper_addendum_naive_llm.pdf|current/2026-10-28_naive_llm_white_paper_addendum_v0.6.pdf
 $N/fig7_campaign/figures/fig7_compare.pdf|current/2026-11-03_fig7_campaign_figure_compare.pdf
 $N/fig7_campaign/figures/fig7_agent.pdf|current/2026-11-03_fig7_campaign_figure_agent.pdf

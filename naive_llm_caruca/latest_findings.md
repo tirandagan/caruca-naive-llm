@@ -34,6 +34,42 @@ up on a later day than it was made, the bullet gives both dates.
 written into its document and a link to the section that holds the evidence. Never edit an old bullet
 to change its number: add a new bullet and mark the old one "corrected on <date>".
 
+## 2026-12-01
+
+- **Not yet committed · PaSh · PaSh ran every parallel script it compiled; the missing speedup comes from the small inputs, not from an unused compiler.**
+  Tiran asked whether PaSh's just-in-time compiler was producing parallel scripts that were then never run, which
+  would explain why the suite report's "start-up removed" row sits near 1.0 (0.97 for PaSh's own files). The saved
+  debug logs answer it: in every whole log of the three suite runs, all 901 compiled parts were run from their
+  compiled script and none from the original text, under PaSh's own files, the naive LLM's and Caruca's alike. The
+  instrumented pass shows the copies at work: a 10 MB input started `grep` and `tr` 10 times each (bash: once) and
+  the script took a quarter of bash's time; the 3.6 GB COVID file started `cut` about 3,600 times. The virtual
+  machine had 8 virtual CPUs and PaSh used 8 copies per split in all 32,997 of its settings lines. What is missing
+  is work per copy: PaSh hands each copy 1 MB, 45 of 86 scripts finish under bash in under a second, and measured
+  (not adjusted) PaSh took 1.65 to 1.92 times bash's time at the small size. With the inputs copied 10 to 30 times
+  the same split decisions brought PaSh's own files from 2.84 to 1.08 times bash's time over the 41 split scripts,
+  22 of them faster than bash. Details:
+  [jit_check.md](comparisons/2026-11-24_pash_suite_naive_vs_caruca/jit_check/jit_check.md), sections 1 to 4.
+- **Not yet committed · PaSh · The OSDI'22 paper's 33.7x came from 64 cores, inputs of 14 to 100 GB and loop scripts this suite does not have.**
+  Kallas et al. (OSDI 2022) ran on 64 cores with 16 copies per split and gigabyte inputs; their 20 to 33x bars are
+  media-conversion, log-analysis, package-build and encryption loops whose iterations PaSh runs concurrently. The
+  paper itself reports slowing 14 of its own short scripts (Unix50's `20.sh`: 8 ms under bash, 1.3 s under PaSh)
+  and says that inputs under the 1 MB block run sequentially. The one like-for-like group, COVID (3.4 GB there,
+  3.6 GB here), gives 1.4 to 2x here on 8 virtual CPUs against roughly 12 to 15x in the paper's figure. Same
+  document, section 5.
+- **Not yet committed · PaSh · Correction to the suite report (Draft 2.6): the naive LLM's "start-up removed" time is 1.14, not 1.26.**
+  The script behind that row kept only the first timed run of the first session (its repeats were tagged
+  differently from the second session's), and that run included web-search's broken attempt. With the median of
+  three runs, as everywhere else in the report, the naive LLM's three cells move from 1.95, 1.26 and 0.88 to 1.92,
+  1.14 and 0.93, PaSh's own pooled one-pass value from 0.63 to 0.64; Caruca's are unchanged. The report is
+  republished as Draft 2.6 (1 December 2026). Same document, section 6;
+  [overhead_adjusted.md](comparisons/2026-11-24_pash_suite_naive_vs_caruca/overhead_adjusted.md).
+- **Not yet committed · PaSh · PaSh's debug log loses the shell side's lines.**
+  PaSh's compilation server opens the `--log_file` in overwrite mode while the shell side appends to it, so the
+  server's later writes overwrite what the shell wrote. The "will execute script" line survives for compiled parts
+  (nothing is written after them) but for only 50 of 5,292 parts run as original text in whole logs. Lines can be
+  lost, never invented, so the count of executed compiled scripts is a lower bound that reached its maximum. Same
+  document, section 7.
+
 ## 2026-11-20
 
 - **Not yet committed · Caruca (v1) and Naive LLM · One PaSh fault was reported to PaSh's authors, with a fix.**
