@@ -34,6 +34,57 @@ up on a later day than it was made, the bullet gives both dates.
 written into its document and a link to the section that holds the evidence. Never edit an old bullet
 to change its number: add a new bullet and mark the old one "corrected on <date>".
 
+## 2026-12-08
+
+- **Not yet committed · PaSh · Why today's PaSh falls back where the 2022 artifact parallelized: two small causes, both
+  traced to lines of code.** (1) `> file` redirections: today's parser library (`shasta` 0.5) gives the file descriptor as
+  the pair `('fixed', 1)`, PaSh stores it unchanged (`ir_defs/redirection.py` line 16) and tests `== 1` (line 37), so every
+  output redirection is "unhandled" and the region runs as bash; the 2022 code is the same test on an integer. Hits every
+  NLP and weather script. (2) Option parsing in `pash-annotations` 0.2.4: `awk.json` has no `-v`, and attached values such
+  as `head -n1` are not recognised, so the command loses its standard input and the compiler's `pipe_append` assertion
+  fails; the 2022 JSON annotations gave head and awk "stdin in, stdout out" whatever the options. Ends the COVID scripts
+  and the AvgTemp step. Where neither applies (nfa-regex) both versions give 14x. Write-up for Michael:
+  `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/pash_2026_vs_2022.md` (full) and
+  `pash_2026_vs_2022_one_pager.md` (+ PDF; a 71 s HyperFrames film in `videos/pash-2026-vs-2022/` tells it visually); added as B6 and B7 to
+  `comparisons/2026-11-11_pash_annotations_v1_vs_naive/pash_runs/pash_bugs_for_review.md` (for Tiran's review first).
+
+- **Not yet committed · PaSh · The paper's 2022 PaSh reproduces its COVID speedup on JARVIS where today's PaSh falls back:
+  the gap is a PaSh regression, not the machine.** Rung 2b of task 025 (job 1320324): the same six paper scripts, same
+  64-core node and inputs, under PaSh's artifact branch `osdi22-ae`. COVID `analytics-mts/1.sh`: today's PaSh 1.00x
+  (fell back to bash, compiler exception), 2022 PaSh **15.0x** (108.5 s → 7.2 s; the paper reads 12 to 15x). max-temp:
+  0.98x against **7.5x**. nfa-regex: 14.0x under both. Both versions lose on the 0.1 s unix50 script and on the two loop
+  scripts at this input size (nlp 1_1: 2022 PaSh parallelizes 1,061 of 1,063 iterations yet takes 428.7 s against bash's
+  48.6 s, about 0.4 s of just-in-time cost per iteration on small books). Every run gave bash's output. Table:
+  `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung2/2026-12-07_223903_1319954/vs_osdi22.md`; task 025
+  section 12.
+
+- **Not yet committed · PaSh · On 64 cores, today's PaSh with its own files does not reproduce the OSDI'22 paper;
+  the gap is PaSh's version, not the machine.** Rung 2 of task 025 (job 1319954, 64-core compute node, width 16,
+  small inputs, one script per group): of the paper's own scripts, nfa-regex at its 100 MB input gives 14.0x
+  (211 s → 15 s), but COVID `analytics-mts/1.sh` (paper: 12 to 15x) runs at 1.00x because PaSh's compiler
+  raises an exception and falls back to bash, `nlp/1_1.sh` (paper: about 5x) falls back 1,060 of 1,060 times
+  on the `> file` redirection in its loop body, and the AvgTemp and FileEnc scripts fall back too. The same six
+  Koala scripts behave as in the November Mac-VM run: the two that split there split here with higher ratios
+  (nfa-regex 4.3x → 10.7x, covid/1 1.5x → 1.9x), the three that fell back fall back for the same reasons. The
+  Xeon core is 2.5 to 5 times slower than the M5 Pro core, so bash is slower on JARVIS and ratios rise while
+  PaSh's absolute time barely moves (nfa-regex 1.9 s against 2.0 s). Table and traps:
+  `ai_docs/tasks/025_pash_suite_on_jarvis_64_cores.md` section 12; data in
+  `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung2/2026-12-07_223903_1319954/` (`vs_mac.md`,
+  `status.md`). Next: the same six scripts under PaSh's 2022 artifact branch (job 1320324).
+
+## 2026-12-07
+
+- **Not yet committed · PaSh · On a 64-core JARVIS node, PaSh's speedup climbs to 27.7x.** Rung 1 of
+  task 025 (job 1319921, compute node c032: 2 × 32 Xeon Platinum 8358 cores, no hyper-threading, 251 GB,
+  the OSDI'22 paper's core count): a back-reference `grep` over 52 million lines (546 MB) took 68.6 s
+  under bash and 9.3, 5.0, 3.1 and 2.5 s under PaSh at widths 8, 16, 32 and 64 (7.4x, 13.6x, 22.3x,
+  27.7x), outputs identical in 80 of 80 runs, every one of 51 compiled parts executed. Inputs in memory
+  gave the same times as on the shared filesystem. On the 2.6-million-line input (27 MB, the VM
+  benchmark's size) the speedup peaks at 4.3x at width 16 and falls at 32 and 64: 27 MB is only 27 of
+  PaSh's 1 MB batches, the same limit that held the 8-core VM at 4.47x. Details and the plan for the
+  suite reruns: `ai_docs/tasks/025_pash_suite_on_jarvis_64_cores.md` section 12; data in
+  `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/smoke/2026-12-07_214906_1319921/`.
+
 ## 2026-12-01
 
 - **Not yet committed · PaSh · PaSh ran every parallel script it compiled; the missing speedup comes from the small inputs, not from an unused compiler.**

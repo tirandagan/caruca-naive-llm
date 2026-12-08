@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #1B1F2A; }
+    #s1-title { position: absolute; left: 160px; top: 150px; font-size: 84px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; width: 1600px; }
+    .s1-row { position: absolute; left: 160px; width: 1600px; height: 120px; }
+    #s1-row-today { top: 480px; } #s1-row-old { top: 700px; }
+    .s1-label { position: absolute; left: 0; top: 0; font-size: 38px; font-weight: 600; }
+    .s1-bar { position: absolute; left: 0; top: 60px; height: 56px; border-radius: 10px; transform-origin: left center; }
+    #s1-bar-today { background: #C8471B; width: 1600px; } #s1-bar-old { background: #0F7B6C; width: 104px; }
+    .s1-secs { position: absolute; top: 60px; font-size: 44px; font-weight: 700; line-height: 56px; white-space: nowrap; }
+    #s1-secs-today { right: 0; top: 0; line-height: 46px; color: #C8471B; } #s1-secs-old { left: 130px; color: #0F7B6C; }
+    #s1-note { position: absolute; left: 160px; top: 900px; font-size: 38px; color: #5F6672; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <div id="s1-title" class="clip" data-start="0" data-duration="9">Same machine. Same script. Same annotation files.<br/>Two versions of PaSh.</div>
+    <div id="s1-row-today" class="s1-row clip" data-start="2" data-duration="7">
+      <div class="s1-label" data-var-text="today_label">PaSh today (42a8b87)</div>
+      <div id="s1-bar-today" class="s1-bar"></div>
+      <div id="s1-secs-today" class="s1-secs">108 s — ran as plain bash</div>
+    </div>
+    <div id="s1-row-old" class="s1-row clip" data-start="3.2" data-duration="5.8">
+      <div class="s1-label" data-var-text="old_label">PaSh 2022 (OSDI artifact)</div>
+      <div id="s1-bar-old" class="s1-bar"></div>
+      <div id="s1-secs-old" class="s1-secs">7 s — split across 16 copies, 15x</div>
+    </div>
+    <div id="s1-note" class="clip" data-hold data-start="4.6" data-duration="4.4">The COVID script of the OSDI'22 paper, 3.6 GB input, one 64-core node. Output identical.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+        tl.fromTo("#s1-row-today .s1-label", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.0);
+    tl.fromTo("#s1-bar-today", { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "power2.inOut" }, 2.2);
+    tl.fromTo("#s1-secs-today", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.6);
+    tl.fromTo("#s1-row-old .s1-label", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.2);
+    tl.fromTo("#s1-bar-old", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power4.out" }, 3.5);
+    tl.fromTo("#s1-secs-old", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 3.9);
+    tl.fromTo("#s1-note", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2 }, 4.6);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

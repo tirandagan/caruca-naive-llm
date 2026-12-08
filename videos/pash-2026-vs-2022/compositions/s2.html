@@ -1,0 +1,41 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #1B1F2A; }
+    #s2-title { position: absolute; left: 160px; top: 140px; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; }
+    .s2-box { position: absolute; top: 440px; height: 110px; border: 4px solid #1B1F2A; border-radius: 10px; font-family: "JetBrains Mono", monospace; font-size: 30px; line-height: 102px; text-align: center; background: #F4F1EA; }
+    .s2-pipe { position: absolute; top: 481px; height: 28px; background: #1B1F2A; border-radius: 14px; transform-origin: left center; }
+    #s2-cap, #s2-cap2 { position: absolute; left: 160px; width: 1600px; font-size: 40px; line-height: 1.35; }
+    #s2-cap { top: 680px; } #s2-cap2 { top: 800px; }
+    #s2-cap b, #s2-cap2 b { color: #0F7B6C; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1920" data-height="1080">
+    <div id="s2-title" class="clip" data-start="0" data-duration="14">How PaSh splits a pipeline</div>
+    <div id="s2-b1" class="s2-box clip" data-start="0.6" data-duration="13.4" style="left:160px;width:150px">cat</div>
+    <div id="s2-p1" class="s2-pipe clip" data-start="0.9" data-duration="13.1" style="left:310px;width:40px"></div>
+    <div id="s2-b2" class="s2-box clip" data-start="1.0" data-duration="13.0" style="left:350px;width:150px">sed</div>
+    <div id="s2-p2" class="s2-pipe clip" data-start="1.3" data-duration="12.7" style="left:500px;width:40px"></div>
+    <div id="s2-b3" class="s2-box clip" data-start="1.4" data-duration="12.6" style="left:540px;width:150px">cut</div>
+    <div id="s2-p3" class="s2-pipe clip" data-start="1.7" data-duration="12.3" style="left:690px;width:40px"></div>
+    <div id="s2-b4" class="s2-box clip" data-start="1.8" data-duration="12.2" style="left:730px;width:200px">sort -u</div>
+    <div id="s2-p4" class="s2-pipe clip" data-start="2.1" data-duration="11.9" style="left:930px;width:40px"></div>
+    <div id="s2-b5" class="s2-box clip" data-start="2.2" data-duration="11.8" style="left:970px;width:150px">cut</div>
+    <div id="s2-p5" class="s2-pipe clip" data-start="2.5" data-duration="11.5" style="left:1120px;width:40px"></div>
+    <div id="s2-b6" class="s2-box clip" data-start="2.6" data-duration="11.4" style="left:1160px;width:150px">sort</div>
+    <div id="s2-p6" class="s2-pipe clip" data-start="2.9" data-duration="11.1" style="left:1310px;width:40px"></div>
+    <div id="s2-b7" class="s2-box clip" data-start="3.0" data-duration="11.0" style="left:1350px;width:190px">uniq -c</div>
+    <div id="s2-p7" class="s2-pipe clip" data-start="3.3" data-duration="10.7" style="left:1540px;width:40px"></div>
+    <div id="s2-b8" class="s2-box clip" data-start="3.4" data-duration="10.6" style="left:1580px;width:180px">awk -v</div>
+    <div id="s2-cap" class="clip" data-start="4.0" data-duration="10">PaSh reads each command's options to learn <b>where its input comes from</b>.</div>
+    <div id="s2-cap2" class="clip" data-hold data-start="8.0" data-duration="6">Then it joins the stages into one graph and splits the work over the cores. <b>No input pipe, no graph.</b></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s2-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    const boxes = ["#s2-b1","#s2-b2","#s2-b3","#s2-b4","#s2-b5","#s2-b6","#s2-b7","#s2-b8"]; const pipes = ["#s2-p1","#s2-p2","#s2-p3","#s2-p4","#s2-p5","#s2-p6","#s2-p7"];
+    boxes.forEach((b, i) => tl.fromTo(b, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.6 + i * 0.4));
+    pipes.forEach((p, i) => tl.fromTo(p, { scaleX: 0 }, { scaleX: 1, duration: 0.25, ease: "power2.out" }, 0.9 + i * 0.4));
+    tl.fromTo("#s2-cap", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 4.0);
+    tl.fromTo("#s2-cap2", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 8.0);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

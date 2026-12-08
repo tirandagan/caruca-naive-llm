@@ -16,8 +16,8 @@ RES=${1:?result dir}; mkdir -p "$RES/logs"
 PASH_BIN=${PASH_BIN:-$HOME/pash/python_pkgs/bin/pash}
 export PASH_TOP=${PASH_TOP:-$HOME/pash/src/pash}
 REPS=${REPS:-3}
-SMALL_COPIES=${SMALL_COPIES:-1}      # dict copies for the "small" input (about the VM's 2.6 M lines when dict ~ 2.6 M lines)
-LARGE_COPIES=${LARGE_COPIES:-10}
+SMALL_LINES=${SMALL_LINES:-2600000}   # the VM benchmark's size: about 5 s of back-reference grep under bash there
+LARGE_LINES=${LARGE_LINES:-52000000}  # 20x that: bash well over a minute, so 64 copies have work (about 500 1 MB batches)
 INPUTS_GPFS=${INPUTS_GPFS:-$HOME/t025/inputs}
 INPUTS_SHM=/dev/shm/t025_inputs
 PATTERN='(.)(.)\2\1'
@@ -45,8 +45,9 @@ if [ ! -s "$INPUTS_GPFS/dict.txt" ]; then
     curl -sfk https://atlas.cs.brown.edu/data/dummy/dict.txt > "$INPUTS_GPFS/dict.txt" || cp /usr/share/dict/words "$INPUTS_GPFS/dict.txt"
     "$PASH_TOP/../../scripts/append_nl_if_not.sh" "$INPUTS_GPFS/dict.txt" 2>/dev/null || true
 fi
-mk() { local n=$1 out=$2; if [ ! -s "$out" ]; then : > "$out"; for ((i=0;i<n;i++)); do cat "$INPUTS_GPFS/dict.txt" >> "$out"; done; fi; }
-mk "$SMALL_COPIES" "$INPUTS_GPFS/small.txt"; mk "$LARGE_COPIES" "$INPUTS_GPFS/large.txt"
+DICT_LINES=$(wc -l < "$INPUTS_GPFS/dict.txt"); echo "dict lines: $DICT_LINES"
+mk() { local target=$1 out=$2 n; n=$(( (target + DICT_LINES - 1) / DICT_LINES )); echo "$out: $n copies of dict"; if [ ! -s "$out" ]; then : > "$out"; for ((i=0;i<n;i++)); do cat "$INPUTS_GPFS/dict.txt" >> "$out"; done; fi; }
+mk "$SMALL_LINES" "$INPUTS_GPFS/small.txt"; mk "$LARGE_LINES" "$INPUTS_GPFS/large.txt"
 cp -u "$INPUTS_GPFS/small.txt" "$INPUTS_GPFS/large.txt" "$INPUTS_SHM/"
 for f in dict small large; do echo "$f: $(wc -lc < "$INPUTS_GPFS/$f.txt") (lines bytes)"; done
 sha256sum "$INPUTS_GPFS/small.txt" "$INPUTS_SHM/small.txt" | cut -c1-16

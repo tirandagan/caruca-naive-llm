@@ -7,8 +7,8 @@
 #SBATCH --exclusive
 #SBATCH --mem=250G                          # the compute QoS caps a node at mem=250G; --mem=0 is refused
 #SBATCH --time=01:30:00
-#SBATCH --output=naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/jobs/logs/%x-%j.out
-#SBATCH --error=naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/jobs/logs/%x-%j.err
+#SBATCH --output=logs/%x-%j.out               # relative to jobs/ (jarvis submit cd's there); the script cd's to its own folder
+#SBATCH --error=logs/%x-%j.err
 #SBATCH --mail-type=END,FAIL
 # ATTRIBUTION-NOTICE:START -- required by LICENSE-TEMPLATES.md, do not remove
 # caruca-naive-llm job script. Created by Tiran Dagan. Copyright (c) 2026 Tiran Dagan.

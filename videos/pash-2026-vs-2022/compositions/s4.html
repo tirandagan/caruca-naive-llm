@@ -1,0 +1,46 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #1B1F2A; }
+    #s4-title { position: absolute; left: 160px; top: 120px; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; }
+    #s4-title span { color: #C8471B; }
+    #s4-cmd { position: absolute; left: 160px; top: 250px; font-family: "JetBrains Mono", monospace; font-size: 46px; }
+    #s4-cmd b { font-weight: 400; background: rgba(27,31,42,0.1); padding: 6px 14px; border-radius: 8px; }
+    .s4-col { position: absolute; top: 400px; width: 760px; height: 440px; border-radius: 12px; border: 4px solid; padding: 28px; font-size: 34px; line-height: 1.3; }
+    #s4-old { left: 160px; border-color: #0F7B6C; } #s4-new { left: 1000px; border-color: #C8471B; }
+    .s4-col h3 { font-size: 34px; margin-bottom: 20px; }
+    #s4-old h3 { color: #0F7B6C; } #s4-new h3 { color: #C8471B; }
+    .s4-tag { display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 40px; border: 3px solid #1B1F2A; border-radius: 8px; padding: 8px 18px; }
+    .s4-test { font-family: "JetBrains Mono", monospace; font-size: 34px; margin-top: 26px; white-space: nowrap; }
+    .s4-res { font-size: 34px; margin-top: 26px; line-height: 1.3; }
+    #s4-foot, #s4-foot2 { position: absolute; left: 160px; width: 1600px; font-size: 34px; color: #5F6672; }
+    #s4-foot { top: 880px; } #s4-foot2 { top: 940px; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1920" data-height="1080">
+    <div id="s4-title" class="clip" data-start="0" data-duration="13.0">Cause 2 · <span>the output file is not recognised</span></div>
+    <div id="s4-cmd" class="clip" data-start="0.4" data-duration="12.6">cat book | tr … | sort | uniq -c <b>&gt; out.txt</b></div>
+    <div id="s4-old" class="s4-col clip" data-start="1.4" data-duration="11.6">
+      <h3>PaSh 2022</h3>
+      <div>The parser hands over the descriptor&nbsp; <span class="s4-tag">1</span></div>
+      <div class="s4-test">is it standard output?&nbsp; <b>== 1</b> &nbsp;✓</div>
+      <div class="s4-res" style="color:#0F7B6C">The file is attached to the command's output. The region is parallelized.</div>
+    </div>
+    <div id="s4-new" class="s4-col clip" data-start="4.0" data-duration="9.0">
+      <h3>PaSh today</h3>
+      <div>The new parser hands over&nbsp; <span class="s4-tag">('fixed', 1)</span></div>
+      <div class="s4-test">same test: &nbsp;<b>== 1</b> &nbsp;✗</div>
+      <div class="s4-res" style="color:#C8471B">"Unhandled redirection." PaSh gives up on the region and runs it as plain bash.</div>
+    </div>
+    <div id="s4-foot" class="clip" data-hold data-start="6.5" data-duration="6.5">Every NLP script writes one result file per book. All 1,060 iterations fell back.</div>
+    <div id="s4-foot2" class="clip" data-hold data-start="10.0" data-duration="3.0">The weather scripts too.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s4-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    tl.fromTo("#s4-cmd", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.4);
+    tl.fromTo("#s4-old", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 1.4);
+    tl.fromTo("#s4-new", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.45, ease: "power4.out" }, 4.0);
+    tl.fromTo("#s4-foot", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 6.5);
+    tl.fromTo("#s4-foot2", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 10.0);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

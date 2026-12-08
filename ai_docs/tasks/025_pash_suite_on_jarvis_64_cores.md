@@ -24,13 +24,23 @@ when copying or adapting this file. See `LICENSE-TEMPLATES.md` for the full term
 
 # Task 025: Rerun the PaSh comparisons on JARVIS, on a machine like the OSDI'22 paper's
 
-> **Status (2026-12-07):** plan written, then revised the same evening with Tiran's three questions
+> **Status (2026-12-08, 01:50 EST):** rung 2 done (job 1319954): PaSh's own files do **not** reproduce the paper on today's PaSh;
+> only nfa-regex matches (14x); COVID, NLP, AvgTemp and the FileEnc loop fall back. Rung 2b (the paper's 2022 PaSh branch on the
+> same six scripts) is running as job 1320324; section 12 has the tables. Earlier: **rung 1 done and its gate passed** (job 1319921: PaSh 27.7x over bash
+> at width 64 on a 546 MB input, all traps green; section 12). Next: rung 2, one script per group at small
+> size, on Tiran's word. Earlier the same day: plan written, then revised the same evening with Tiran's three questions
 > (section 1a) and a gated ladder with traps (section 8). **Rung 0 done the same evening:** the comparison
 > folder pushed to `~/caruca-naive-llm` on the cluster; PaSh `42a8b87` installed at `~/pash` with its own
 > virtual environment on a self-contained Python 3.12.16 (`~/.local/python3.12`), `pash-annotations` 0.2.4;
 > Koala `ccf25a5` at `~/koala`; a one-line script ran under PaSh on the login node with the right answer.
 > Rung 1's job (`naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/jobs/rung1_instrument.sbatch`)
-> is written and dry-run; **not submitted**. Tiran's two clarifications are folded in: a Python virtual
+> was dry-run, then **submitted on Tiran's word at 21:49 EST as job 1319921** (node c032, `compute-short`, started
+> within seconds; the node facts in its log confirm 64 cores allowed to the job, Xeon Platinum 8358, no
+> hyper-threading, 251 GB, `/tmp` local xfs 20 GB, `/dev/shm` 201 GB, no other tenant). A Jarvis-tool
+> bug found on the way (`jarvis submit` with no options handed the log folder to `sbatch`) was fixed as
+> version 1.2.1, verified with a one-core probe job (1319925), and merged the same evening
+> (tirandagan/stevens-jarvis PR #2); both skill clones on the Mac (`~/.claude/skills/jarvis` and the
+> repo's `.claude/skills/jarvis`, the one on the PATH) are on `main` at the merge. Tiran's two clarifications are folded in: a Python virtual
 > environment is a folder of packages, not a machine, and limits no cores (section 6); infrastructure
 > metrics are collected on every run (section 7). The hardware
 > match (section 2) and the software gap (section 3) were checked live on the cluster on 2026-12-07 at
@@ -480,4 +490,147 @@ g. **A Caruca v2 set.** The November runs compared PaSh's own files, the naive L
 
 ## 12. What was done, and where it differs from the plan
 
-*(to be written as the work proceeds)*
+### 2026-12-07 evening: rung 0 and rung 1 done, gate passed
+
+**Rung 0.** Pushed only the comparison folders (the whole repository is 1.5 GB, mostly run recordings;
+`JARVIS_PUSH` was overridden per push). On the login node: PaSh cloned and checked out at `42a8b87`,
+Koala at `ccf25a5`; Python 3.12.16 from python-build-standalone (release 20261201) unpacked under
+`~/.local/python3.12`; PaSh's venv made from it at `~/pash/python_pkgs` and `pip install -e ~/pash`
+(builds `r_split`, `r_wrap`, `r_merge`, `eager`, `split` with gcc 13); `pash-annotations` 0.2.4,
+`libdash` 0.5.3 as wheels. A one-line script ran under PaSh with bash's answer. Differences from the
+plan: none in substance; the GitHub "latest release" lookup needed the `%2B`-encoded asset name.
+
+**Rung 1, job 1319921** (`compute-short`, node c032, submitted 21:49:05, started 21:49:06, 17 m 33 s,
+COMPLETED, exit 0). Node facts as planned (section 2 confirmed from inside the job: 64 cores allowed,
+Xeon Platinum 8358, one thread per core, 4 NUMA nodes of 16, 251 GB, `/tmp` local xfs 20 GB, `/dev/shm`
+201 GB, load 0, no tenant). Inputs built from atlas' `dict.txt` (650,722 lines, 6.8 MB): small = 4
+copies, 2,602,888 lines, 27 MB; large = 80 copies, 52,057,760 lines, 546 MB. Back-reference grep
+(`(.)(.)\2\1`), 3 repeats, medians:
+
+| Input | bash | PaSh w1 | w2 | w4 | w8 | w16 | w32 | w64 |
+|---|---|---|---|---|---|---|---|---|
+| small, 27 MB (27 batches) | 3.43 s | 3.82 s (0.90x) | 2.13 (1.61x) | 1.27 (2.70x) | 0.93 (3.69x) | 0.79 (**4.34x**) | 0.86 (3.99x) | 1.23 (2.79x) |
+| large, 546 MB (546 batches) | 68.6 s | 70.4 s (0.97x) | | | 9.29 (7.38x) | 5.03 (13.6x) | 3.07 (22.3x) | 2.48 (**27.7x**) |
+
+Inputs in `/dev/shm` gave the same numbers to the second decimal (large w64: 2.43 s, 28.2x), so the
+GPFS-against-memory gap is nil for this job (I/O trap: green; inputs may stay on GPFS, re-checked per
+group in rung 2). Whole-tree CPU seconds stayed at 72 to 75 for every width against 68.7 under bash:
+the copies share the work, they do not add work. Cores busy during the w64 runs: 31 to 34 mean, 57 peak
+(1 s sampling over 2.4 s runs). PaSh's fixed cost on this node: +0.4 s (small) to +1.8 s (large) at
+width 1. Peak RSS: PaSh w1 301 MB, otherwise 20 to 70 MB; the node's used memory never left 31 to 32 GB.
+**All twelve traps that apply to this rung are green:** 80 of 80 outputs equal bash's; 51 of 51 compiled
+parts executed; 51 of 51 width lines as requested; repeat spread ≤ 1.16 (one w1 small outlier 4.43 s
+against 3.82); atlas reachable from the node.
+
+**Reading.** The instrument climbs with width on this hardware: 7.4x at 8, 13.6x at 16, 22.3x at 32,
+27.7x at 64 copies on a 546 MB input. The small input tops out at width 16 (4.3x) because 27 MB is 27
+of PaSh's 1 MB batches, which is also why the VM saw 4.47x at width 8 on this size. **Gate for rung 2
+passed.** Results: `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/smoke/2026-12-07_214906_1319921/`
+(`ladder.tsv`, `ladder_summary.md`, `node.txt`, `telemetry.csv`, PaSh logs).
+
+### 2026-12-07 night: rung 2 built and submitted (job 1319954), after two false starts
+
+Rung 2 = `rung2/run_rung2.py` (the six Koala scripts through the November run's recorded command lines
+with the VM's paths rewritten, plus six of the paper's own scripts on Koala-derived inputs), `prep_inputs.sh`,
+`check_run.py` (the traps, generic over `results.jsonl`), `compare_mac.py` (side by side with the Mac VM, asked
+for by Tiran), `jobs/rung2_small.sbatch` (compute-short, whole node, 3 h). Not run on the bare install: Koala
+`web-search`, `file-mod`, `bio` and the paper's web-index (their tools install with `sudo apt`).
+
+Two jobs were cancelled by me within minutes, both my mistakes, both caught by reading the log at the first
+check rather than at the end: **1319939**: compute nodes have no `git`, Koala's `fetch.sh` locates its
+checkout with `git rev-parse`, so every fetch failed in 1 ms and the runner timed scripts with no inputs (fix:
+inputs fetched on the login node, 8 GB in 4 minutes; a `git` shim answering only `rev-parse`; the runner now
+refuses to time a script whose inputs are missing). **1319950**: PaSh's compilation server opens `--log_file`
+relative to the *script's* working directory, and the runner passed a relative path, so the server died and
+every PaSh run failed after a 33 s socket wait (fix: absolute result paths; verified on the login node with one
+script before resubmitting). Also learned: with `-d 2` the `(4) Will execute script in` line goes to the log
+file, not stderr, so the "log-loss" trap compares the two rather than expecting stderr to hold more.
+Node time wasted: about 5 minutes.
+
+**Rung 2 result (job 1319954, c032, 1 h 15 m, exit 0, 84 timed runs; `rung2/2026-12-07_223903_1319954/`).**
+PaSh's own files, width 16, small inputs, medians of three, next to the Mac VM (November, 8 cores, width 8):
+
+| script | bash s Mac / JARVIS | PaSh s Mac / JARVIS | speedup Mac / JARVIS | PaSh did (both) |
+|---|---|---|---|---|
+| oneliners/nfa-regex, 10 MB | 8.2 / 21.0 | 1.9 / 2.0 | 4.3x / 10.7x | split |
+| unixfun/1, 31 MB | 0.07 / 0.12 | 0.20 / 0.56 | 0.34x / 0.20x | split (a tenth-of-a-second script) |
+| covid/1, 3.6 GB | 10.0 / 26.9 | 6.7 / 13.9 | 1.5x / 1.9x | split |
+| nlp/count_words, 1.1 GB | 30.3 / 153.5 | 47.9 / 342.4 | 0.63x / 0.45x | fell back: `> file` in the loop body ("unhandled redirection"), 3,000 times |
+| weather/temp-analytics | 4.4 / (invalid) | 4.6 / (invalid) | 0.95x / – | fell back; the JARVIS row is invalid (my runner had not created the folder the script writes into; fixed) |
+| analytics/nginx, 128 MB | 1.3 / 4.6 | 1.5 / 5.4 | 0.88x / 0.84x | fell back: `[[`, `mkdir`, a shell function treated as side-effectful |
+
+The paper's own scripts on the same node: nfa-regex at its 100 MB input **14.0x** (211.0 → 15.1 s, split);
+unix50 1.sh 0.17x (0.11 s script); COVID `analytics-mts/1.sh` **1.00x, fell back** (compiler exception in
+`combine_pipe`); `nlp/1_1.sh` **0.42x, fell back 1,060 times** (redirections); max-temp process step 0.98x,
+fell back (same `combine_pipe` exception); `encrypt_files` 0.49x, fell back on all 23 parts (its output
+differs even between two bash runs: openssl's random salt; not a PaSh fault). Every PaSh run gave bash's output
+and executed every compiled part. Readings: the Xeon core is 2.5 to 5 times slower than the M5 Pro core on
+these jobs, so bash is slower on JARVIS and the speedup ratio rises while PaSh's absolute time barely moves
+(nfa-regex 1.9 against 2.0 s); where PaSh fell back on the Mac it falls back here for the same reasons.
+**Answer to Tiran's question "did PaSh's own performance match the paper?": no.** Only nfa-regex matches or
+beats the paper's Classics median (about 6 to 7x). COVID (paper 12 to 15x), NLP (about 5x), AvgTemp and the
+FileEnc loop all fell back under today's PaSh (`42a8b87`), on script shapes the 2022 artifact parallelized.
+The gap is PaSh's version, not the machine; a compiler exception cannot come from core speed or bash version.
+Traps that fired and were explained: weather (runner fault, fixed), encrypt_files (non-deterministic output;
+the checker now says so), "load above 2" (the tail of our own previous run, not a tenant; the trap will read the
+tenant list instead). The result folder came back at 1 GB because every run's stdout was kept; the runner now
+keeps hashes only. The two Koala scripts that split did so with the same part counts as on the Mac (1→1).
+
+**Rung 2b (decision c taken as the diagnostic, Tiran's word 2026-12-08 01:40):** PaSh's artifact branch
+`osdi22-ae` (`bf30e0c2`, 2025-06-26) installed alongside at `~/pash-osdi22` on the login node: libdash and
+the C runtime built with gcc 13 (libffi headers absent, build fine), `jsonpickle`, `pexpect`, `graphviz`,
+`numpy` into its `python_pkgs` with the system Python 3.9 (`pa.sh` runs `python3 -S`); a tiny script
+parallelized at width 4, and the paper's unix50 1.sh split through the runner. The runner now takes the
+launcher, `PASH_TOP`, extra flags and a version label from the environment and reads the 2022 log format
+(parts sent = "(2) Before asking the daemon", compiled = "Optimized script saved in", executed = "Compiler
+exited with code: 0"; no "(4) Will execute" line in that version). `jobs/rung2b_osdi22.sbatch` runs the six
+paper scripts with the artifact's PaSh-JIT flags (`--r_split --dgsh_tee --r_split_batch_size 1000000
+--parallel_pipelines --profile_driven`), width 16; `rung2/compare_versions.py` writes the fallback-vs-split
+table. **Submitted as job 1320324 at 01:49 EST**; results go to `rung2b/`.
+
+**Rung 2b result (job 1320324, c032, 49 m, exit 0; `rung2b/2026-12-08_014800_1320324/`, table `rung2/…_1319954/vs_osdi22.md`).**
+The paper's six scripts, same node, inputs and files, width 16, medians of three: today's PaSh against the artifact branch.
+
+| script | 42a8b87 (today) | osdi22-ae (artifact) |
+|---|---|---|
+| nfa-regex, 100 MB | split, 14.0x | split, 14.0x |
+| unix50 1.sh (0.1 s script) | split, 0.17x | split, 0.19x |
+| COVID analytics-mts 1.sh, 3.6 GB | **fell back, 1.00x** | **split, 15.0x** (108.5 → 7.2 s) |
+| nlp 1_1.sh, 1,060-book loop | fell back on every part, 0.42x | split 1,061 of 1,063 parts, **0.11x** (48.6 → 428.7 s) |
+| max-temp process, 930 MB | **fell back, 0.98x** | **split, 7.5x** (14.3 → 1.9 s) |
+| encrypt_files loop | fell back on 23 parts, 0.49x | split 21 of 23 parts, 0.41x |
+
+Every PaSh run gave bash's output (encrypt_files differs between bash runs too: openssl's salt). **Reading.** The
+2022 PaSh reproduces the paper's COVID speedup (paper: about 12 to 15x; here 15.0x) and parallelizes max-temp
+(7.5x) on the very scripts where today's PaSh falls back to bash with a compiler exception. The machine is
+therefore capable of the paper's numbers; the regression is in today's PaSh (`42a8b87`, 2026) for pipelines
+with comments between stages and the `head -n1`-style tails (the `combine_pipe` exception) and for `> file`
+redirections inside loop bodies. Two results hold for both versions: tiny scripts lose to PaSh's start-up, and
+the loop scripts (nlp 1_1, encrypt_files) run *slower* under PaSh at this input size even when every iteration
+is parallelized, about 0.4 s of just-in-time cost per iteration on books of a few hundred kilobytes. The
+paper's NLP (about 5x) and FileEnc (20 to 33x) bars used full-size inputs, so rung 3 must run those groups at
+full size before saying anything about them; the "47 ms per JIT invocation" in the paper is far below the 0.4 s
+seen here and is itself worth measuring. Traps: the "load above 2" lines are the tail of our own previous runs
+(no tenant), to be replaced by the tenant check. **Decision c is therefore live:** phase 1 (the paper's suite at
+full size, PaSh's own files) should run under *both* PaSh versions, the 2022 branch for the paper's numbers
+and `42a8b87` because every annotation set here was tested against it; phase 3 stays on `42a8b87`.
+
+**Why (research of both codebases, 2026-12-08, written for Michael in `pash_2026_vs_2022.md` in the run folder):**
+(1) `> file` redirections: `shasta` 0.5 gives the descriptor as `('fixed', 1)`, PaSh's `Redirection` keeps the pair and
+tests `== 1`, so every output redirection is "unhandled" and the region runs as bash (NLP, weather); the 2022 code is
+identical but received the integer from `libdash`. (2) `pash-annotations` 0.2.4 parsing: no `-v` entry for awk, attached
+values (`head -n1`) not recognised, so the command loses stdin and `pipe_append` asserts (COVID, AvgTemp, Unix50 tails); the
+2022 JSON annotations had a default "stdin → stdout" case. Both reproduced on the login node by bisection (`head -n 1`
+compiles, `head -n1` does not; `awk '{…}'` compiles, `awk -v x=1 '{…}'` does not). Listed as B6/B7 in the PaSh faults
+file for Tiran's review before anything goes upstream.
+
+**For Michael (2026-12-08, Tiran's request):** `pash_2026_vs_2022_one_pager.md` + PDF in the run folder (what is wrong,
+where it fails, the fix, the impact; short sentences), and a 71-second HyperFrames film `videos/pash-2026-vs-2022/`
+(storyline "one pipeline, two PaSh versions": the COVID script's bars 108 s vs 7 s, how PaSh joins stages, awk losing its
+input, the `('fixed', 1)` test, the two fixes, the impact; silent, no music source signed in; render under `renders/`,
+git-ignored). Checked with `hyperframes check` (0 errors), frames read before rendering.
+
+**Also found.** The Jarvis tool's `submit` dropped an empty options argument (fixed, 1.2.1, PR #2 merged
+the same evening); two clones of the skill exist on the Mac and the PATH command used the repo one.
+SLURM's `sacct` at job exit still reports RUNNING and empty MaxRSS (accounting lags); the job script's
+own per-run `time` figures are the memory record.

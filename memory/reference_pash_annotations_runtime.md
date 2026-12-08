@@ -5,6 +5,17 @@ metadata:
   type: reference
 ---
 
+**2026-12-08, two causes of PaSh `42a8b87` falling back where the OSDI'22 artifact (`osdi22-ae`) parallelizes (verified on
+JARVIS by bisection and by running both versions on the same node):** (1) `> file` redirections: `shasta` 0.5 gives the fd
+as `('fixed', 1)`; `src/pash/compiler/ir_defs/redirection.py:16` keeps the pair, `is_for_stdout()` tests `== 1` → "Unhandled
+redirection", `NotImplementedError`, region runs as bash (all NLP/weather scripts); 2022 code identical on an integer fd.
+(2) `pash-annotations` 0.2.4 parser (`parser/parser.py`): a word is an option only if listed and followed by its value as a
+separate word, else operand parsing starts; `awk.json` has no `-v`, `head -n1`/`head -1`/`tail -n 1` are attached values →
+the command loses stdin → `ir.py:596 pipe_append` `assert not other_in is None`. `head -n 1` and `awk '{…}'` compile. 2022
+JSON annotations had a default stdin→stdout case. Write-up: `comparisons/2026-12-07_pash_suite_jarvis/pash_2026_vs_2022.md`;
+faults list B6/B7. The 2022 branch is installed at `~/pash-osdi22` on JARVIS (system py3.9, `pa.sh`, flags
+`--r_split --dgsh_tee --r_split_batch_size 1000000 --parallel_pipelines --profile_driven`).
+
 Established 2026-10-20 while analysing naive runs 7 (cut) and 9 (sort), by reading and running
 `pash_annotations` 0.2.4 in the Lima VM `pash`. Related: [[project-naive-claude-code-arm]],
 [[reference-naive-run-playbook]], [[pash-grep-annotation-current-vs-json]].

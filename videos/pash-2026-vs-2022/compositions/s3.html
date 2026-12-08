@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #1B1F2A; }
+    #s3-title { position: absolute; left: 160px; top: 120px; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; }
+    #s3-title span { color: #C8471B; }
+    #s3-cmd { position: absolute; left: 160px; top: 260px; font-family: "JetBrains Mono", monospace; font-size: 46px; }
+    .s3-w { display: inline-block; padding: 6px 14px; border-radius: 8px; margin-right: 18px; }
+    .s3-tag { position: absolute; font-size: 30px; font-weight: 600; color: #C8471B; top: 345px; white-space: nowrap; }
+    #s3-tag1 { left: 160px; } #s3-tag2 { left: 400px; } #s3-tag3 { left: 740px; }
+    #s3-pipe-in { position: absolute; left: 160px; top: 500px; width: 380px; height: 28px; border-radius: 14px; background: #1B1F2A; }
+    #s3-pipe-in-broken { position: absolute; left: 160px; top: 500px; width: 380px; height: 28px; border-radius: 14px; border: 4px dashed #C8471B; }
+    #s3-awk { position: absolute; left: 560px; top: 455px; width: 220px; height: 118px; border: 4px solid #1B1F2A; border-radius: 10px; font-family: "JetBrains Mono", monospace; font-size: 34px; line-height: 110px; text-align: center; }
+    #s3-stdin { position: absolute; left: 160px; top: 440px; font-size: 30px; color: #5F6672; }
+    #s3-why { position: absolute; left: 160px; top: 620px; width: 1020px; font-size: 36px; line-height: 1.32; }
+    #s3-why b { color: #C8471B; }
+    #s3-sib { position: absolute; left: 160px; top: 930px; font-size: 30px; color: #5F6672; font-family: "JetBrains Mono", monospace; }
+    #s3-old { position: absolute; left: 1240px; top: 440px; width: 520px; height: 330px; border: 4px solid #0F7B6C; border-radius: 12px; padding: 28px; }
+    #s3-old h3 { font-size: 34px; color: #0F7B6C; margin-bottom: 18px; }
+    #s3-old p { font-size: 32px; line-height: 1.35; }
+    #s3-ok { position: absolute; left: 1268px; top: 790px; font-size: 34px; color: #0F7B6C; font-weight: 600; }
+    #s3-old .s3-okpipe { margin-top: 26px; height: 28px; border-radius: 14px; background: #0F7B6C; width: 440px; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div id="s3-title" class="clip" data-start="0" data-duration="15.0">Cause 1 · <span>awk loses its input</span></div>
+    <div id="s3-cmd" class="clip" data-start="0.4" data-duration="14.6"><span class="s3-w" id="s3-w1">-v</span><span class="s3-w" id="s3-w2">OFS="\t"</span><span class="s3-w" id="s3-w3">'{print $2,$1}'</span></div>
+    <div id="s3-tag1" class="s3-tag clip" data-start="2.2" data-duration="12.8">"the program"</div>
+    <div id="s3-tag2" class="s3-tag clip" data-start="2.7" data-duration="12.3">"an input file"</div>
+    <div id="s3-tag3" class="s3-tag clip" data-start="3.2" data-duration="11.8">"an input file"</div>
+    <div id="s3-stdin" class="clip" data-start="0.8" data-duration="14.2">standard input</div>
+    <div id="s3-pipe-in" class="clip" data-start="0.8" data-duration="3.4"></div>
+    <div id="s3-pipe-in-broken" class="clip" data-start="4.2" data-duration="10.8"></div>
+    <div id="s3-awk" class="clip" data-start="0.8" data-duration="14.2">awk</div>
+    <div id="s3-why" class="clip" data-start="1.4" data-duration="13.6">Today's option table for awk has <b>no entry for -v</b>. The parser stops at the first unknown word and calls everything after it an operand. So awk's standard input is <b>no longer an input</b>. The pipe cannot be joined. PaSh runs the script as plain bash.</div>
+    <div id="s3-sib" class="clip" data-hold data-start="6.5" data-duration="8.5">Same with attached values: head -n1, head -1, tail -n 1 &nbsp;(head -n 1 works)</div>
+    <div id="s3-old" class="clip" data-start="8.6" data-duration="6.4">
+      <h3>PaSh 2022</h3>
+      <p>One rule for awk and head, whatever the options: input is standard input, output is standard output.</p>
+      <div class="s3-okpipe" id="s3-okpipe"></div>
+      </div>
+    <div id="s3-ok" class="clip" data-hold data-start="11.0" data-duration="4.0">The pipe joins. The script runs 15x faster.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s3-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    tl.fromTo("#s3-cmd", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.4);
+    tl.fromTo(["#s3-stdin", "#s3-pipe-in", "#s3-awk"], { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.8);
+    tl.fromTo("#s3-why", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 1.4);
+    [["#s3-w1", "#s3-tag1", 2.2], ["#s3-w2", "#s3-tag2", 2.7], ["#s3-w3", "#s3-tag3", 3.2]].forEach(([w, t, at]) => {
+      tl.fromTo(w, { backgroundColor: "rgba(200,71,27,0)" }, { backgroundColor: "rgba(200,71,27,0.18)", duration: 0.3 }, at);
+      tl.fromTo(t, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power4.out" }, at);
+    });
+    tl.fromTo("#s3-pipe-in", { opacity: 1 }, { opacity: 0, duration: 0.3, ease: "power3.in" }, 3.9);
+    tl.fromTo("#s3-pipe-in-broken", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 4.2);
+    tl.fromTo("#s3-sib", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 6.5);
+    tl.fromTo("#s3-old", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: "power4.out" }, 8.6);
+    tl.fromTo("#s3-okpipe", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 9.3);
+    tl.fromTo("#s3-ok", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25 }, 11.0);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

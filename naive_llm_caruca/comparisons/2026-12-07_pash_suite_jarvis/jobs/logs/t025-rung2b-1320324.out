@@ -1,0 +1,173 @@
+=== job === host=c032 date=2026-12-08T01:48:02-05:00 job=1320324 partition=compute-short cpus=64 mem_mb=256000 time_limit=2:00:00 width=16 reps=3 results=rung2b/2026-12-08_014800_1320324 pash=osdi22-ae
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:             251          30         218           0           5         221
+/dev/sda3      xfs     20G  176M   20G   1% /tmp
+tmpfs          tmpfs  201G   91M  201G   1% /dev/shm
+mmfs1          gpfs   1.2P  548T  616T  48% /mmfs1
+ 01:48:03 up 182 days, 13:13,  0 users,  load average: 0.00, 0.00, 0.00
+JOBID USER CPUS STATE
+1320324 tdagan 64 RUNNING
+Python 3.12.16
+/cm/local/apps/slurm/var/spool/job1320324/slurm_script: line 30: git: command not found
+PASH_LAUNCH=bash /home/tdagan/pash-osdi22/pa.sh PASH_FLAGS=--r_split --dgsh_tee --r_split_batch_size 1000000 --parallel_pipelines --profile_driven
+/cm/local/apps/slurm/var/spool/job1320324/slurm_script: line 30: git: command not found
+=== prep inputs === 2026-12-08T01:48:03-05:00
+=== prep start 2026-12-08T01:48:03-05:00 on c032
+--- oneliners: fetch.sh --small
+   900K .......... .......... .......... .......... .......... 92%  666M 0s
+   950K .......... .......... .......... .......... .......... 97%  127M 0s
+  1000K .......... .......... ....                            100%  578M=0.05s
+
+2026-12-08 01:48:03 (20.6 MB/s) - ‘1M.txt’ saved [1048576/1048576]
+
+[+] Generated IP lists in comm_small
+    - Total lines per file: 400000
+    - Common IPs: 200000
+    - Unique IPs per file: 200000
+    - Files: file1, file2
+
+real	0m4.297s
+user	0m3.981s
+sys	0m0.054s
+159M	/home/tdagan/koala/oneliners/inputs
+--- unixfun: fetch.sh --small
+
+real	0m0.005s
+user	0m0.003s
+sys	0m0.002s
+599M	/home/tdagan/koala/unixfun/inputs
+--- covid: fetch.sh --small
+
+real	0m0.006s
+user	0m0.001s
+sys	0m0.004s
+3.4G	/home/tdagan/koala/covid/inputs
+--- nlp: fetch.sh --small
+
+real	0m0.007s
+user	0m0.003s
+sys	0m0.001s
+1.1G	/home/tdagan/koala/nlp/inputs
+--- weather: fetch.sh --small
+Data already downloaded and extracted.
+
+real	0m0.006s
+user	0m0.002s
+sys	0m0.002s
+893M	/home/tdagan/koala/weather/inputs
+--- analytics: fetch.sh --small
+routeviews.mrt already exists, skipping download.
+
+real	0m0.014s
+user	0m0.001s
+sys	0m0.004s
+2.0G	/home/tdagan/koala/analytics/inputs
+--- paper inputs
+-rw-r--r-- 1 tdagan tdagan 102700600 Dec  7 22:39 /home/tdagan/t025/paper_inputs/100M.txt
+unix50 links: 21
+=== prep done 2026-12-08T01:48:08-05:00
+{"path": "/home/tdagan/koala/oneliners/inputs/10M.txt", "bytes": 10270060, "sha256": "1fe0747163f9196dd805cb199795f539e16163760e2abd0bc4c9c329d7e7ebe2"}
+{"path": "/home/tdagan/koala/unixfun/inputs/1_30M.txt", "bytes": 31450500, "sha256": "b62913fea9236d7586422fcd101b7c827ae57e1846c9576e553b29656f4a26c3"}
+{"path": "/home/tdagan/koala/covid/inputs/in_small.csv", "bytes": 3589542298, "sha256": "0fb4718095268f86eaa399d1e3b5e832118342107633f0ed0c68f83165609eae"}
+{"path": "/home/tdagan/koala/weather/inputs/temperatures.small.txt", "bytes": 929999187, "sha256": "20170550620a4a6c3edd54144b9dc6ab1cd7d3b3aa8aabfd6a9ea89c51f0ebc2"}
+{"path": "/home/tdagan/t025/paper_inputs/100M.txt", "bytes": 102700600, "sha256": "bcd65689f4f74b3e108881569d257e1fca484e703057f1b29bb33803becfdf21"}
+{"path": "/home/tdagan/koala/nlp/inputs/pg-small", "files": 3000, "bytes": 1118570034}
+{"path": "/home/tdagan/koala/analytics/inputs/nginx-logs_small", "files": 8, "bytes": 127701176}
+{"path": "/home/tdagan/koala/unixfun/inputs", "files": 20, "bytes": 627991980}
+
+=== run === 2026-12-08T01:48:13-05:00 prep_rc=0
+=== osdi/oneliners-nfa-regex (102.7 MB) 01:48:13
+  bash r0   210.91s rc=0 out=96317300B files=0
+  bash r1   210.86s rc=0 out=96317300B files=0
+  bash r2   210.96s rc=0 out=96317300B files=0
+  bash r3   210.85s rc=0 out=96317300B files=0
+  pash r1    15.68s rc=0 out=96317300B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2    15.03s rc=0 out=96317300B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3    14.98s rc=0 out=96317300B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== osdi/unix50-1 (628.0 MB) 02:03:03
+  bash r0     0.16s rc=0 out=18978750B files=0
+  bash r1     0.11s rc=0 out=18978750B files=0
+  bash r2     0.11s rc=0 out=18978750B files=0
+  bash r3     0.11s rc=0 out=18978750B files=0
+  pash r1     0.61s rc=0 out=18978750B files=0 state=split sent=2 compiled=1 exec=0/1 same=True
+  pash r2     0.61s rc=0 out=18978750B files=0 state=split sent=2 compiled=1 exec=0/1 same=True
+  pash r3     0.61s rc=0 out=18978750B files=0 state=split sent=2 compiled=1 exec=0/1 same=True
+=== osdi/analytics-mts-1 (3589.5 MB) 02:03:06
+  bash r0   108.54s rc=0 out=5389B files=0
+  bash r1   108.54s rc=0 out=5389B files=0
+  bash r2   108.59s rc=0 out=5389B files=0
+  bash r3   108.54s rc=0 out=5389B files=0
+  pash r1     7.33s rc=0 out=5389B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2     7.22s rc=0 out=5389B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3     7.22s rc=0 out=5389B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== osdi/nlp-1_1 (1118.6 MB) 02:10:42
+  bash r0    61.44s rc=0 out=5B files=0
+  bash r1    48.60s rc=0 out=5B files=0
+  bash r2    48.62s rc=0 out=5B files=0
+  bash r3    49.48s rc=0 out=5B files=0
+  pash r1   419.75s rc=0 out=5B files=0 state=split sent=1063 compiled=1061 exec=0/1061 same=True
+  pash r2   428.70s rc=0 out=5B files=0 state=split sent=1063 compiled=1061 exec=0/1061 same=True
+  pash r3   454.82s rc=0 out=5B files=0 state=split sent=1063 compiled=1061 exec=0/1061 same=True
+=== osdi/max-temp-process (930.0 MB) 02:35:55
+  bash r0    14.33s rc=0 out=5B files=0
+  bash r1    14.28s rc=0 out=5B files=0
+  bash r2    14.33s rc=0 out=5B files=0
+  bash r3    14.33s rc=0 out=5B files=0
+  pash r1     1.92s rc=0 out=5B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2     1.92s rc=0 out=5B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3     1.92s rc=0 out=5B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== osdi/encrypt_files (628.0 MB) 02:36:58
+  bash r0     2.82s rc=0 out=5B files=40
+  bash r1     1.47s rc=0 out=5B files=40
+  bash r2     1.42s rc=0 out=5B files=40
+  bash r3     1.42s rc=0 out=5B files=40
+  pash r1     3.47s rc=0 out=5B files=40 state=split sent=23 compiled=21 exec=0/21 same=False
+  pash r2     3.47s rc=0 out=5B files=40 state=split sent=23 compiled=21 exec=0/21 same=False
+  pash r3     3.47s rc=0 out=5B files=40 state=split sent=23 compiled=21 exec=0/21 same=False
+=== check ===
+# Rung 2: one script per group, small inputs, bash vs PaSh's own files
+
+Width 16 on node c032; medians of the timed repeats; speedup = bash ÷ PaSh.
+
+| script | input MB | bash s | PaSh s | speedup | PaSh state | parts sent / compiled / executed | output = bash | CPU s bash / PaSh | peak RSS MB | cores busy mean / peak | width lines |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| osdi/oneliners-nfa-regex | 103 | 210.86 | 15.03 | 14.03x | split | 3 / 3 / 3 | yes | 210.6 / 213.1 | 46 | 14.1 / 16.3 | 1/1 |
+| osdi/unix50-1 | 628 | 0.11 | 0.61 | 0.19x | split | 6 / 3 / 3 | yes | 0.1 / 1.1 | 46 | 1.6 / 1.6 | 2/2 |
+| osdi/analytics-mts-1 | 3590 | 108.54 | 7.22 | 15.02x | split | 3 / 3 / 3 | yes | 119.8 / 162.8 | 46 | 22.2 / 35.2 | 1/1 |
+| osdi/nlp-1_1 | 1119 | 48.62 | 428.70 | 0.11x | split | 3189 / 3183 / 3183 | yes | 54.0 / 762.6 | 135 | 1.9 / 2.9 | 1063/1063 |
+| osdi/max-temp-process | 930 | 14.33 | 1.92 | 7.48x | split | 3 / 3 / 3 | yes | 17.8 / 27.1 | 135 | 13.6 / 18.1 | 1/1 |
+| osdi/encrypt_files | 628 | 1.42 | 3.47 | 0.41x | split | 69 / 63 / 63 | NO | 1.3 / 3.5 | 135 | 1.0 / 1.2 | 23/23 |
+
+## Not run on the bare install
+
+- web-search: needs pandoc and Koala's Node.js install (sudo apt)
+- file-mod: needs ffmpeg and ImageMagick built with sudo
+- bio: needs samtools built with sudo
+- web-index (paper): needs pandoc
+- pkg: excluded by Tiran (needs makedeb, root)
+
+## Traps
+
+- RED: load above 2 before a run: osdi/oneliners-nfa-regex [1.08, 1.01, 1.22, 1.0, 5.41, 6.82]
+- RED: split but slower than bash: osdi/unix50-1 bash 0.11 s, PaSh 0.61 s (finding or fault; see input size)
+- RED: load above 2 before a run: osdi/unix50-1 [7.29, 7.29, 7.29, 7.29, 7.29, 7.29]
+- RED: load above 2 before a run: osdi/analytics-mts-1 [2.11, 1.3, 1.1, 1.13, 3.76, 6.68]
+- RED: split but slower than bash: osdi/nlp-1_1 bash 48.62 s, PaSh 428.70 s (finding or fault; see input size)
+- RED: load above 2 before a run: osdi/nlp-1_1 [3.68, 2.26, 1.54, 1.55, 1.28, 3.34]
+- RED: load above 2 before a run: osdi/max-temp-process [1.5, 1.39, 1.33, 1.32, 4.1, 4.1]
+- RED: NOTE (not a PaSh fault): osdi/encrypt_files output differs between bash runs too (non-deterministic, e.g. openssl's random salt)
+- RED: NOTE (not a PaSh fault): osdi/encrypt_files output differs between bash runs too (non-deterministic, e.g. openssl's random salt)
+- RED: NOTE (not a PaSh fault): osdi/encrypt_files output differs between bash runs too (non-deterministic, e.g. openssl's random salt)
+- RED: split but slower than bash: osdi/encrypt_files bash 1.42 s, PaSh 3.47 s (finding or fault; see input size)
+- RED: load above 2 before a run: osdi/encrypt_files [3.85, 3.62, 3.62, 3.62, 3.22, 3.22]
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1320324|00:49:22|00:00:00||64|c032|RUNNING
+1320324.batch|00:49:22|00:00:00||64|c032|RUNNING
+1320324.extern|00:49:22|00:00:00||64|c032|RUNNING
+=== exit === prep_rc=0 run_rc=0 results=rung2b/2026-12-08_014800_1320324

@@ -247,6 +247,33 @@ it: `subprocess` in `compiler/dspash/hdfs_utils.py`, `redir_defs` in
 reports as a segmentation fault, exit 139. `bash missing.sh` exits 127 with a message. A check in
 `pa.sh` before the preprocessor starts would fix it. Not written, not sent.
 
+## F. Seen again on JARVIS, 2026-12-08, and set against the 2022 artifact
+
+The same six scripts of the OSDI'22 paper were run on a 64-core compute node under today's PaSh (`42a8b87`)
+and under the paper's artifact branch (`osdi22-ae`). Where the two differ, the artifact parallelizes and
+reaches the paper's figure (COVID 15.0x, AvgTemp 7.5x) and today's PaSh runs the script as bash. Two causes,
+both local; the write-up for Michael is
+`naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/pash_2026_vs_2022.md`.
+
+### B6. `awk -v` has no entry, so awk loses its standard input
+
+`pash-annotations` 0.2.4's `awk.json` lists neither `-v` nor `--assign`. In `awk -v OFS="\t" '{print $2,$1}'`
+the parser stops at `-v`; it becomes the first operand (read as the program text) and the real program becomes
+an "input file", so standard input is not an input and the pipeline cannot be joined (`ir.py:596 pipe_append`,
+`assert not other_in is None`). Same mechanism as B2 and B4 (attached values: `head -n1`, `head -1`, `tail -n 1`
+fail; `head -n 1` compiles). The 2022 JSON annotations had a default case "stdin in, stdout out" for head and awk,
+so the artifact compiles all of these. Ends the COVID scripts (`analytics-mts/1.sh`) and the AvgTemp step.
+
+### B7. `> file` redirections are rejected because the file descriptor is now a pair
+
+`shasta` 0.5 (today's parser) represents a redirection's descriptor as `('fixed', 1)`;
+`src/pash/compiler/ir_defs/redirection.py:16` stores it unchanged and `is_for_stdout()` (line 37) tests
+`== 1`, which is false, so `dfg_node.py:173-210` logs "Unhandled redirection" and raises `NotImplementedError`:
+every region with `cmd > file` runs as bash. The 2022 code is identical except that `libdash` delivered the
+integer `1`. Hits every NLP script (one output file per book) and the weather scripts; in the November 86-script
+run those groups fell back under all three annotation sets for this reason. A one-line adaptation would restore
+the 2022 behaviour. Not written, not sent.
+
 ## How these were established
 
 - A1-A6, B1-B5, C (input redirection) and D1: run on 2026-11-19 with the reproducer script.

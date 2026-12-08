@@ -1,0 +1,17 @@
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:             251          30         218           0           5         221
+/dev/sda3      xfs     20G  176M   20G   1% /tmp
+tmpfs          tmpfs  201G   91M  201G   1% /dev/shm
+mmfs1          gpfs   1.2P  548T  616T  48% /mmfs1
+ 01:48:03 up 182 days, 13:13,  0 users,  load average: 0.00, 0.00, 0.00
+JOBID USER CPUS STATE
+1320324 tdagan 64 RUNNING
+Python 3.12.16
+/cm/local/apps/slurm/var/spool/job1320324/slurm_script: line 30: git: command not found
+PASH_LAUNCH=bash /home/tdagan/pash-osdi22/pa.sh PASH_FLAGS=--r_split --dgsh_tee --r_split_batch_size 1000000 --parallel_pipelines --profile_driven
+/cm/local/apps/slurm/var/spool/job1320324/slurm_script: line 30: git: command not found

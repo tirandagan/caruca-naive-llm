@@ -15,7 +15,21 @@ pac-n4 dead. Four of the paper's five 20-33x loop scripts run with tools present
 Expectation stated in the task: generated files will not beat PaSh's own; the measurement is what fraction of
 PaSh's own speedup each set recovers. Plan = gated ladder of 8 rungs with 12 automatic traps
 (`check_run.py`). Decisions a-g open (install method, width, PaSh version, whole node, scope, genomics, a
-Caruca v2 set). Nothing pushed or submitted yet.
+Caruca v2 set). **For Michael 2026-12-08:** `pash_2026_vs_2022.md` (full), `_one_pager.md` + PDFs in the JARVIS run folder, and a HyperFrames film
+`videos/pash-2026-vs-2022/` (71 s, silent; renders git-ignored). **Rung 2b done 2026-12-08 (job 1320324, 49 min):** the 2022 artifact branch splits what `42a8b87` refuses: COVID analytics-mts/1 15.0x
+(paper 12-15x) vs 1.00x fallback; max-temp 7.5x vs 0.98x; nfa-regex 14x both; loop scripts (nlp 1_1, encrypt_files) slower under
+both at small size (~0.4 s JIT cost per iteration). Conclusion: machine capable, gap = PaSh regression (combine_pipe exception,
+`> file` in loops). Phase 1 should run under both PaSh versions; phase 3 stays on 42a8b87. Table: rung2/…_1319954/vs_osdi22.md.
+**Rung 2 done 2026-12-08 (job 1319954):** PaSh's own files on today's PaSh do NOT reproduce the paper: nfa-regex 14x (100 MB) but
+COVID/NLP/AvgTemp/FileEnc scripts fall back (compiler exception in `combine_pipe`; `> file` redirections in loop bodies); same Koala
+scripts as the Mac VM: splits rise 4.3x→10.7x (nfa) and 1.5x→1.9x (covid), fallbacks identical; Xeon core 2.5-5x slower than M5 Pro so
+bash is slower and ratios rise. Rung 2b = `osdi22-ae` branch installed at `~/pash-osdi22` (system py3.9, `pa.sh`, 2022 log format),
+same six paper scripts, job 1320324. Runner `rung2/run_rung2.py` drives either PaSh via env (PASH_LAUNCH/PASH_TOP_OVERRIDE/PASH_FLAGS/
+PASH_OLD_LOG); outputs kept as hashes only. **Rung 0+1 done 2026-12-07 evening:** PaSh `42a8b87` installed at `~/pash` (venv on python-build-standalone 3.12.16 under
+`~/.local/python3.12`), Koala at `~/koala`; rung 1 job 1319921 on c032 (started in 1 s): 546 MB back-reference grep 68.6 s bash →
+2.48 s PaSh w64 (27.7x; w8 7.4x, w16 13.6x, w32 22.3x), GPFS = /dev/shm, all traps green; 27 MB input tops out 4.3x at w16
+(1 MB batches). Gate for rung 2 passed. Jarvis tool bug (`submit` with no options) fixed as 1.2.1, PR #2 merged; two skill clones
+on the Mac (`~/.claude/skills/jarvis` loaded by Claude Code, repo `.claude/skills/jarvis` on the PATH), both on main.
 
 **LARGER-INPUT RUN DONE 2026-11-27 (`full_run_large/`, runner `run_koala_large.py`, plan
 `orchestration/plan_large_inputs.md`).** 43 scripts (group A 29, B 14), inputs = small input x k (k=10/30 from a

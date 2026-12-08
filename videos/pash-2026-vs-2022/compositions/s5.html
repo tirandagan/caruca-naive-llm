@@ -1,0 +1,25 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Inter", sans-serif; color: #1B1F2A; }
+    #s5-title { position: absolute; left: 160px; top: 140px; font-size: 64px; font-weight: 700; letter-spacing: -0.02em; }
+    .s5-fix { position: absolute; left: 160px; width: 1600px; font-size: 40px; line-height: 1.35; }
+    #s5-f1 { top: 320px; } #s5-f2 { top: 560px; }
+    .s5-fix code { font-family: "JetBrains Mono", monospace; font-size: 34px; background: rgba(27,31,42,0.08); padding: 4px 12px; border-radius: 6px; }
+    .s5-num { color: #0F7B6C; font-weight: 700; }
+    #s5-note { position: absolute; left: 160px; top: 860px; font-size: 32px; color: #5F6672; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1920" data-height="1080">
+    <div id="s5-title" class="clip" data-start="0" data-duration="9">Two small fixes</div>
+    <div id="s5-f1" class="s5-fix clip" data-start="0.6" data-duration="8.4"><span class="s5-num">1.</span> Read the number out of the pair before the test. One line in <code>ir_defs/redirection.py</code>.</div>
+    <div id="s5-f2" class="s5-fix clip" data-hold data-start="2.2" data-duration="6.8"><span class="s5-num">2.</span> Add <code>-v</code> to awk's option table, and let the parser accept a value attached to its flag (<code>-n1</code>). Two changes in the annotation package.</div>
+    <div id="s5-note" class="clip" data-hold data-start="5.5" data-duration="3.5">Written up for review first. Nothing sent upstream yet.</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.1);
+    tl.fromTo("#s5-f1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 0.6);
+    tl.fromTo("#s5-f2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power4.out" }, 2.2);
+    tl.fromTo("#s5-note", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 5.5);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>
