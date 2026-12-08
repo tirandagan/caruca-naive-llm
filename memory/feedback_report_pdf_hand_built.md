@@ -17,7 +17,8 @@ contents page, and can't do side-by-side layouts; Tiran had to ask for fixes fou
 
 **Which impeccable (2026-12-07):** the repo no longer carries its own copy (4.1.1 removed, it clashed with the
 global one); Claude Code loads the global install, `~/.agents/skills/impeccable` linked from `~/.claude/skills/`
-(4.13.1, updated by `npx skills update -g`). From 4.13 its audits and critiques upload a copy of the report to
+(4.13.2 since 2026-12-07; update it with `npx impeccable@latest update --global --no-hooks -y`, because
+`npx skills update -g` pulls from GitHub and lagged one patch behind, at 4.13.1). From 4.13 its audits and critiques upload a copy of the report to
 Impeccable's servers when signed in (`npx impeccable login`); this Mac is not signed in. Do not sign in for
 unpublished reports.
 
