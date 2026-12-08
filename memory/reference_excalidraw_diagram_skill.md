@@ -17,7 +17,7 @@ Mac (`~/.local/bin/uv`); Tiran installed the skill into the project on 2026-10-1
 
 **Licence:** the repository declares none (GitHub API, 2026-10-13). **Tiran's call (2026-10-13):
 commit it with the repo anyway** ("im ok bringing it along"); it is listed as third-party in
-`LICENSE-TEMPLATES.md` next to `impeccable`. Do not propose ignoring it again.
+`LICENSE-TEMPLATES.md` (impeccable, once listed beside it, left the repo on 2026-12-07). Do not propose ignoring it again.
 
 **Renderer fix (2026-10-13, verified).** The skill was absent from `.claude/skills/` at the start of
 the run-3 analysis session and was installed then (clone + `uv sync` + playwright chromium; both

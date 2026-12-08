@@ -15,6 +15,12 @@ instance: `naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/re
 **Why:** the converter drops alt text, keeps tables whole (pushing them to new pages), inserts a
 contents page, and can't do side-by-side layouts; Tiran had to ask for fixes four times in one session.
 
+**Which impeccable (2026-12-07):** the repo no longer carries its own copy (4.1.1 removed, it clashed with the
+global one); Claude Code loads the global install, `~/.agents/skills/impeccable` linked from `~/.claude/skills/`
+(4.13.1, updated by `npx skills update -g`). From 4.13 its audits and critiques upload a copy of the report to
+Impeccable's servers when signed in (`npx impeccable login`); this Mac is not signed in. Do not sign in for
+unpublished reports.
+
 **How to apply:** design with the `impeccable` skill (Read mode; the Caruca identity is the established
 world; surface structure chosen on its decision page — Tiran locked **"Comparison board"**: the four
 annotation sources as four colour-topped columns through every table, PaSh's own files as the tinted

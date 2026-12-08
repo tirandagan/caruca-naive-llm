@@ -4,6 +4,19 @@ description: 2026-11-24 goal set by Tiran: run PaSh's whole published benchmark 
 metadata:
   type: project
 ---
+**TASK 025 PLANNED 2026-12-07 (`ai_docs/tasks/025_pash_suite_on_jarvis_64_cores.md`): rerun every PaSh
+comparison on JARVIS.** Tiran's order: first PaSh's own benchmark + own files at the paper's input sizes on
+hardware like the paper's (64 cores, width 16), confirm the paper's 5.86x / 33.7x, then Koala full size, then
+the three sets. Live probe 2026-12-07: JARVIS `compute` nodes c010-c040 = 2 × 32 Xeon Platinum 8358, no SMT,
+251 GB, no local disk (GPFS home; use `/dev/shm`) = the core-for-core match; `compute-v2` is 32 cores × 2
+threads (not a match); two nodes idle, whole-node dry run starts at once. Cluster lacks Python ≥ 3.12 (PaSh
+needs it; 3.9 system, 3.11 module), ffmpeg, convert, samtools, makedeb; no root, no fakeroot; atlas reachable,
+pac-n4 dead. Four of the paper's five 20-33x loop scripts run with tools present (nginx/pcap/encrypt/compress).
+Expectation stated in the task: generated files will not beat PaSh's own; the measurement is what fraction of
+PaSh's own speedup each set recovers. Plan = gated ladder of 8 rungs with 12 automatic traps
+(`check_run.py`). Decisions a-g open (install method, width, PaSh version, whole node, scope, genomics, a
+Caruca v2 set). Nothing pushed or submitted yet.
+
 **LARGER-INPUT RUN DONE 2026-11-27 (`full_run_large/`, runner `run_koala_large.py`, plan
 `orchestration/plan_large_inputs.md`).** 43 scripts (group A 29, B 14), inputs = small input x k (k=10/30 from a
 bash-only pilot; COVID k=1 because its own input is already 3.6 GB, VM disk 6.6 GB free), sets bash / pash-own /
