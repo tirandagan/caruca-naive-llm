@@ -262,7 +262,7 @@ the parser stops at `-v`; it becomes the first operand (read as the program text
 an "input file", so standard input is not an input and the pipeline cannot be joined (`ir.py:596 pipe_append`,
 `assert not other_in is None`). Same mechanism as B2 and B4 (attached values: `head -n1`, `head -1`, `tail -n 1`
 fail; `head -n 1` compiles). The 2022 JSON annotations had a default case "stdin in, stdout out" for head and awk,
-so the artifact compiles all of these. Ends the COVID scripts (`analytics-mts/1.sh`) and the AvgTemp step.
+so the artifact compiles all of these. Ends the COVID scripts (`analytics-mts/1.sh`) and the AvgTemp step. **Tried 2026-12-08 in the same copy: the attached-value branch had to go into PaSh's own `util_parsing.py` as well as the package's `parser.py` (the server runs the former); with `awk.json` and `tail.json` completed, `head -n1`, `awk -v` and `tail -n 1` compile.**
 
 ### B7. `> file` redirections are rejected because the file descriptor is now a pair
 
@@ -272,7 +272,7 @@ so the artifact compiles all of these. Ends the COVID scripts (`analytics-mts/1.
 every region with `cmd > file` runs as bash. The 2022 code is identical except that `libdash` delivered the
 integer `1`. Hits every NLP script (one output file per book) and the weather scripts; in the November 86-script
 run those groups fell back under all three annotation sets for this reason. A one-line adaptation would restore
-the 2022 behaviour. Not written, not sent.
+the 2022 behaviour. **Tried 2026-12-08 in a separate copy on JARVIS (`~/pash-fixed`, Tiran's decision; the clone untouched), together with B6: `cat in | tr a-z A-Z | grep W1 > out` compiles and gives bash's output. Diff: task 025 folder, `rung2c/pash_fixed.diff`. Not sent.**
 
 ## How these were established
 

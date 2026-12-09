@@ -16,4 +16,6 @@
 # ATTRIBUTION-NOTICE:END
 # A one-core, seconds-long probe: exists only to exercise `jarvis submit` with no options (the 1.2.1 fix)
 # and to show which node a tiny compute-short job lands on. Measures nothing.
+export LC_ALL=C LANG=C LANGUAGE=C   # Tiran 2026-12-08: every JARVIS job runs in the C locale (sbatch inherited the Mac's en_US.UTF-8 before)
+echo "locale: LC_ALL=$LC_ALL LANG=$LANG"
 echo "host=$(hostname) date=$(date -Is) job=$SLURM_JOB_ID nproc=$(nproc) cpus_allowed=$(grep Cpus_allowed_list /proc/self/status | cut -f2)"

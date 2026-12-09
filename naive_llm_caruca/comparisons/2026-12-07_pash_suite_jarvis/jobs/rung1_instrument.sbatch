@@ -21,9 +21,11 @@
 #   jarvis submit naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/jobs/rung1_instrument.sbatch
 # The --output paths above are relative to that root; the script cd's into its own folder below.
 set -o pipefail
+export LC_ALL=C LANG=C LANGUAGE=C   # Tiran 2026-12-08: every JARVIS job runs in the C locale (sbatch inherited the Mac's en_US.UTF-8 before)
 cd "$HOME/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis" || exit 2
 STAMP=$(date +%Y-%m-%d_%H%M%S)
 RES="smoke/${STAMP}_${SLURM_JOB_ID}"; mkdir -p "$RES"
+echo "locale: LC_ALL=$LC_ALL LANG=$LANG" | tee "$RES/locale.txt"
 echo "=== job === host=$(hostname) date=$(date -Is) job=$SLURM_JOB_ID partition=$SLURM_JOB_PARTITION nodes=$SLURM_JOB_NODELIST cpus=$SLURM_CPUS_PER_TASK mem_mb=$SLURM_MEM_PER_NODE time_limit=$(squeue -h -j "$SLURM_JOB_ID" -o %l 2>/dev/null) results=$RES"
 git -C "$HOME/caruca-naive-llm" rev-parse --short HEAD 2>/dev/null || echo "repo copy has no .git (rsync'd)"
 # infrastructure sampler, one line per second, for the whole job

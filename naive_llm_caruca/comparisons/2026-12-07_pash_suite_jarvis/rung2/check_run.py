@@ -52,8 +52,16 @@ for sid in by:
     if b and len(b) > 1 and min(x["seconds"] for x in b) > 0 and max(x["seconds"] for x in b) / min(x["seconds"] for x in b) > 1.2: red.append(f"bash repeat spread > 1.2: {sid} {[x['seconds'] for x in b]}")
     if p and len(p) > 1 and min(x["seconds"] for x in p) > 0 and max(x["seconds"] for x in p) / min(x["seconds"] for x in p) > 1.3: red.append(f"PaSh repeat spread > 1.3: {sid} {[x['seconds'] for x in p]}")
     if bm and pm and state == "split" and pm > bm: red.append(f"split but slower than bash: {sid} bash {bm:.2f} s, PaSh {pm:.2f} s (finding or fault; see input size)")
-    if b and any(x["load1_before"] > 2 for x in b + p): red.append(f"load above 2 before a run: {sid} {[x['load1_before'] for x in b + p]}")
+    # load before a run counts only when it is not the tail of our own previous run (one ended less than 3 minutes before this one started)
+    ends = sorted(x["end_epoch"] for x in rows if x.get("end_epoch"))
+    import bisect
+    def ours(x):
+        i = bisect.bisect_left(ends, x["start_epoch"]); return i > 0 and x["start_epoch"] - ends[i - 1] < 180
+    foreign = [x for x in b + p if x["load1_before"] > 2 and not ours(x)]
+    if foreign: red.append(f"load above 2 before a run, not from our own previous run (tenant?): {sid} {[x['load1_before'] for x in foreign]}")
 for e in errors: red.append(f"not run: {e['id']}: {e['error']}")
+bad_locale = sorted({str(r.get("locale")) for r in rows if r.get("locale") != "C"})
+if bad_locale: red.append(f"locale not C (Tiran 2026-12-08: JARVIS runs are pinned to LC_ALL=C; UTF-8 runs are scrapped): {bad_locale}")
 nr = json.loads((res / "not_run.json").read_text()) if (res / "not_run.json").exists() else {}
 out = ["# Rung 2: one script per group, small inputs, bash vs PaSh's own files", "",
        f"Width {next((r['width'] for r in rows if r['mode']=='pash'), '?')} on node {rows[0]['node'] if rows else '?'}; medians of the timed repeats; speedup = bash ÷ PaSh.", "",

@@ -19,11 +19,12 @@
 # Task 025, rung 2: one script per group at small size, bash and PaSh's own files, width 16, whole node.
 # Submit from the repository root on the cluster (what `jarvis submit` does); logs/ is relative to jobs/.
 set -o pipefail
+export LC_ALL=C LANG=C LANGUAGE=C   # Tiran 2026-12-08: every JARVIS job runs in the C locale (sbatch inherited the Mac's en_US.UTF-8 before)
 cd "$HOME/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis" || exit 2
 STAMP=$(date +%Y-%m-%d_%H%M%S); RES="rung2/${STAMP}_${SLURM_JOB_ID}"; mkdir -p "$RES"
 export PY="$HOME/.local/python3.12/bin/python3" WIDTH=${WIDTH:-16} REPS=${REPS:-3}
 echo "=== job === host=$(hostname) date=$(date -Is) job=$SLURM_JOB_ID partition=$SLURM_JOB_PARTITION cpus=$SLURM_CPUS_PER_TASK mem_mb=$SLURM_MEM_PER_NODE time_limit=$(squeue -h -j "$SLURM_JOB_ID" -o %l 2>/dev/null) width=$WIDTH reps=$REPS results=$RES"
-{ echo "nproc=$(nproc)"; grep Cpus_allowed_list /proc/self/status; lscpu | grep -E 'Model name|Thread\(s\) per core|Socket'; free -g | head -2; df -hT /tmp /dev/shm "$HOME" | tail -3; uptime; squeue -w "$SLURMD_NODENAME" -o "%i %u %C %T"; "$PY" --version; "$HOME/pash/python_pkgs/bin/pash" --version 2>&1 | head -1; git -C "$HOME/pash" rev-parse --short HEAD; git -C "$HOME/koala" rev-parse --short HEAD; } > "$RES/node.txt" 2>&1; cat "$RES/node.txt"
+{ echo "locale: LC_ALL=$LC_ALL LANG=$LANG"; echo "nproc=$(nproc)"; grep Cpus_allowed_list /proc/self/status; lscpu | grep -E 'Model name|Thread\(s\) per core|Socket'; free -g | head -2; df -hT /tmp /dev/shm "$HOME" | tail -3; uptime; squeue -w "$SLURMD_NODENAME" -o "%i %u %C %T"; "$PY" --version; "$HOME/pash/python_pkgs/bin/pash" --version 2>&1 | head -1; git -C "$HOME/pash" rev-parse --short HEAD; git -C "$HOME/koala" rev-parse --short HEAD; } > "$RES/node.txt" 2>&1; cat "$RES/node.txt"
 bash smoke/telemetry.sh "$RES/telemetry.csv" 1 & SAMPLER=$!
 finish() {
     kill $SAMPLER 2>/dev/null; wait $SAMPLER 2>/dev/null

@@ -36,6 +36,44 @@ to change its number: add a new bullet and mark the old one "corrected on <date>
 
 ## 2026-12-08
 
+- **Not yet committed · PaSh · Faults B6 and B7 fixed in a separate copy of today's PaSh on JARVIS (`~/pash-fixed`; the clone
+  untouched): the four shapes that today's PaSh runs as bash (`head -n1`, `awk -v`, `> file`, `tail -n 1`) compile and give
+  bash's output.** Found on the way: PaSh keeps its own copy of the option-parsing loop in the compiler
+  (`util_parsing.py`), separate from the annotation package's parser, and the compilation server runs that one; fixing the
+  package alone changed nothing. The fix is one helper for the `('fixed', N)` descriptor and one branch for attached option
+  values, plus `-v`/`-F` in `awk.json` and `-n`/`-c`/`-s` in `tail.json`. Diff: task 025 folder, `rung2c/pash_fixed.diff`.
+  Smoke run of the six paper scripts queued (job 1321740). Task 025 section 12, "2026-12-08 night".
+
+- **Not yet committed · PaSh · In the C locale, the 2022 PaSh branch reproduces the paper's Classics speedups on JARVIS (8 of 10
+  scripts at or above two thirds of the paper's per-script speedup, geometric mean 1.11) and parallelizes all four COVID scripts
+  (3.6x to 4.8x against the paper's 8.2x to 9.5x).** The COVID shortfall is in the baseline: bash takes 18 to 27 s per COVID script
+  here against 84 to 100 s on the paper's machine, while PaSh's seconds here (4.9 to 5.5) beat the paper's (8.8 to 12.2). Every one
+  of the 14 scripts split and gave bash's output. Today's PaSh on the same node and locale: COVID 1.sh fell back (18.3 → 18.6 s,
+  0.99x) where the 2022 branch split (18.3 → 4.8 s, 3.8x); nfa-regex 14x under both. Locale effect measured on bash: sort 3 GB
+  166 s under UTF-8, 27.5 s under C; COVID 1 109.7 s against 18.3 s; nfa-regex unchanged (a grep back-reference workload). Task
+  025 section 12, "2026-12-08 evening"; table `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung3/2026-12-08_142825_1321220/vs_paper.md`.
+
+- **Not yet committed · PaSh · Every JARVIS result so far (rungs 1, 2, 2b, 3 of task 025) ran under an inherited UTF-8 locale
+  and is scrapped; all jobs are now pinned to the C locale and rerun.** `sbatch` copies the submitting shell's environment, and
+  the Mac's ssh session carries `LANG=en_US.UTF-8`. GNU sort, tr and grep are several times slower in UTF-8 than in C, which
+  is why bash took 4 to 5 times the paper's seconds on the same scripts (nfa-regex 210.7 s against 43.5 s) and why PaSh's
+  speedup ratio came out above the paper's. Which scripts today's PaSh runs as bash does not depend on the locale, so the
+  fallback finding stands; every timing is being replaced. Rule saved as `memory/feedback_jarvis_locale_c.md`; task 025
+  section 12, "2026-12-08 afternoon".
+
+- **Not yet committed · PaSh · Every naive LLM and Caruca result so far ran under today's PaSh (`42a8b87`), which falls back
+  to bash where the 2022 artifact splits. The naive-vs-Caruca-vs-PaSh-own comparison has not yet run on a correctly
+  parallelizing PaSh.** The November runs (86 scripts, three annotation sets, the larger-input run, report Draft 2.6) and
+  rungs 1 and 2 on JARVIS all used `42a8b87`. Only rung 2b ran on the 2022 branch, with PaSh's own 2022 files on six of
+  PaSh's own scripts. Our files cannot run on the 2022 branch as they are: they are Python classes for today's
+  `pash-annotations`, and the 2022 branch reads JSON only. Two ways forward: (1) translate our files to the 2022 JSON
+  format and run the suite under the 2022 branch; (2) run under a separate, patched copy of today's PaSh with faults B6
+  and B7 fixed, on JARVIS only, never in the clone (the smaller job). Tiran's order: first a small benchmark on the 2022
+  branch that must give the paper's exact numbers, then our files against PaSh's own. That benchmark is rung 3 (Classics
+  and COVID at the paper's inputs). The paper's exact per-script numbers exist in the artifact branch
+  (`evaluation/osdi22-eval/logs/data_final.csv`): COVID 1.sh is 9.5x there, not the 12 to 15x read off the figure
+  earlier, so rung 2b's 15.0x already exceeds it. Task 025, section 12, "2026-12-08 morning".
+
 - **Not yet committed · PaSh · Why today's PaSh falls back where the 2022 artifact parallelized: two small causes, both
   traced to lines of code.** (1) `> file` redirections: today's parser library (`shasta` 0.5) gives the file descriptor as
   the pair `('fixed', 1)`, PaSh stores it unchanged (`ir_defs/redirection.py` line 16) and tests `== 1` (line 37), so every

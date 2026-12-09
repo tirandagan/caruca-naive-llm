@@ -1,0 +1,3 @@
+mkfifo: cannot create fifo 's1': File exists
+mkfifo: cannot create fifo 's2': File exists
+diff: memory exhausted

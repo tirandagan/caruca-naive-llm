@@ -1,0 +1,17 @@
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:             251          29         177           0          47         221
+/dev/sda3      xfs     20G  179M   20G   1% /tmp
+tmpfs          tmpfs  201G  164M  201G   1% /dev/shm
+mmfs1          gpfs   1.2P  552T  612T  48% /mmfs1
+ 14:28:25 up 183 days,  1:54,  0 users,  load average: 2.40, 2.26, 4.43
+JOBID USER CPUS STATE
+1321220 tdagan 64 RUNNING
+Python 3.12.16
+ref: refs/heads/osdi22-ae
+PASH_LAUNCH=bash /home/tdagan/pash-osdi22/pa.sh PASH_FLAGS=--r_split --dgsh_tee --r_split_batch_size 1000000 --parallel_pipelines --profile_driven BENCH_DIR=/home/tdagan/pash-osdi22/evaluation/benchmarks

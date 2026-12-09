@@ -4,6 +4,30 @@ description: 2026-11-24 goal set by Tiran: run PaSh's whole published benchmark 
 metadata:
   type: project
 ---
+**2026-12-08 night, way 2 chosen by Tiran:** `~/pash-fixed` on JARVIS = `cp -a ~/pash` (42a8b87) + B7 (`_fd_number()` in
+`redirection.py`) + B6 (attached-value branch in BOTH `src/pash/compiler/annotations_utils/util_parsing.py`, which the
+daemon runs, and the package's `parser.py`; `awk.json` -v/-F and `tail.json` -n/-c/-s as options); venv repointed; `~/pash`
+untouched. Four failing shapes compile under it. Build script `rung2c/patch_pash_fixed.sh`, diff `rung2c/pash_fixed.diff`.
+Smoke of the six paper scripts = job 1321740 (rung 2c); `compare_versions.py` now takes N folders → `vs_versions.md`.
+
+**2026-12-08 16:30, pinned to the C locale (all earlier JARVIS numbers scrapped):** rung 3 = the 2022 branch on the paper's
+Classics and COVID scripts at the paper's inputs: all 14 split, outputs = bash; Classics matches the paper (8 of 10 scripts at
+or above two thirds of the paper's per-script speedup, geometric mean of ours ÷ paper 1.11); COVID 3.6-4.8x vs the paper's
+8.2-9.5x because bash here takes 18-27 s vs the paper's 84-100 s while PaSh's seconds (4.9-5.5) beat the paper's (8.8-12.2).
+Today's PaSh on the same node: COVID 1.sh fell back (0.99x) where 2022 split (3.8x). Locale effect on bash: sort 3 GB 166 s
+(UTF-8) → 27.5 s (C); nfa-regex unchanged (200 s, grep back-references; 4.6× the paper's machine under both). Rung 1 pinned
+identical (27.7x at width 64). Rung 2 pinned crashed at script 7 (GPFS "Directory not empty" between repeats; runner retries
+now) and is requeued as 1321705 (also runs Classics + COVID under 42a8b87); spell redo (dict re-sorted under C) = 1321709.
+Folders: `rung3/2026-12-08_142825_1321220/vs_paper.md`, `rung2b/2026-12-08_140047_1321218/`, `smoke/2026-12-08_134453_1321214/`.
+
+**2026-12-08 11:40: every naive LLM and Caruca result so far ran under `42a8b87`, which falls back where the 2022
+artifact splits; the three-way comparison has NOT yet run on a correctly parallelizing PaSh.** Our files are Python
+classes; the 2022 branch reads JSON only. Two ways forward recorded in task 025 §12 (translate to 2022 JSON, or a
+patched copy of today's PaSh on JARVIS with B6/B7 fixed, never the clone). Tiran's order: first a small benchmark on
+the 2022 branch that reproduces the paper's exact numbers (rung 3: Classics + COVID at the paper's inputs,
+`jobs/rung3_paper_classics_covid.sbatch`), then our files against PaSh's own. The paper's exact per-script numbers are
+in the artifact branch's `evaluation/osdi22-eval/logs/data_final.csv` (copied to `rung3/paper_data_final.csv`).
+
 **TASK 025 PLANNED 2026-12-07 (`ai_docs/tasks/025_pash_suite_on_jarvis_64_cores.md`): rerun every PaSh
 comparison on JARVIS.** Tiran's order: first PaSh's own benchmark + own files at the paper's input sizes on
 hardware like the paper's (64 cores, width 16), confirm the paper's 5.86x / 33.7x, then Koala full size, then

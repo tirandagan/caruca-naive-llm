@@ -15,6 +15,8 @@ cores, the OSDI'22 paper's core count. Plan, hardware match and the gated ladder
 | `jobs/` | one SLURM script per rung; job output under `jobs/logs/` |
 | `pash_2026_vs_2022_one_pager.md` (+ `.pdf`) | the one-page version for Michael: where today's PaSh fails to parallelize, what is wrong, how to fix it, how it affected our work; the film `videos/pash-2026-vs-2022/` (HyperFrames, 71 s, silent) tells the same thing visually, render under its `renders/` (not in git) |
 | `pash_2026_vs_2022.md` | **the finding for Michael**: why today's PaSh (`42a8b87`) runs the paper's COVID, AvgTemp and NLP scripts as bash where the 2022 artifact parallelizes them (two causes, with code lines); table from rungs 2 and 2b |
+| `rung2c/` | way 2: `patch_pash_fixed.sh` + `patch_util_parsing.py` build `~/pash-fixed` on the cluster (today's PaSh with B6 and B7 fixed, the clone untouched); `pash_fixed.diff` is the change; results of the six-script smoke (job 1321740) land here |
+| `rung3/` | rung 3: the paper's Classics (10) and COVID (4) scripts at the paper's inputs under the 2022 branch; `paper_data_final.csv` = the paper's own per-script measurements from the artifact branch (`evaluation/osdi22-eval/logs/`), `compare_paper.py` → `vs_paper.md`, `prep_paper_inputs.sh` (1G/3G inputs, login node) |
 | `rung2/`, `rung2b/` | rung 2 (one script per group, today's PaSh; `vs_mac.md`, `vs_osdi22.md`, `status.md`) and rung 2b (the paper's six scripts under the 2022 branch); runner `run_rung2.py`, traps `check_run.py`, comparisons `compare_mac.py`, `compare_versions.py` |
 | `smoke/` | rung 1: `width_ladder.sh` (speedup against width, inputs on GPFS and in memory), `telemetry.sh` (per-second cores busy, memory, load, processes; used by every job), `summarise_ladder.py`; one result folder per job, `<stamp>_<jobid>/` |
 
@@ -26,5 +28,10 @@ takes a whole node (`--exclusive`, 64 cores, all memory) and prints `nproc`, the
 the cgroup's CPU set before any timing.
 
 Status: see the task document's status line.
+
+**Locale (Tiran, 2026-12-08).** Every job is pinned to the C locale (`LC_ALL=C LANG=C`); the runner refuses to time anything
+otherwise and the checker flags it. The first jobs (1319921, 1319954, 1320324, 1320999) ran under the inherited
+`en_US.UTF-8` and are **scrapped**: their folders carry `SCRAPPED_utf8_locale.md` and are kept for history only. The redo
+folders sit beside them.
 
 **What is in git.** Every run's records (`results.jsonl`, `status.md`, `vs_*.md`, `node.txt`, `telemetry.csv`, `inputs.jsonl`) and its PaSh logs; logs over 1 MB are gzipped. Run outputs (`*.out`) over 1 MB were dropped before committing: their SHA-256 and size are in `results.jsonl`, and the runner now keeps only hashes. Film renders are git-ignored.

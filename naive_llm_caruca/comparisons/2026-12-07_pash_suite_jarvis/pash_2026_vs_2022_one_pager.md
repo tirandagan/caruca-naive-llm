@@ -7,6 +7,9 @@
 
 # Today's PaSh against the 2022 PaSh: what is wrong, in one page
 
+> **Numbers under review (2026-12-08).** The timings in the body were measured under a UTF-8 locale on JARVIS. Pinned to the C locale, the same node gives: COVID script 1, bash 18.3 s; today's PaSh 18.6 s (fell back, 0.99x); the 2022 PaSh 4.8 s (split, 3.8x). Which scripts split and which fall back is unchanged. The body, the PDF and the film still show the UTF-8 figures (108.5 s, 7.2 s, 15x) and will be refreshed.
+
+
 **Tiran Dagan, 8 December 2026.** Measured on a JARVIS compute node with 64 cores, the OSDI'22 paper's core count. Details and code lines: `pash_2026_vs_2022.md`.
 
 ## What we saw
@@ -45,3 +48,8 @@ Both are written up for Tiran's review first, as faults B6 and B7 in the project
 - But the scripts where PaSh ran as bash under all three sets, mainly the NLP and weather groups, were refused by the compiler, not by any annotation file. The paper counts several of them as parallelized.
 - The "PaSh slower than bash" result of the 8-core VM had two causes we already knew (1 MB batches on tiny inputs, start-up). These two refusals are a third, and they do not depend on the machine.
 - Next: the paper's suite at full size under both PaSh versions. Then the three annotation sets on today's PaSh. The report will show all three side by side.
+
+**Update, 2026-12-08 night.** Both fixes were tried in a separate copy of today's PaSh on JARVIS (the clone is untouched).
+The four failing shapes (`head -n1`, `awk -v`, `> file`, `tail -n 1`) now compile and give bash's output. The paper's six
+scripts are being rerun under the copy, next to today's PaSh and the 2022 branch. Diff: `rung2c/pash_fixed.diff`.
+

@@ -1,0 +1,204 @@
+# diff of ~/pash (42a8b87, untouched) against ~/pash-fixed, 2026-12-08T19:51:39-05:00, l001
+--- /home/tdagan/pash/src/pash/compiler/ir_defs/redirection.py	2026-12-07 21:28:27.189308041 -0500
++++ /home/tdagan/pash-fixed/src/pash/compiler/ir_defs/redirection.py	2026-12-08 19:44:53.791900032 -0500
+@@ -33,11 +33,19 @@
+     def is_to_file(self):
+         return self.redir_type == "File" and self.redir_subtype == "To"
+ 
++    def _fd_number(self):
++        ## B7 (task 025, 2026-12-08): shasta 0.5 delivers the descriptor as the pair ('fixed', N); libdash (2022) delivered N.
++        ## The AST form in self.stream_id is kept as is for to_ast(); the number is what the stdout/stdin tests need.
++        fd = self.stream_id
++        if isinstance(fd, (tuple, list)) and len(fd) == 2 and fd[0] == "fixed":
++            return fd[1]
++        return fd
++
+     def is_for_stdout(self):
+-        return self.stream_id == 1
++        return self._fd_number() == 1
+ 
+     def is_from_file(self):
+         return self.redir_type == "File" and self.redir_subtype == "From"
+ 
+     def is_for_stdin(self):
+-        return self.stream_id == 0
++        return self._fd_number() == 0
+--- /home/tdagan/pash/src/pash/compiler/annotations_utils/util_parsing.py	2026-12-07 21:28:27.181644000 -0500
++++ /home/tdagan/pash-fixed/src/pash/compiler/annotations_utils/util_parsing.py	2026-12-08 19:49:58.329290000 -0500
+@@ -62,6 +62,25 @@
+         return arg
+ 
+ 
++def _attached_option(word, set_of_all_options):
++    """A word whose option value is attached: `-n1`, `-d,`, `--lines=1`, and `-5` when the command has an `-n` option.
++    Returns (option, value) or None. Exact matches against the flag and option tables are tried before this (B6, task 025)."""
++    import re
++    if len(word) < 2 or word[0] != "-" or word == "--":
++        return None
++    if word.startswith("--"):
++        if "=" in word:
++            opt, val = word.split("=", 1)
++            if opt in set_of_all_options:
++                return opt, val
++        return None
++    if len(word) > 2 and word[:2] in set_of_all_options:
++        return word[:2], word[2:]
++    if re.fullmatch(r"-\d+", word) and "-n" in set_of_all_options:
++        return "-n", word[1:]
++    return None
++
++
+ def parse_arg_list_to_command_invocation(
+     command, flags_options_operands
+ ) -> CommandInvocationInitial:
+@@ -102,6 +121,13 @@
+             potential_flag_or_option_name == "-"
+         ):  # switch to operand mode (interpreted as hyphen-stdin)
+             break
++        elif (
++            attached := _attached_option(potential_flag_or_option_name, set_of_all_options)
++        ) is not None:
++            # B6 (task 025, 2026-12-08): the value is attached to its option: `-n1`, `-d,`, `--lines=1`, or `-5` for an `-n` command
++            opt, val = attached
++            option = Option(dict_option_to_primary_repr.get(opt, opt), Arg.string_to_arg(val))
++            flag_option_list.append(option)
+         elif are_all_individually_flags(
+             potential_flag_or_option_name, set_of_all_flags
+         ):
+--- /home/tdagan/pash/python_pkgs/lib/python3.12/site-packages/pash_annotations/parser/parser.py	2026-12-07 21:30:13.942056000 -0500
++++ /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/parser/parser.py	2026-12-08 19:51:39.229172000 -0500
+@@ -1,5 +1,6 @@
+ from typing import Set, Literal, List, Dict
+ 
++import re
+ import shlex
+ from pash_annotations.datatypes.BasicDatatypes import FlagOption, Flag, Option, Operand, FileName, ArgStringType
+ from pash_annotations.datatypes.CommandInvocationInitial import CommandInvocationInitial
+@@ -38,6 +39,10 @@
+             option = Option(option_name_as_string, option_arg_as_string)
+             flag_option_list.append(option)
+             i += 1  # since we consumed another term for the argument
++        elif (attached := _attached_option(potential_flag_or_option, set_of_all_options)) is not None:
++            # B6 (task 025, 2026-12-08): the value is attached to its option: `-n1`, `-d,`, `--lines=1`, or `-5` for an `-n` command
++            opt, val = attached
++            flag_option_list.append(Option(dict_option_to_primary_repr.get(opt, opt), val))
+         elif are_all_individually_flags(potential_flag_or_option, set_of_all_flags):
+             for split_el in list(potential_flag_or_option[1:]):
+                 flag: Flag = Flag(f'-{split_el}')
+@@ -115,6 +120,24 @@
+ #             dict_option_to_class_for_arg[option_name] = WhichClassForArg.ARGSTRING
+ #     return dict_option_to_class_for_arg
+ 
++def _attached_option(word, set_of_all_options):
++    """A word whose option value is attached: `-n1`, `-d,`, `--lines=1`, and `-5` when the command has an `-n` option.
++    Returns (option, value) or None. Exact matches against the flag and option tables are tried before this."""
++    if len(word) < 2 or word[0] != '-' or word == '--':
++        return None
++    if word.startswith('--'):
++        if '=' in word:
++            opt, val = word.split('=', 1)
++            if opt in set_of_all_options:
++                return opt, val
++        return None
++    if len(word) > 2 and word[:2] in set_of_all_options:
++        return word[:2], word[2:]
++    if re.fullmatch(r'-\d+', word) and '-n' in set_of_all_options:
++        return '-n', word[1:]
++    return None
++
++
+ def are_all_individually_flags(potential_flag_or_option, set_of_all_flags):
+     if potential_flag_or_option[0] != '-' or potential_flag_or_option == '-':
+         return False
+--- /home/tdagan/pash/python_pkgs/lib/python3.12/site-packages/pash_annotations/parser/command_flag_option_info/data/awk.json	2026-12-07 21:30:13.942713108 -0500
++++ /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/parser/command_flag_option_info/data/awk.json	2026-12-08 19:44:53.934372511 -0500
+@@ -1,10 +1,6 @@
+ {
+     "flag": [
+         [
+-            "-F",
+-            "--field-separator"
+-        ],
+-        [
+             "-b",
+             "--characters-as-bytes"
+         ],
+@@ -101,7 +97,20 @@
+         [
+             "-f",
+             "--file",
+-            ["FILE", "CONFIG_INPUT"]
++            [
++                "FILE",
++                "CONFIG_INPUT"
++            ]
++        ],
++        [
++            "-v",
++            "--assign",
++            "VAR=VAL"
++        ],
++        [
++            "-F",
++            "--field-separator",
++            "FS"
+         ]
+     ]
+ }
+--- /home/tdagan/pash/python_pkgs/lib/python3.12/site-packages/pash_annotations/parser/command_flag_option_info/data/tail.json	2026-12-07 21:30:13.945432588 -0500
++++ /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/parser/command_flag_option_info/data/tail.json	2026-12-08 19:44:53.934674497 -0500
+@@ -1,18 +1,10 @@
+ {
+     "flag": [
+         [
+-            "-c",
+-            "--bytes"
+-        ],
+-        [
+             "-f",
+             "--follow"
+         ],
+         [
+-            "-n",
+-            "--lines"
+-        ],
+-        [
+             "-q",
+             "--quiet",
+             "--silent"
+@@ -21,9 +13,6 @@
+             "--retry"
+         ],
+         [
+-            "-s"
+-        ],
+-        [
+             "-v",
+             "--verbose"
+         ],
+@@ -50,6 +39,20 @@
+         [
+             "--sleep-interval",
+             "N"
++        ],
++        [
++            "-c",
++            "--bytes",
++            "NUM"
++        ],
++        [
++            "-n",
++            "--lines",
++            "NUM"
++        ],
++        [
++            "-s",
++            "N"
+         ]
+     ]
+ }
+# venv paths repointed:
+/home/tdagan/pash-fixed/python_pkgs/bin/pash
+/home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/__editable__.pash-0.16.6.pth
+/home/tdagan/pash-fixed/python_pkgs/pyvenv.cfg
+# ~/pash untouched: 0 modified files in its git status; HEAD 42a8b87c

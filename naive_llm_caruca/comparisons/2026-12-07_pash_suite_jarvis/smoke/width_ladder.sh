@@ -36,6 +36,7 @@ echo "--- tenants"; uptime; squeue -w "${SLURMD_NODENAME:-$(hostname)}" -o "%i %
 echo "--- software"; bash --version | head -1; sort --version | head -1; "$PASH_TOP/../../python_pkgs/bin/python3" --version 2>/dev/null || "$HOME/pash/python_pkgs/bin/python3" --version
 "$PASH_BIN" --version 2>&1 | head -1; "$HOME/pash/python_pkgs/bin/pip" show pash-annotations 2>/dev/null | grep Version; git -C "$HOME/pash" rev-parse HEAD
 echo "--- atlas from this node"; curl -s -o /dev/null -w "atlas 1M.txt http=%{http_code} bytes=%{size_download} secs=%{time_total}\n" --max-time 30 -k https://atlas.cs.brown.edu/data/dummy/1M.txt
+echo "--- locale"; echo "LC_ALL=$LC_ALL LANG=$LANG"; locale 2>/dev/null | head -3
 } > "$RES/node.txt" 2>&1
 cat "$RES/node.txt"
 

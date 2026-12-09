@@ -39,3 +39,15 @@ tests hold "very little computation".
 like-for-like group (COVID) gives 1.4-2x here. The loop scripts behind the paper's 20-33x are not in the 86. See
 `naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/jit_check/jit_check.md` section 5 and
 [[project_pash_suite_comparison]].
+
+**The paper's exact per-script measurements (found 2026-12-08):** the artifact branch `osdi22-ae` ships them in
+`evaluation/osdi22-eval/logs/data_final.csv` (bash in seconds; PaSh modes as speedups; `run.tmp` has the raw seconds).
+PaSh-JIT: Classics nfa-regex 10.85x (bash 43.5 s), sort 4.91x, top-n 4.46x, wf 6.43x, spell 5.13x, diff 2.71x, bi-grams
+6.39x, set-diff 5.24x, sort-sort 2.89x, shortest-scripts 1.62x; COVID-mts 1-4: 9.51x, 8.47x, 8.23x, 3.90x (bash 83.5,
+83.9, 100.3, 25.6 s); AvgTemp 3.46x (bash 1,217 s); WebIndex 3.43x; NLP 0.26x to 6.03x; for-loops with dependency
+untangling: MediaConv2 22.98x, LogAnalysis1 6.25x, FileEnc1 4.25x, AurPkg 3.53x, Genomics 5.56x. **This corrects the
+figure reading above: COVID's median is 8 to 9.5x, not 12 to 15x.** Copy in
+`naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung3/paper_data_final.csv`; `compare_paper.py` reads it.
+Inputs per Classics script (`run.par.sh`): nfa-regex 100M.txt; top-n, spell, bi-grams, sort-sort 1G.txt; sort, wf, diff,
+set-diff 3G.txt; shortest-scripts all_cmdsx100.txt. COVID `in_small.csv` = 3,589,542,298 bytes = Table 1's 3.4 GB.
+

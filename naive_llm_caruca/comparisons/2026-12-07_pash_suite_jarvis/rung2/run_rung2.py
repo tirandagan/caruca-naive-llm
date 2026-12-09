@@ -34,6 +34,9 @@ PASH_FLAGS = os.environ.get("PASH_FLAGS", "").split()                      # e.g
 PASH_LABEL = os.environ.get("PASH_LABEL", "42a8b87")
 OLD_LOG = os.environ.get("PASH_OLD_LOG", "0") == "1"                        # 2022 log format: no "Received data"/"(4) Will execute" lines
 REPS = int(os.environ.get("REPS", "3"))
+LOCALE = os.environ.get("LC_ALL") or os.environ.get("LANG") or "(unset)"
+if LOCALE != "C" and os.environ.get("ALLOW_LOCALE", "0") != "1":   # Tiran 2026-12-08: JARVIS runs are pinned to the C locale; UTF-8 runs were scrapped
+    sys.exit(f"refusing to run: LC_ALL/LANG is {LOCALE!r}, not 'C' (set ALLOW_LOCALE=1 only for a deliberate two-locale measurement)")
 TIMEOUT = int(os.environ.get("TIMEOUT", "1200"))
 ONLY = set(filter(None, os.environ.get("ONLY", "").split(",")))
 INVOCATIONS = Path(os.environ.get("INVOCATIONS", HOME / "caruca-naive-llm/naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/full_run/invocations.jsonl"))
@@ -44,7 +47,7 @@ DROP_ENV = {"PATH", "HOME", "USER", "LOGNAME", "SHELL", "PWD", "OLDPWD", "SHLVL"
 KOALA_IDS = ["oneliners/nfa-regex", "unixfun/1", "covid/1", "nlp/count_words", "weather/temp-analytics", "analytics/nginx"]
 NOT_RUN = {"web-search": "needs pandoc and Koala's Node.js install (sudo apt)", "file-mod": "needs ffmpeg and ImageMagick built with sudo",
            "bio": "needs samtools built with sudo", "web-index (paper)": "needs pandoc", "pkg": "excluded by Tiran (needs makedeb, root)"}
-BENCH = PASH_SRC / "evaluation/benchmarks"
+BENCH = Path(os.environ.get("BENCH_DIR", PASH_SRC / "evaluation/benchmarks"))   # rung 3: the artifact branch's own copy of the scripts
 PAPER = [  # id, cwd, argv, env
     ("osdi/oneliners-nfa-regex", BENCH / "oneliners", ["./nfa-regex.sh"], {"IN": str(T025 / "paper_inputs/100M.txt")}),
     ("osdi/unix50-1", BENCH / "unix50", ["./1.sh"], {"IN_PRE": str(T025 / "paper_inputs/unix50")}),
@@ -52,6 +55,20 @@ PAPER = [  # id, cwd, argv, env
     ("osdi/nlp-1_1", BENCH / "nlp", ["./1_1.sh"], {"IN": str(KOALA / "nlp/inputs/pg-small/"), "OUT": "SCRATCH/nlp_1_1/", "ENTRIES": "1060"}),
     ("osdi/max-temp-process", BENCH / "max-temp", ["./max-temp-process.sh"], {"IN": str(KOALA / "weather/inputs/temperatures.small.txt")}),
     ("osdi/encrypt_files", BENCH / "dependency_untangling", ["./encrypt_files.sh"], {"IN": str(KOALA / "unixfun/inputs"), "OUT": "SCRATCH/encrypt"}),
+    # rung 3 (2026-12-08): the paper's Classics group at the artifact's full inputs (run.par.sh: nfa-regex 100M, top-n/spell/bi-grams/sort-sort 1G,
+    # sort/wf/diff/set-diff 3G, shortest-scripts all_cmdsx100) and the COVID group's other three scripts (1.sh is above; 5.sh is skipped by the artifact too)
+    ("osdi/oneliners-sort", BENCH / "oneliners", ["./sort.sh"], {"IN": str(T025 / "paper_inputs/3G.txt")}),
+    ("osdi/oneliners-top-n", BENCH / "oneliners", ["./top-n.sh"], {"IN": str(T025 / "paper_inputs/1G.txt")}),
+    ("osdi/oneliners-wf", BENCH / "oneliners", ["./wf.sh"], {"IN": str(T025 / "paper_inputs/3G.txt")}),
+    ("osdi/oneliners-spell", BENCH / "oneliners", ["./spell.sh"], {"IN": str(T025 / "paper_inputs/1G.txt"), "dict": str(T025 / "paper_inputs/dict.txt")}),
+    ("osdi/oneliners-diff", BENCH / "oneliners", ["./diff.sh"], {"IN": str(T025 / "paper_inputs/3G.txt")}),
+    ("osdi/oneliners-bi-grams", BENCH / "oneliners", ["./bi-grams.sh"], {"IN": str(T025 / "paper_inputs/1G.txt")}),
+    ("osdi/oneliners-set-diff", BENCH / "oneliners", ["./set-diff.sh"], {"IN": str(T025 / "paper_inputs/3G.txt")}),
+    ("osdi/oneliners-sort-sort", BENCH / "oneliners", ["./sort-sort.sh"], {"IN": str(T025 / "paper_inputs/1G.txt")}),
+    ("osdi/oneliners-shortest-scripts", BENCH / "oneliners", ["./shortest-scripts.sh"], {"IN": str(T025 / "paper_inputs/all_cmdsx100.txt")}),
+    ("osdi/analytics-mts-2", BENCH / "analytics-mts", ["./2.sh"], {"IN": str(KOALA / "covid/inputs/in_small.csv")}),
+    ("osdi/analytics-mts-3", BENCH / "analytics-mts", ["./3.sh"], {"IN": str(KOALA / "covid/inputs/in_small.csv")}),
+    ("osdi/analytics-mts-4", BENCH / "analytics-mts", ["./4.sh"], {"IN": str(KOALA / "covid/inputs/in_small.csv")}),
 ]
 SENT = re.compile(r"Received data: Compile:"); COMPILED = re.compile(r"Optimized script saved in:")
 EXEC_C = re.compile(r"\(4\) Will execute script in \S*/pash_\d+:"); EXEC_O = re.compile(r"\(4\) Will execute script in \S*/tmp\w+:")
@@ -95,7 +112,7 @@ def files_sha(root):
 
 def input_bytes(argv, env):
     n, seen = 0, set()
-    for w in list(argv[1:]) + [v for k, v in env.items() if k in ("IN", "IN_PRE", "input_file", "BENCHMARK_INPUT_FILE")]:
+    for w in list(argv[1:]) + [v for k, v in env.items() if k in ("IN", "IN_PRE", "dict", "input_file", "BENCHMARK_INPUT_FILE")]:
         p = Path(w)
         if not p.exists() or p.resolve() in seen: continue
         seen.add(p.resolve())
@@ -148,7 +165,7 @@ def main():
         script = Path(argv[0]) if argv[0].startswith("/") else cwd / argv[0]
         if not script.exists() or not cwd.exists():
             out.write(json.dumps({"id": sid, "group": group, "error": f"missing {script if not script.exists() else cwd}"}) + "\n"); out.flush(); print("MISSING", sid, flush=True); continue
-        missing = [w for w in list(argv[1:]) + [v for k, v in env.items() if k in ("IN", "IN_PRE", "input_file", "BENCHMARK_INPUT_FILE")]
+        missing = [w for w in list(argv[1:]) + [v for k, v in env.items() if k in ("IN", "IN_PRE", "dict", "input_file", "BENCHMARK_INPUT_FILE")]
                    if w.startswith("/") and ("/inputs" in w or "paper_inputs" in w) and not Path(w).exists()]
         if missing:  # never time a script whose inputs are absent (rung 2's first job did: every run was a 1 ms failure)
             out.write(json.dumps({"id": sid, "group": group, "error": "missing inputs: " + ", ".join(missing)}) + "\n"); out.flush(); print("MISSING INPUTS", sid, missing, flush=True); continue
@@ -156,8 +173,16 @@ def main():
         print(f"=== {sid} ({ib/1e6:.1f} MB) {time.strftime('%H:%M:%S')}", flush=True)
         for mode, reps in (("bash", range(0, REPS + 1)), ("pash", range(1, REPS + 1))):
             for rep in reps:
-                if scratch.exists(): shutil.rmtree(scratch)
-                scratch.mkdir(parents=True)
+                for attempt in range(5):   # GPFS can report "Directory not empty" while the previous run's files are still being released (job 1321216 died here)
+                    try:
+                        if scratch.exists(): shutil.rmtree(scratch)
+                        break
+                    except OSError as ex:
+                        print(f"  scratch delete attempt {attempt + 1} failed: {ex}", flush=True); time.sleep(2)
+                else:
+                    scratch = scratch.with_name(scratch.name + f"_r{rep}_{int(time.time())}"); env = {k: v.replace(str(SCRATCH / sid.replace('/', '_')), str(scratch)) for k, v in env.items()}
+                    print(f"  using fresh scratch {scratch}", flush=True)
+                scratch.mkdir(parents=True, exist_ok=True)
                 for v in list(env.values()) + list(argv[1:]):  # folders the script expects to exist (weather: statistics_dir; nlp: ./outputs/<script>/)
                     if v.startswith(str(scratch)) and not Path(v).suffix: Path(v).mkdir(parents=True, exist_ok=True)
                 o = LOGS / f"{tag}__{mode}_r{rep}.out"; e = LOGS / f"{tag}__{mode}_r{rep}.err"; lg = LOGS / f"{tag}__{mode}_r{rep}.log"
@@ -165,7 +190,7 @@ def main():
                 res = run(cmd, str(cwd), full_env, o, e)
                 fsha, nfiles, fbytes = files_sha(scratch); osha = sha_file(o)
                 row = {"id": sid, "group": group, "side": sid.split("/")[0], "mode": mode, "width": WIDTH if mode == "pash" else 0, "rep": rep,
-                       "pash_version": PASH_LABEL, "pash_flags": PASH_FLAGS,
+                       "pash_version": PASH_LABEL, "pash_flags": PASH_FLAGS, "locale": LOCALE,
                        "warmup": rep == 0, "node": node, "input_bytes": ib, "argv": argv, "cwd": str(cwd), **res,
                        "out_sha256": osha, "out_bytes": o.stat().st_size, "files_sha": fsha, "files_n": nfiles, "files_bytes": fbytes,
                        "expected_hash": expected}
