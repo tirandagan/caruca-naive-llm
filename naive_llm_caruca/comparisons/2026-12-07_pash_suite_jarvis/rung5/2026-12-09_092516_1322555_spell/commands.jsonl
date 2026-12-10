@@ -1,0 +1,28 @@
+{"command": "sed", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "cat", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "comm", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "comm", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "comm", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_111854_naive-run-comm_comm_PROMPT_v1"}
+{"command": "comm", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (comm/pash_grammar/trace_1)"}
+{"command": "col", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "col", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "col", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_093614_naive-run-col_col_PROMPT_v1"}
+{"command": "col", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (col/pash_grammar/trace_1)"}
+{"command": "sort", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "oneliners", "id": "oneliners/spell", "script": "spell", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}

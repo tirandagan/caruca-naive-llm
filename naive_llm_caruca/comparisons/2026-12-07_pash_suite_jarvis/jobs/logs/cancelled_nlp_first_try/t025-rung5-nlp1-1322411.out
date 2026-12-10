@@ -1,0 +1,36 @@
+=== job === host=b003 date=2026-12-09T08:07:37-05:00 job=1322411 partition=bigmem cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=3 results=rung5/2026-12-09_080737_1322411_nlp1 pash=42a8b87-fixed groups=nlp slice=1/3
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          31         599           0         382         975
+/dev/sda3      xfs     20G  176M   20G   1% /tmp
+tmpfs          tmpfs  806G   26M  806G   1% /dev/shm
+mmfs1          gpfs   1.2P  552T  612T  48% /mmfs1
+ 08:07:37 up 183 days, 19:26,  0 users,  load average: 0.10, 0.27, 0.17
+JOBID USER CPUS STATE
+1322411 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (8) === nlp/syllable_words_1 nlp/bigrams_appear_twice nlp/count_consonant_seq nlp/count_vowel_seq nlp/merge_upper nlp/sort_words_by_num_of_syllables nlp/uppercase_by_token nlp/vowel_sequencies_gr_1K
+=== answers === 2026-12-09T08:07:37-05:00
+answers nlp/syllable_words_1: 6010 distinct command lines
+answers nlp/bigrams_appear_twice: 18010 distinct command lines
+answers nlp/count_consonant_seq: 6008 distinct command lines
+answers nlp/count_vowel_seq: 6008 distinct command lines
+answers nlp/merge_upper: 6009 distinct command lines
+answers nlp/sort_words_by_num_of_syllables: 12013 distinct command lines
+answers nlp/uppercase_by_token: 6007 distinct command lines
+answers nlp/vowel_sequencies_gr_1K: 6010 distinct command lines
+=== batch === 2026-12-09T08:17:19-05:00 answers_rc=0
+nlp/syllable_words_1 bash                 instrumented r1 reference           39.825s same=True koala=None split=None
+nlp/syllable_words_1 pash-own             instrumented r1 timed out          1800.054s same=False koala=None split=['grep', 'sort', 'tr']

@@ -274,6 +274,31 @@ integer `1`. Hits every NLP script (one output file per book) and the weather sc
 run those groups fell back under all three annotation sets for this reason. A one-line adaptation would restore
 the 2022 behaviour. **Tried 2026-12-08 in a separate copy on JARVIS (`~/pash-fixed`, Tiran's decision; the clone untouched), together with B6: `cat in | tr a-z A-Z | grep W1 > out` compiles and gives bash's output. Diff: task 025 folder, `rung2c/pash_fixed.diff`. Not sent.**
 
+### B8. `sort -u` is no longer parallelized (a lost capability, not a wrong result)
+
+`pash-annotations` 0.2.4, `ParallelizabilityInfoGeneratorSort.generate_info` line 17: any of `-c -C -u -z -R -s -m --files0-from
+--random-source` turns parallelization off. The 2022 `annotations/sort.json` parallelized every `sort` except `-m` and merged with
+`sort -m` plus the original flags; `sort -u -m` of `-u`-sorted chunks is the correct result (GNU sort drops duplicates across the
+merged inputs), and the same holds for `-s` and `-z`. Seen 2026-12-08 on JARVIS (task 025, rung 2c against rung 2b): with B6 and
+B7 fixed, COVID `analytics-mts/1.sh` splits but takes 8.4 s where the 2022 branch takes 4.8 s on the same node class, because the
+3.6 GB `sort -u` runs as one copy (16 copies plus `sort -u -m` in 2022); same CPU seconds, half the cores busy. Fix: remove `-u`,
+`-s`, `-z` from the no-parallelization list and keep them in the aggregator's flag filter. Not applied, not sent.
+
+### B9. The annotation library shrank from 84 commands (2022 JSON) to 22 (`pash-annotations` 0.2.4)
+
+The 2022 artifact's `annotations/` folder has 84 JSON files, among them `iconv.json`; 0.2.4 knows 22 commands (awk, cat, col,
+comm, cut, diff, export, grep, head, mkfifo, mv, rm, sed, seq, sort, tail, tee, tr, uniq, wc, xargs and two custom ones). A command
+without an annotation is "considered side-effectful" and its region runs as bash. Seen 2026-12-09 on JARVIS (task 025, rung 2 rerun):
+the paper's `spell` falls back for `iconv` (1.01x; the 2022 branch 7.85x on the same node class). Not a bug in the strict sense; a
+capability the paper's numbers relied on. Not sent.
+
+### B10. A call to a shell function defined in the script, or a sourced file, makes the region side-effectful
+
+"InputOutputInformation for run_tests not provided so considered side-effectful" (encrypt_files, 20 of 23 regions), the same for
+`pure_func` (Koala's analytics/nginx, 8 regions) and for `.` (sourcing `bi-gram.aux.sh` in bi-grams). The 2022 branch compiled 21
+of encrypt_files' 23 regions on the same node class (task 025, rung 2b), so it treated these calls differently; how is not yet traced
+in the 2022 preprocessor. Seen 2026-12-08/09 on JARVIS. Not sent.
+
 ## How these were established
 
 - A1-A6, B1-B5, C (input redirection) and D1: run on 2026-11-19 with the reproducer script.

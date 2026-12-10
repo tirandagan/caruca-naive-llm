@@ -1,0 +1,16 @@
+{"id": "nlp/syllable_words_1", "seconds": 52.848, "rc": 0, "timed_out": false, "starts": 47704, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/bigrams_appear_twice", "seconds": 158.031, "rc": 0, "timed_out": false, "starts": 71729, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_consonant_seq", "seconds": 90.342, "rc": 0, "timed_out": false, "starts": 35380, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_vowel_seq", "seconds": 37.08, "rc": 0, "timed_out": false, "starts": 35818, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/merge_upper", "seconds": 77.125, "rc": 0, "timed_out": false, "starts": 41934, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort_words_by_num_of_syllables", "seconds": 115.307, "rc": 0, "timed_out": false, "starts": 77442, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/uppercase_by_token", "seconds": 34.848, "rc": 0, "timed_out": false, "starts": 29129, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/vowel_sequencies_gr_1K", "seconds": 216.604, "rc": 0, "timed_out": false, "starts": 47210, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/syllable_words_1", "seconds": 51.55, "rc": 0, "timed_out": false, "starts": 46852, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/bigrams_appear_twice", "seconds": 156.699, "rc": 0, "timed_out": false, "starts": 70722, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_consonant_seq", "seconds": 89.803, "rc": 0, "timed_out": false, "starts": 34409, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_vowel_seq", "seconds": 34.119, "rc": 0, "timed_out": false, "starts": 34736, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/merge_upper", "seconds": 72.819, "rc": 0, "timed_out": false, "starts": 41225, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort_words_by_num_of_syllables", "seconds": 113.443, "rc": 0, "timed_out": false, "starts": 77482, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/uppercase_by_token", "seconds": 45.67, "rc": 0, "timed_out": false, "starts": 29916, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/vowel_sequencies_gr_1K", "seconds": 81.508, "rc": 0, "timed_out": false, "starts": 47481, "out_bytes": 5, "stderr": ""}

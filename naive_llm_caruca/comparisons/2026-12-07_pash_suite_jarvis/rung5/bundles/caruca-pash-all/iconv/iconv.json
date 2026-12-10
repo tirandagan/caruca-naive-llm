@@ -1,0 +1,19 @@
+{
+    "flag": [
+        [
+            "-c"
+        ]
+    ],
+    "option": [
+        [
+            "-f",
+            "--from-code",
+            "STRING"
+        ],
+        [
+            "-t",
+            "--to-code",
+            "STRING"
+        ]
+    ]
+}

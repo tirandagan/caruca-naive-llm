@@ -1,0 +1,336 @@
+{"command": "basename", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_225849_naive-run-ls_ls_PROMPT_v1"}
+{"command": "ls", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (ls/pash_grammar/trace_1)"}
+{"command": "head", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "xargs", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114448_naive-run-xargs_xargs_PROMPT_v1"}
+{"command": "xargs", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (xargs/pash_grammar/trace_1)"}
+{"command": "tr", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "sort", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "cat", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "grep", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "sed", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "nlp", "id": "nlp/syllable_words_2", "script": "syllable_words_2", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "grep", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "cat", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "mktemp", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mktemp", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mktemp", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_092028_naive-run-mktemp_mktemp_PROMPT_v1"}
+{"command": "mktemp", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (mktemp/pash_grammar/trace_1)"}
+{"command": "sort", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "tail", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tail", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tail", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_122555_naive-run-tail_tail_PROMPT_v1"}
+{"command": "tail", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tail/pash_grammar/trace_1)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "paste", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "paste", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "paste", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "paste", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (paste/pash_grammar/trace_1)"}
+{"command": "ls", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_225849_naive-run-ls_ls_PROMPT_v1"}
+{"command": "ls", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (ls/pash_grammar/trace_1)"}
+{"command": "xargs", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114448_naive-run-xargs_xargs_PROMPT_v1"}
+{"command": "xargs", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (xargs/pash_grammar/trace_1)"}
+{"command": "head", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "rm", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "rm", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "rm", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_105951_naive-run-rm_rm_PROMPT_v1"}
+{"command": "rm", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (rm/pash_grammar/trace_1)"}
+{"command": "basename", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/bigrams", "script": "bigrams", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_225849_naive-run-ls_ls_PROMPT_v1"}
+{"command": "ls", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (ls/pash_grammar/trace_1)"}
+{"command": "head", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "xargs", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114448_naive-run-xargs_xargs_PROMPT_v1"}
+{"command": "xargs", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (xargs/pash_grammar/trace_1)"}
+{"command": "basename", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "cat", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "sed", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "sort", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "nlp", "id": "nlp/count_morphs", "script": "count_morphs", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_225849_naive-run-ls_ls_PROMPT_v1"}
+{"command": "ls", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (ls/pash_grammar/trace_1)"}
+{"command": "head", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "xargs", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114448_naive-run-xargs_xargs_PROMPT_v1"}
+{"command": "xargs", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (xargs/pash_grammar/trace_1)"}
+{"command": "basename", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "cat", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "sort", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "grep", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "tr", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "nlp", "id": "nlp/count_words", "script": "count_words", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_225849_naive-run-ls_ls_PROMPT_v1"}
+{"command": "ls", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (ls/pash_grammar/trace_1)"}
+{"command": "head", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "xargs", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114448_naive-run-xargs_xargs_PROMPT_v1"}
+{"command": "xargs", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (xargs/pash_grammar/trace_1)"}
+{"command": "basename", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "uniq", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "sort", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "grep", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "tr", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "cat", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "nlp", "id": "nlp/sort", "script": "sort", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_225849_naive-run-ls_ls_PROMPT_v1"}
+{"command": "ls", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (ls/pash_grammar/trace_1)"}
+{"command": "head", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "xargs", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114448_naive-run-xargs_xargs_PROMPT_v1"}
+{"command": "xargs", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (xargs/pash_grammar/trace_1)"}
+{"command": "tr", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "grep", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "sort", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "rev", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "rev", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "rev", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_090550_naive-run-rev_rev_PROMPT_v1"}
+{"command": "rev", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (rev/pash_grammar/trace_1)"}
+{"command": "basename", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "cat", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "nlp", "id": "nlp/sort_words_by_rhyming", "script": "sort_words_by_rhyming", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_225849_naive-run-ls_ls_PROMPT_v1"}
+{"command": "ls", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (ls/pash_grammar/trace_1)"}
+{"command": "head", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "xargs", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114448_naive-run-xargs_xargs_PROMPT_v1"}
+{"command": "xargs", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (xargs/pash_grammar/trace_1)"}
+{"command": "basename", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "cat", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "grep", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "sort", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "nlp", "id": "nlp/uppercase_by_type", "script": "uppercase_by_type", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "ls", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_225849_naive-run-ls_ls_PROMPT_v1"}
+{"command": "ls", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (ls/pash_grammar/trace_1)"}
+{"command": "head", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "xargs", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "xargs", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114448_naive-run-xargs_xargs_PROMPT_v1"}
+{"command": "xargs", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (xargs/pash_grammar/trace_1)"}
+{"command": "basename", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "cat", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "grep", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "sort", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "nlp", "id": "nlp/words_no_vowels", "script": "words_no_vowels", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}

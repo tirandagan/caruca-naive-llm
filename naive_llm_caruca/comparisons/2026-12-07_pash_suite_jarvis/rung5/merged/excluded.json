@@ -1,0 +1,21 @@
+{
+ "reason": "instrumented pass over the per-run cap under at least one set; parts cannot be paired across sets",
+ "scripts": [
+  "nlp/count_consonant_seq",
+  "nlp/count_morphs",
+  "nlp/count_vowel_seq",
+  "nlp/count_words",
+  "nlp/letter_words",
+  "nlp/merge_upper",
+  "nlp/sort",
+  "nlp/sort_words_by_folding",
+  "nlp/sort_words_by_rhyming",
+  "nlp/syllable_words_1",
+  "nlp/syllable_words_2",
+  "nlp/uppercase_by_token",
+  "nlp/uppercase_by_type",
+  "nlp/verses_2om_3om_2instances",
+  "nlp/vowel_sequencies_gr_1K",
+  "nlp/words_no_vowels"
+ ]
+}

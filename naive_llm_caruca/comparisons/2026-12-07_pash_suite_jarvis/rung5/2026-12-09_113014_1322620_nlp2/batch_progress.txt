@@ -1,0 +1,8 @@
+nlp/syllable_words_2
+nlp/bigrams
+nlp/count_morphs
+nlp/count_words
+nlp/sort
+nlp/sort_words_by_rhyming
+nlp/uppercase_by_type
+nlp/words_no_vowels

@@ -1,0 +1,15 @@
+[
+[
+"cat",
+"/mmfs1/home/tdagan/t025/shadow_inst-mixcovid/oneliners/inputs/10M.txt"
+],
+[
+"tr",
+"A-Z",
+"a-z"
+],
+[
+"grep",
+"\\(.\\).*\\1\\(.\\).*\\2\\(.\\).*\\3\\(.\\).*\\4"
+]
+]

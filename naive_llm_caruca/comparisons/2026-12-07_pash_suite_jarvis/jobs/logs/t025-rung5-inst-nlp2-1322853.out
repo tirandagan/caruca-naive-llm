@@ -1,0 +1,84 @@
+resuming in /home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322621_inst-nlp2 (scripts already in its results.jsonl are skipped)
+=== modes=instrumented bash=5.1.8
+=== job === host=c009 date=2026-12-09T13:31:34-05:00 job=1322853 partition=preemptable cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=1 results=/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322621_inst-nlp2 pash=42a8b87-fixed groups=nlp slice=2/3
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:             251          19         230           0           3         231
+/dev/sda3      xfs     20G  176M   20G   1% /tmp
+tmpfs          tmpfs  201G  7.0M  201G   1% /dev/shm
+mmfs1          gpfs   1.2P  554T  610T  48% /mmfs1
+ 13:31:34 up 184 days, 57 min,  0 users,  load average: 0.00, 0.00, 0.00
+JOBID USER CPUS STATE
+1322853 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (8) === nlp/syllable_words_2 nlp/bigrams nlp/count_morphs nlp/count_words nlp/sort nlp/sort_words_by_rhyming nlp/uppercase_by_type nlp/words_no_vowels
+=== answers === 2026-12-09T13:31:34-05:00
+answers nlp/syllable_words_2: 9010 distinct command lines
+answers nlp/bigrams: 22686 distinct command lines
+answers nlp/count_morphs: 6008 distinct command lines
+answers nlp/count_words: 6406 distinct command lines
+answers nlp/sort: 6575 distinct command lines
+answers nlp/sort_words_by_rhyming: 7646 distinct command lines
+answers nlp/uppercase_by_type: 6059 distinct command lines
+answers nlp/words_no_vowels: 6009 distinct command lines
+=== batch === 2026-12-09T13:42:19-05:00 answers_rc=0
+nlp/syllable_words_2 bash                 instrumented r1 reference           28.191s same=True koala=None split=None
+nlp/syllable_words_2 pash-own             instrumented r1 timed out          2700.102s same=False koala=None split=['grep', 'sort', 'tr']
+nlp/syllable_words_2 naive-sed2           instrumented r1 timed out          2700.103s same=False koala=None split=['cat', 'grep', 'sort', 'tr']
+nlp/syllable_words_2 caruca-pash-all      instrumented r1 compiled, nothing split 218.778s same=True koala=None split=[]
+{'start': '2026-12-09 13:42:20 -0500', 'end': '2026-12-09 15:17:10 -0500'}
+nlp/bigrams bash                 instrumented r1 reference          107.311s same=True koala=None split=None
+nlp/bigrams pash-own             instrumented r1 fell back to bash  299.604s same=True koala=None split=[]
+nlp/bigrams naive-sed2           instrumented r1 fell back to bash  299.836s same=True koala=None split=[]
+nlp/bigrams caruca-pash-all      instrumented r1 compiled, nothing split 299.417s same=True koala=None split=[]
+{'start': '2026-12-09 15:17:10 -0500', 'end': '2026-12-09 15:34:12 -0500'}
+nlp/count_morphs bash                 instrumented r1 reference           26.386s same=True koala=None split=None
+nlp/count_morphs pash-own             instrumented r1 timed out          2700.031s same=False koala=None split=['sed', 'sort']
+nlp/count_morphs naive-sed2           instrumented r1 timed out          2700.103s same=False koala=None split=['cat', 'sed', 'sort']
+nlp/count_morphs caruca-pash-all      instrumented r1 split              2315.592s same=True koala=None split=['cat', 'sed']
+{'start': '2026-12-09 15:34:12 -0500', 'end': '2026-12-09 17:44:06 -0500'}
+nlp/count_words bash                 instrumented r1 reference           63.782s same=True koala=None split=None
+nlp/count_words pash-own             instrumented r1 timed out          2700.102s same=False koala=None split=['grep', 'sort', 'tr']
+nlp/count_words naive-sed2           instrumented r1 timed out          2700.102s same=False koala=None split=['cat', 'grep', 'sort', 'tr']
+nlp/count_words caruca-pash-all      instrumented r1 timed out          2700.102s same=False koala=None split=['cat', 'grep']
+{'start': '2026-12-09 17:44:06 -0500', 'end': '2026-12-09 20:00:49 -0500'}
+nlp/sort bash                 instrumented r1 reference          625.717s same=True koala=None split=None
+nlp/sort pash-own             instrumented r1 timed out          2700.101s same=False koala=None split=['grep', 'sort', 'tr']
+nlp/sort naive-sed2           instrumented r1 timed out          2700.064s same=False koala=None split=['cat', 'grep', 'sort', 'tr']
+nlp/sort caruca-pash-all      instrumented r1 compiled, nothing split 1750.471s same=True koala=None split=[]
+{'start': '2026-12-09 20:00:49 -0500', 'end': '2026-12-09 22:11:07 -0500'}
+nlp/sort_words_by_rhyming bash                 instrumented r1 reference          1546.130s same=True koala=None split=None
+nlp/sort_words_by_rhyming pash-own             instrumented r1 fell back to bash  382.080s same=True koala=None split=[]
+nlp/sort_words_by_rhyming naive-sed2           instrumented r1 timed out          2700.102s same=False koala=None split=['cat', 'grep', 'rev', 'sort', 'tr']
+nlp/sort_words_by_rhyming caruca-pash-all      instrumented r1 timed out          2700.102s same=False koala=None split=['cat', 'grep']
+{'start': '2026-12-09 22:11:07 -0500', 'end': '2026-12-10 00:13:47 -0500'}
+nlp/uppercase_by_type bash                 instrumented r1 reference           59.626s same=True koala=None split=None
+nlp/uppercase_by_type pash-own             instrumented r1 timed out          2701.088s same=False koala=None split=['grep', 'tr']
+nlp/uppercase_by_type naive-sed2           instrumented r1 timed out          2700.101s same=False koala=None split=['cat', 'grep', 'sort', 'tr']
+nlp/uppercase_by_type caruca-pash-all      instrumented r1 compiled, nothing split 249.037s same=True koala=None split=[]
+{'start': '2026-12-10 00:13:47 -0500', 'end': '2026-12-10 01:49:26 -0500'}
+nlp/words_no_vowels bash                 instrumented r1 reference          123.562s same=True koala=None split=None
+nlp/words_no_vowels pash-own             instrumented r1 timed out          2700.060s same=False koala=None split=['grep', 'sort', 'tr']
+nlp/words_no_vowels naive-sed2           instrumented r1 timed out          2700.103s same=False koala=None split=['cat', 'grep', 'sort', 'tr']
+nlp/words_no_vowels caruca-pash-all      instrumented r1 compiled, nothing split 304.112s same=True koala=None split=[]
+{'start': '2026-12-10 01:49:26 -0500', 'end': '2026-12-10 03:27:14 -0500'}
+BATCH DONE
+=== rows === 32 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1322853|13:55:40|00:00:00||64|c009|RUNNING
+1322853.batch|13:55:40|00:00:00||64|c009|RUNNING
+1322853.extern|13:55:40|00:00:00||64|c009|RUNNING
+=== exit === answers_rc=0 run_rc=0 results=/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322621_inst-nlp2

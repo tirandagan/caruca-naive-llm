@@ -1,0 +1,371 @@
+=== modes=instrumented bash=5.1.8
+=== job === host=b001 date=2026-12-09T09:28:53-05:00 job=1322556 partition=bigmem cpus=64 mem_mb=256000 time_limit=3:00:00 width=16 reps=1 results=rung5/2026-12-09_092853_1322556_inst-mixcovid pash=42a8b87-fixed groups=oneliners unixfun weather analytics covid slice=1/1
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          26         867           0         119         981
+/dev/sda3      xfs     20G  199M   20G   1% /tmp
+tmpfs          tmpfs  806G     0  806G   0% /dev/shm
+mmfs1          gpfs   1.2P  552T  612T  48% /mmfs1
+ 09:28:53 up 47 days, 9 min,  0 users,  load average: 0.08, 0.23, 0.48
+JOBID USER CPUS STATE
+1322556 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (56) === oneliners/nfa-regex oneliners/sort oneliners/top-n oneliners/wf oneliners/spell oneliners/diff oneliners/bi-grams oneliners/set-diff oneliners/sort-sort oneliners/uniq-ips oneliners/comm oneliners/opt-parallel unixfun/1 unixfun/2 unixfun/3 unixfun/4 unixfun/5 unixfun/6 unixfun/7 unixfun/8 unixfun/9 unixfun/10 unixfun/11 unixfun/12 unixfun/13 unixfun/14 unixfun/15 unixfun/16 unixfun/17 unixfun/18 unixfun/19 unixfun/20 unixfun/21 unixfun/23 unixfun/24 unixfun/25 unixfun/26 unixfun/28 unixfun/29 unixfun/30 unixfun/31 unixfun/32 unixfun/33 unixfun/34 unixfun/35 unixfun/36 covid/1 covid/2 covid/3 covid/4 covid/5 weather/temp-analytics weather/tuft-weather analytics/nginx analytics/pcaps analytics/ray-tracing
+=== answers === 2026-12-09T09:28:53-05:00
+answers oneliners/nfa-regex: 3 distinct command lines
+answers oneliners/sort: 2 distinct command lines
+answers oneliners/top-n: 8 distinct command lines
+answers oneliners/wf: 7 distinct command lines
+answers oneliners/spell: 9 distinct command lines
+answers oneliners/diff: 7 distinct command lines
+answers oneliners/bi-grams: 13 distinct command lines
+answers oneliners/set-diff: 7 distinct command lines
+answers oneliners/sort-sort: 4 distinct command lines
+answers oneliners/uniq-ips: 3 distinct command lines
+answers oneliners/comm: 1 distinct command lines
+answers oneliners/opt-parallel: 2 distinct command lines
+answers unixfun/1: 2 distinct command lines
+answers unixfun/2: 3 distinct command lines
+answers unixfun/3: 3 distinct command lines
+answers unixfun/4: 5 distinct command lines
+answers unixfun/5: 3 distinct command lines
+answers unixfun/6: 5 distinct command lines
+answers unixfun/7: 4 distinct command lines
+answers unixfun/8: 5 distinct command lines
+answers unixfun/9: 7 distinct command lines
+answers unixfun/10: 10 distinct command lines
+answers unixfun/11: 10 distinct command lines
+answers unixfun/12: 10 distinct command lines
+answers unixfun/13: 4 distinct command lines
+answers unixfun/14: 4 distinct command lines
+answers unixfun/15: 4 distinct command lines
+answers unixfun/16: 8 distinct command lines
+answers unixfun/17: 6 distinct command lines
+answers unixfun/18: 4 distinct command lines
+answers unixfun/19: 5 distinct command lines
+answers unixfun/20: 5 distinct command lines
+answers unixfun/21: 4 distinct command lines
+answers unixfun/23: 6 distinct command lines
+answers unixfun/24: 3 distinct command lines
+answers unixfun/25: 3 distinct command lines
+answers unixfun/26: 6 distinct command lines
+answers unixfun/28: 8 distinct command lines
+answers unixfun/29: 4 distinct command lines
+answers unixfun/30: 9 distinct command lines
+answers unixfun/31: 9 distinct command lines
+answers unixfun/32: 5 distinct command lines
+answers unixfun/33: 4 distinct command lines
+answers unixfun/34: 8 distinct command lines
+answers unixfun/35: 3 distinct command lines
+answers unixfun/36: 9 distinct command lines
+answers covid/1: 8 distinct command lines
+answers covid/2: 9 distinct command lines
+answers covid/3: 9 distinct command lines
+answers covid/4: 8 distinct command lines
+answers covid/5: 2 distinct command lines
+answers weather/temp-analytics: 5 distinct command lines
+answers weather/tuft-weather: 2849 distinct command lines
+answers analytics/nginx: 93 distinct command lines
+answers analytics/pcaps: 219 distinct command lines
+answers analytics/ray-tracing: 6 distinct command lines
+=== batch === 2026-12-09T09:34:29-05:00 answers_rc=0
+oneliners/nfa-regex bash                 instrumented r1 reference           20.067s same=True koala=True split=None
+oneliners/nfa-regex pash-own             instrumented r1 split                2.163s same=True koala=True split=['grep', 'tr']
+oneliners/nfa-regex naive-sed2           instrumented r1 split                2.241s same=True koala=True split=['cat', 'grep', 'tr']
+oneliners/nfa-regex caruca-pash-all      instrumented r1 split                2.209s same=True koala=True split=['cat', 'grep', 'tr']
+{'start': '2026-12-09 09:34:29 -0500', 'end': '2026-12-09 09:34:56 -0500'}
+oneliners/sort bash                 instrumented r1 reference            0.246s same=True koala=False split=None
+oneliners/sort pash-own             instrumented r1 split                1.040s same=True koala=False split=['sort']
+oneliners/sort naive-sed2           instrumented r1 split                1.372s same=True koala=False split=['cat', 'sort']
+oneliners/sort caruca-pash-all      instrumented r1 split                0.867s same=True koala=False split=['cat']
+{'start': '2026-12-09 09:34:56 -0500', 'end': '2026-12-09 09:35:00 -0500'}
+oneliners/top-n bash                 instrumented r1 reference            1.572s same=True koala=True split=None
+oneliners/top-n pash-own             instrumented r1 split                2.434s same=True koala=True split=['grep', 'sort', 'tr']
+oneliners/top-n naive-sed2           instrumented r1 split                3.263s same=True koala=True split=['cat', 'grep', 'sort', 'tr']
+oneliners/top-n caruca-pash-all      instrumented r1 fell back to bash    1.888s same=True koala=True split=[]
+{'start': '2026-12-09 09:35:00 -0500', 'end': '2026-12-09 09:35:10 -0500'}
+oneliners/wf bash                 instrumented r1 reference            1.567s same=True koala=True split=None
+oneliners/wf pash-own             instrumented r1 split                2.434s same=True koala=True split=['grep', 'sort', 'tr']
+oneliners/wf naive-sed2           instrumented r1 split                3.255s same=True koala=True split=['cat', 'grep', 'sort', 'tr']
+oneliners/wf caruca-pash-all      instrumented r1 fell back to bash    1.882s same=True koala=True split=[]
+{'start': '2026-12-09 09:35:10 -0500', 'end': '2026-12-09 09:35:19 -0500'}
+oneliners/spell bash                 instrumented r1 reference            2.619s same=True koala=True split=None
+oneliners/spell pash-own             instrumented r1 split                2.432s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell naive-sed2           instrumented r1 split                4.398s same=True koala=True split=['cat', 'sed', 'sort', 'tr']
+oneliners/spell caruca-pash-all      instrumented r1 split                3.485s same=False koala=False split=['cat', 'col', 'sed', 'tr', 'uniq']
+{'start': '2026-12-09 09:35:19 -0500', 'end': '2026-12-09 09:35:33 -0500'}
+oneliners/diff bash                 instrumented r1 reference            0.439s same=True koala=False split=None
+oneliners/diff pash-own             instrumented r1 split                2.694s same=True koala=False split=['sort', 'tr']
+oneliners/diff naive-sed2           instrumented r1 split                2.809s same=True koala=False split=['cat', 'sort', 'tr']
+oneliners/diff caruca-pash-all      instrumented r1 split                1.585s same=False koala=False split=['cat', 'tr']
+{'start': '2026-12-09 09:35:33 -0500', 'end': '2026-12-09 09:35:41 -0500'}
+oneliners/bi-grams bash                 instrumented r1 reference            2.004s same=True koala=True split=None
+oneliners/bi-grams pash-own             instrumented r1 fell back to bash    2.391s same=True koala=True split=[]
+oneliners/bi-grams naive-sed2           instrumented r1 fell back to bash    2.428s same=True koala=True split=[]
+oneliners/bi-grams caruca-pash-all      instrumented r1 fell back to bash    2.387s same=True koala=True split=[]
+{'start': '2026-12-09 09:35:41 -0500', 'end': '2026-12-09 09:35:51 -0500'}
+oneliners/set-diff bash                 instrumented r1 reference            0.453s same=True koala=True split=None
+oneliners/set-diff pash-own             instrumented r1 split                2.586s same=True koala=True split=['cut', 'sort', 'tr']
+oneliners/set-diff naive-sed2           instrumented r1 split                2.704s same=True koala=True split=['cat', 'cut', 'sort', 'tr']
+oneliners/set-diff caruca-pash-all      instrumented r1 split                1.783s same=True koala=True split=['cat', 'cut', 'tr']
+{'start': '2026-12-09 09:35:51 -0500', 'end': '2026-12-09 09:35:59 -0500'}
+oneliners/sort-sort bash                 instrumented r1 reference            0.308s same=True koala=False split=None
+oneliners/sort-sort pash-own             instrumented r1 split                2.085s same=True koala=False split=['sort', 'tr']
+oneliners/sort-sort naive-sed2           instrumented r1 split                2.193s same=True koala=False split=['cat', 'sort', 'tr']
+oneliners/sort-sort caruca-pash-all      instrumented r1 fell back to bash    0.619s same=True koala=False split=[]
+{'start': '2026-12-09 09:35:59 -0500', 'end': '2026-12-09 09:36:04 -0500'}
+oneliners/uniq-ips bash                 instrumented r1 reference            0.135s same=True koala=True split=None
+oneliners/uniq-ips pash-own             instrumented r1 split                0.996s same=True koala=True split=['sort']
+oneliners/uniq-ips naive-sed2           instrumented r1 split                1.286s same=True koala=True split=['cat', 'sort']
+oneliners/uniq-ips caruca-pash-all      instrumented r1 split                1.228s same=True koala=True split=['cat', 'uniq']
+{'start': '2026-12-09 09:36:04 -0500', 'end': '2026-12-09 09:36:08 -0500'}
+oneliners/comm bash                 instrumented r1 reference            0.119s same=True koala=True split=None
+oneliners/comm pash-own             instrumented r1 compiled, nothing split   0.369s same=True koala=True split=[]
+oneliners/comm naive-sed2           instrumented r1 compiled, nothing split   0.404s same=True koala=True split=[]
+oneliners/comm caruca-pash-all      instrumented r1 compiled, nothing split   0.368s same=True koala=True split=[]
+{'start': '2026-12-09 09:36:08 -0500', 'end': '2026-12-09 09:36:10 -0500'}
+oneliners/opt-parallel bash                 instrumented r1 reference            0.005s same=True koala=False split=None
+oneliners/opt-parallel pash-own             instrumented r1 fell back to bash    0.311s same=True koala=False split=[]
+oneliners/opt-parallel naive-sed2           instrumented r1 fell back to bash    0.342s same=True koala=False split=[]
+oneliners/opt-parallel caruca-pash-all      instrumented r1 fell back to bash    0.308s same=True koala=False split=[]
+{'start': '2026-12-09 09:36:10 -0500', 'end': '2026-12-09 09:36:11 -0500'}
+unixfun/1 bash                 instrumented r1 reference            0.133s same=True koala=True split=None
+unixfun/1 pash-own             instrumented r1 split                0.807s same=True koala=True split=['cut']
+unixfun/1 naive-sed2           instrumented r1 split                0.930s same=True koala=True split=['cat', 'cut']
+unixfun/1 caruca-pash-all      instrumented r1 split                0.894s same=True koala=True split=['cat', 'cut']
+{'start': '2026-12-09 09:36:11 -0500', 'end': '2026-12-09 09:36:15 -0500'}
+unixfun/2 bash                 instrumented r1 reference            0.525s same=True koala=True split=None
+unixfun/2 pash-own             instrumented r1 split                1.416s same=True koala=True split=['cut', 'sort']
+unixfun/2 naive-sed2           instrumented r1 split                1.544s same=True koala=True split=['cat', 'cut', 'sort']
+unixfun/2 caruca-pash-all      instrumented r1 split                1.237s same=True koala=True split=['cat', 'cut']
+{'start': '2026-12-09 09:36:15 -0500', 'end': '2026-12-09 09:36:20 -0500'}
+unixfun/3 bash                 instrumented r1 reference            0.006s same=True koala=True split=None
+unixfun/3 pash-own             instrumented r1 split                0.760s same=True koala=True split=['cut']
+unixfun/3 naive-sed2           instrumented r1 split                1.119s same=True koala=True split=['cat', 'cut']
+unixfun/3 caruca-pash-all      instrumented r1 split                1.091s same=True koala=True split=['cat', 'cut']
+{'start': '2026-12-09 09:36:20 -0500', 'end': '2026-12-09 09:36:23 -0500'}
+unixfun/4 bash                 instrumented r1 reference            0.514s same=True koala=True split=None
+unixfun/4 pash-own             instrumented r1 split                2.043s same=True koala=True split=['cut', 'sort']
+unixfun/4 naive-sed2           instrumented r1 split                2.167s same=True koala=True split=['cat', 'cut', 'sort']
+unixfun/4 caruca-pash-all      instrumented r1 fell back to bash    0.825s same=True koala=True split=[]
+{'start': '2026-12-09 09:36:23 -0500', 'end': '2026-12-09 09:36:29 -0500'}
+unixfun/5 bash                 instrumented r1 reference            0.108s same=True koala=True split=None
+unixfun/5 pash-own             instrumented r1 split                0.919s same=True koala=True split=['cut', 'tr']
+unixfun/5 naive-sed2           instrumented r1 split                1.054s same=True koala=True split=['cat', 'cut', 'tr']
+unixfun/5 caruca-pash-all      instrumented r1 split                1.021s same=True koala=True split=['cat', 'cut', 'tr']
+{'start': '2026-12-09 09:36:29 -0500', 'end': '2026-12-09 09:36:32 -0500'}
+unixfun/6 bash                 instrumented r1 reference            0.118s same=True koala=True split=None
+unixfun/6 pash-own             instrumented r1 split                1.380s same=True koala=True split=['cut', 'tr']
+unixfun/6 naive-sed2           instrumented r1 split                2.027s same=True koala=True split=['cat', 'cut', 'tr']
+unixfun/6 caruca-pash-all      instrumented r1 split                1.258s same=True koala=True split=['cat', 'cut', 'tr']
+{'start': '2026-12-09 09:36:32 -0500', 'end': '2026-12-09 09:36:38 -0500'}
+unixfun/7 bash                 instrumented r1 reference            0.157s same=True koala=True split=None
+unixfun/7 pash-own             instrumented r1 split                0.926s same=True koala=True split=['grep', 'tr']
+unixfun/7 naive-sed2           instrumented r1 split                1.732s same=True koala=True split=['cat', 'grep', 'tr']
+unixfun/7 caruca-pash-all      instrumented r1 split                1.037s same=True koala=True split=['cat', 'grep', 'tr']
+{'start': '2026-12-09 09:36:38 -0500', 'end': '2026-12-09 09:36:42 -0500'}
+unixfun/8 bash                 instrumented r1 reference            0.057s same=True koala=True split=None
+unixfun/8 pash-own             instrumented r1 split                1.048s same=True koala=True split=['grep', 'tr']
+unixfun/8 naive-sed2           instrumented r1 split                1.847s same=True koala=True split=['cat', 'grep', 'tr']
+unixfun/8 caruca-pash-all      instrumented r1 split                1.151s same=True koala=True split=['cat', 'grep', 'tr']
+{'start': '2026-12-09 09:36:42 -0500', 'end': '2026-12-09 09:36:46 -0500'}
+unixfun/9 bash                 instrumented r1 reference            0.057s same=True koala=True split=None
+unixfun/9 pash-own             instrumented r1 split                1.355s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/9 naive-sed2           instrumented r1 split                2.151s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+unixfun/9 caruca-pash-all      instrumented r1 split                1.390s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+{'start': '2026-12-09 09:36:46 -0500', 'end': '2026-12-09 09:36:51 -0500'}
+unixfun/10 bash                 instrumented r1 reference            0.100s same=True koala=True split=None
+unixfun/10 pash-own             instrumented r1 split                2.682s same=True koala=True split=['cut', 'grep', 'sort', 'tr']
+unixfun/10 naive-sed2           instrumented r1 split                3.481s same=True koala=True split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/10 caruca-pash-all      instrumented r1 fell back to bash    0.412s same=True koala=True split=[]
+{'start': '2026-12-09 09:36:51 -0500', 'end': '2026-12-09 09:36:59 -0500'}
+unixfun/11 bash                 instrumented r1 reference            0.111s same=True koala=True split=None
+unixfun/11 pash-own             instrumented r1 split                2.697s same=True koala=True split=['cut', 'grep', 'sort', 'tr']
+unixfun/11 naive-sed2           instrumented r1 split                3.488s same=True koala=True split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/11 caruca-pash-all      instrumented r1 fell back to bash    0.424s same=True koala=True split=[]
+{'start': '2026-12-09 09:36:59 -0500', 'end': '2026-12-09 09:37:06 -0500'}
+unixfun/12 bash                 instrumented r1 reference            0.477s same=True koala=True split=None
+unixfun/12 pash-own             instrumented r1 split                2.001s same=True koala=True split=['cut', 'grep', 'sort', 'tr']
+unixfun/12 naive-sed2           instrumented r1 split                2.778s same=True koala=True split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/12 caruca-pash-all      instrumented r1 fell back to bash    0.784s same=True koala=True split=[]
+{'start': '2026-12-09 09:37:06 -0500', 'end': '2026-12-09 09:37:12 -0500'}
+unixfun/13 bash                 instrumented r1 reference            0.082s same=True koala=True split=None
+unixfun/13 pash-own             instrumented r1 split                1.045s same=True koala=True split=['cut', 'grep']
+unixfun/13 naive-sed2           instrumented r1 split                1.179s same=True koala=True split=['cat', 'cut', 'grep']
+unixfun/13 caruca-pash-all      instrumented r1 split                1.143s same=True koala=True split=['cat', 'cut', 'grep']
+{'start': '2026-12-09 09:37:12 -0500', 'end': '2026-12-09 09:37:16 -0500'}
+unixfun/14 bash                 instrumented r1 reference            1.331s same=True koala=True split=None
+unixfun/14 pash-own             instrumented r1 split                2.050s same=True koala=True split=['cut', 'sort']
+unixfun/14 naive-sed2           instrumented r1 split                2.084s same=True koala=True split=['awk', 'cat', 'cut', 'sort']
+unixfun/14 caruca-pash-all      instrumented r1 fell back to bash    1.626s same=True koala=True split=[]
+{'start': '2026-12-09 09:37:16 -0500', 'end': '2026-12-09 09:37:23 -0500'}
+unixfun/15 bash                 instrumented r1 reference            0.120s same=True koala=True split=None
+unixfun/15 pash-own             instrumented r1 split                0.926s same=True koala=True split=['cut', 'grep']
+unixfun/15 naive-sed2           instrumented r1 split                1.063s same=True koala=True split=['cat', 'cut', 'grep']
+unixfun/15 caruca-pash-all      instrumented r1 split                1.030s same=True koala=True split=['cat', 'cut', 'grep']
+{'start': '2026-12-09 09:37:23 -0500', 'end': '2026-12-09 09:37:27 -0500'}
+unixfun/16 bash                 instrumented r1 reference            0.336s same=True koala=True split=None
+unixfun/16 pash-own             instrumented r1 split                2.023s same=True koala=True split=['cut', 'sort']
+unixfun/16 naive-sed2           instrumented r1 split                2.145s same=True koala=True split=['cat', 'cut', 'sort']
+unixfun/16 caruca-pash-all      instrumented r1 fell back to bash    0.643s same=True koala=True split=[]
+{'start': '2026-12-09 09:37:27 -0500', 'end': '2026-12-09 09:37:32 -0500'}
+unixfun/17 bash                 instrumented r1 reference            0.313s same=True koala=True split=None
+unixfun/17 pash-own             instrumented r1 split                2.263s same=True koala=True split=['cut', 'sed', 'sort']
+unixfun/17 naive-sed2           instrumented r1 split                2.385s same=True koala=True split=['cat', 'cut', 'sed', 'sort']
+unixfun/17 caruca-pash-all      instrumented r1 fell back to bash    0.627s same=True koala=True split=[]
+{'start': '2026-12-09 09:37:32 -0500', 'end': '2026-12-09 09:37:38 -0500'}
+unixfun/18 bash                 instrumented r1 reference            0.080s same=True koala=True split=None
+unixfun/18 pash-own             instrumented r1 split                0.920s same=True koala=True split=['grep', 'tr']
+unixfun/18 naive-sed2           instrumented r1 split                1.723s same=True koala=True split=['cat', 'grep', 'tr']
+unixfun/18 caruca-pash-all      instrumented r1 split                1.028s same=True koala=True split=['cat', 'grep', 'tr']
+{'start': '2026-12-09 09:37:38 -0500', 'end': '2026-12-09 09:37:42 -0500'}
+unixfun/19 bash                 instrumented r1 reference            0.040s same=True koala=True split=None
+unixfun/19 pash-own             instrumented r1 split                1.253s same=True koala=True split=['cut', 'grep']
+unixfun/19 naive-sed2           instrumented r1 split                1.178s same=True koala=True split=['awk', 'cat', 'cut', 'grep']
+unixfun/19 caruca-pash-all      instrumented r1 split                1.345s same=True koala=True split=['cat', 'cut', 'grep']
+{'start': '2026-12-09 09:37:42 -0500', 'end': '2026-12-09 09:37:47 -0500'}
+unixfun/20 bash                 instrumented r1 reference            0.006s same=True koala=True split=None
+unixfun/20 pash-own             instrumented r1 split                1.032s same=True koala=True split=['cut', 'grep']
+unixfun/20 naive-sed2           instrumented r1 split                1.043s same=True koala=True split=['cat', 'cut', 'grep']
+unixfun/20 caruca-pash-all      instrumented r1 split                1.010s same=True koala=True split=['cat', 'cut', 'grep']
+{'start': '2026-12-09 09:37:47 -0500', 'end': '2026-12-09 09:37:50 -0500'}
+unixfun/21 bash                 instrumented r1 reference            1.834s same=True koala=True split=None
+unixfun/21 pash-own             instrumented r1 split                1.927s same=True koala=True split=['sort', 'tr']
+unixfun/21 naive-sed2           instrumented r1 split                2.515s same=True koala=True split=['cat', 'sort', 'tr']
+unixfun/21 caruca-pash-all      instrumented r1 split                2.477s same=True koala=True split=['cat']
+{'start': '2026-12-09 09:37:50 -0500', 'end': '2026-12-09 09:37:59 -0500'}
+unixfun/23 bash                 instrumented r1 reference            0.129s same=True koala=True split=None
+unixfun/23 pash-own             instrumented r1 split                1.685s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/23 naive-sed2           instrumented r1 split                3.735s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+unixfun/23 caruca-pash-all      instrumented r1 split                1.509s same=False koala=False split=['cat', 'cut', 'grep', 'tr']
+{'start': '2026-12-09 09:37:59 -0500', 'end': '2026-12-09 09:38:07 -0500'}
+unixfun/24 bash                 instrumented r1 reference            0.107s same=True koala=True split=None
+unixfun/24 pash-own             instrumented r1 split                0.804s same=True koala=True split=['cut']
+unixfun/24 naive-sed2           instrumented r1 split                1.418s same=True koala=True split=['cat', 'cut', 'tr']
+unixfun/24 caruca-pash-all      instrumented r1 split                1.024s same=True koala=True split=['cat', 'cut', 'tr']
+{'start': '2026-12-09 09:38:07 -0500', 'end': '2026-12-09 09:38:10 -0500'}
+unixfun/25 bash                 instrumented r1 reference            0.114s same=True koala=True split=None
+unixfun/25 pash-own             instrumented r1 split                0.802s same=True koala=True split=['cut']
+unixfun/25 naive-sed2           instrumented r1 split                1.432s same=True koala=True split=['cat', 'cut', 'tr']
+unixfun/25 caruca-pash-all      instrumented r1 split                1.024s same=True koala=True split=['cat', 'cut', 'tr']
+{'start': '2026-12-09 09:38:10 -0500', 'end': '2026-12-09 09:38:14 -0500'}
+unixfun/26 bash                 instrumented r1 reference            0.156s same=True koala=True split=None
+unixfun/26 pash-own             instrumented r1 split                1.476s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/26 naive-sed2           instrumented r1 split                2.827s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+unixfun/26 caruca-pash-all      instrumented r1 split                1.386s same=False koala=False split=['cat', 'cut', 'grep', 'sed', 'tr']
+{'start': '2026-12-09 09:38:14 -0500', 'end': '2026-12-09 09:38:20 -0500'}
+unixfun/28 bash                 instrumented r1 reference            0.143s same=True koala=True split=None
+unixfun/28 pash-own             instrumented r1 split                2.142s same=True koala=True split=['grep', 'tr']
+unixfun/28 naive-sed2           instrumented r1 split                3.545s same=True koala=True split=['cat', 'grep', 'tr']
+unixfun/28 caruca-pash-all      instrumented r1 split                2.205s same=False koala=False split=['cat', 'grep', 'sed', 'tr']
+{'start': '2026-12-09 09:38:20 -0500', 'end': '2026-12-09 09:38:29 -0500'}
+unixfun/29 bash                 instrumented r1 reference            0.130s same=True koala=True split=None
+unixfun/29 pash-own             instrumented r1 split                0.874s same=True koala=True split=['tr']
+unixfun/29 naive-sed2           instrumented r1 split                1.434s same=True koala=True split=['cat', 'tr']
+unixfun/29 caruca-pash-all      instrumented r1 split                1.464s same=False koala=False split=['cat', 'sed', 'tr']
+{'start': '2026-12-09 09:38:29 -0500', 'end': '2026-12-09 09:38:33 -0500'}
+unixfun/30 bash                 instrumented r1 reference            0.179s same=True koala=True split=None
+unixfun/30 pash-own             instrumented r1 split                1.534s same=True koala=True split=['grep', 'tr']
+unixfun/30 naive-sed2           instrumented r1 split                2.577s same=True koala=True split=['cat', 'grep', 'tr']
+unixfun/30 caruca-pash-all      instrumented r1 split                2.284s same=False koala=False split=['cat', 'grep', 'sed', 'tr']
+{'start': '2026-12-09 09:38:33 -0500', 'end': '2026-12-09 09:38:40 -0500'}
+unixfun/31 bash                 instrumented r1 reference            0.185s same=True koala=True split=None
+unixfun/31 pash-own             instrumented r1 split                1.539s same=True koala=True split=['grep', 'tr']
+unixfun/31 naive-sed2           instrumented r1 split                2.582s same=True koala=True split=['cat', 'grep', 'tr']
+unixfun/31 caruca-pash-all      instrumented r1 split                2.466s same=False koala=False split=['cat', 'grep', 'sed', 'tr']
+{'start': '2026-12-09 09:38:40 -0500', 'end': '2026-12-09 09:38:47 -0500'}
+unixfun/32 bash                 instrumented r1 reference            0.085s same=True koala=True split=None
+unixfun/32 pash-own             instrumented r1 split                0.958s same=True koala=True split=['cut', 'grep']
+unixfun/32 naive-sed2           instrumented r1 split                1.382s same=True koala=True split=['cat', 'cut', 'grep']
+unixfun/32 caruca-pash-all      instrumented r1 split                1.149s same=False koala=False split=['cat', 'cut', 'grep', 'sed']
+{'start': '2026-12-09 09:38:47 -0500', 'end': '2026-12-09 09:38:51 -0500'}
+unixfun/33 bash                 instrumented r1 reference            0.046s same=True koala=True split=None
+unixfun/33 pash-own             instrumented r1 split                0.949s same=True koala=True split=['cut', 'grep']
+unixfun/33 naive-sed2           instrumented r1 split                1.374s same=True koala=True split=['cat', 'cut', 'grep']
+unixfun/33 caruca-pash-all      instrumented r1 split                1.140s same=False koala=False split=['cat', 'cut', 'grep', 'sed']
+{'start': '2026-12-09 09:38:51 -0500', 'end': '2026-12-09 09:38:55 -0500'}
+unixfun/34 bash                 instrumented r1 reference            0.007s same=True koala=True split=None
+unixfun/34 pash-own             instrumented r1 fell back to bash    0.313s same=True koala=True split=[]
+unixfun/34 naive-sed2           instrumented r1 split                2.316s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+unixfun/34 caruca-pash-all      instrumented r1 split                1.646s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+{'start': '2026-12-09 09:38:55 -0500', 'end': '2026-12-09 09:38:59 -0500'}
+unixfun/35 bash                 instrumented r1 reference            0.072s same=True koala=True split=None
+unixfun/35 pash-own             instrumented r1 split                0.913s same=True koala=True split=['cut', 'grep']
+unixfun/35 naive-sed2           instrumented r1 split                1.056s same=True koala=True split=['cat', 'cut', 'grep']
+unixfun/35 caruca-pash-all      instrumented r1 split                1.020s same=True koala=True split=['cat', 'cut', 'grep']
+{'start': '2026-12-09 09:38:59 -0500', 'end': '2026-12-09 09:39:03 -0500'}
+unixfun/36 bash                 instrumented r1 reference            0.118s same=True koala=True split=None
+unixfun/36 pash-own             instrumented r1 fell back to bash    0.425s same=True koala=True split=[]
+unixfun/36 naive-sed2           instrumented r1 split                2.226s same=True koala=True split=['cat', 'cut', 'sort']
+unixfun/36 caruca-pash-all      instrumented r1 fell back to bash    0.430s same=True koala=True split=[]
+{'start': '2026-12-09 09:39:03 -0500', 'end': '2026-12-09 09:39:06 -0500'}
+covid/1 bash                 instrumented r1 reference           18.367s same=True koala=None split=None
+covid/1 pash-own             instrumented r1 split                9.345s same=True koala=None split=['cut', 'sed', 'sort']
+covid/1 naive-sed2           instrumented r1 split               22.589s same=True koala=None split=['awk', 'cat', 'cut', 'sed', 'sort']
+covid/1 caruca-pash-all      instrumented r1 fell back to bash   18.675s same=True koala=None split=[]
+{'start': '2026-12-09 09:39:06 -0500', 'end': '2026-12-09 09:40:16 -0500'}
+covid/2 bash                 instrumented r1 reference           18.347s same=True koala=None split=None
+covid/2 pash-own             instrumented r1 split                9.861s same=True koala=None split=['cut', 'sed', 'sort']
+covid/2 naive-sed2           instrumented r1 split               23.221s same=True koala=None split=['awk', 'cat', 'cut', 'sed', 'sort']
+covid/2 caruca-pash-all      instrumented r1 fell back to bash   18.743s same=True koala=None split=[]
+{'start': '2026-12-09 09:40:16 -0500', 'end': '2026-12-09 09:41:26 -0500'}
+covid/3 bash                 instrumented r1 reference           26.766s same=True koala=None split=None
+covid/3 pash-own             instrumented r1 split               10.288s same=True koala=None split=['cut', 'sed', 'sort']
+covid/3 naive-sed2           instrumented r1 split               23.297s same=True koala=None split=['awk', 'cat', 'cut', 'sed', 'sort']
+covid/3 caruca-pash-all      instrumented r1 fell back to bash   27.028s same=True koala=None split=[]
+{'start': '2026-12-09 09:41:26 -0500', 'end': '2026-12-09 09:42:54 -0500'}
+covid/4 bash                 instrumented r1 reference           21.598s same=True koala=None split=None
+covid/4 pash-own             instrumented r1 split                5.682s same=True koala=None split=['cut', 'sed', 'sort']
+covid/4 naive-sed2           instrumented r1 split               21.881s same=True koala=None split=['awk', 'cat', 'cut', 'sed', 'sort']
+covid/4 caruca-pash-all      instrumented r1 fell back to bash   21.905s same=True koala=None split=[]
+{'start': '2026-12-09 09:42:54 -0500', 'end': '2026-12-09 09:44:05 -0500'}
+covid/5 bash                 instrumented r1 reference           20.752s same=True koala=None split=None
+covid/5 pash-own             instrumented r1 fell back to bash   21.040s same=True koala=None split=[]
+covid/5 naive-sed2           instrumented r1 split               17.801s same=True koala=None split=['sed']
+covid/5 caruca-pash-all      instrumented r1 fell back to bash   21.053s same=True koala=None split=[]
+{'start': '2026-12-09 09:44:05 -0500', 'end': '2026-12-09 09:45:26 -0500'}
+weather/temp-analytics bash                 instrumented r1 reference            5.690s same=True koala=None split=None
+weather/temp-analytics pash-own             instrumented r1 split                3.319s same=True koala=None split=['sort']
+weather/temp-analytics naive-sed2           instrumented r1 split                3.366s same=True koala=None split=['cat', 'cut', 'grep', 'sort']
+weather/temp-analytics caruca-pash-all      instrumented r1 unknown (signals disagree)   6.756s same=True koala=None split=[]
+{'start': '2026-12-09 09:45:26 -0500', 'end': '2026-12-09 09:45:47 -0500'}
+weather/tuft-weather bash                 instrumented r1 reference           10.984s same=True koala=None split=None
+weather/tuft-weather pash-own             instrumented r1 fell back to bash   12.272s same=True koala=None split=[]
+weather/tuft-weather naive-sed2           instrumented r1 fell back to bash   12.288s same=True koala=None split=[]
+weather/tuft-weather caruca-pash-all      instrumented r1 fell back to bash   12.268s same=True koala=None split=[]
+{'start': '2026-12-09 09:45:47 -0500', 'end': '2026-12-09 09:46:38 -0500'}
+analytics/nginx bash                 instrumented r1 reference            2.368s same=True koala=None split=None
+analytics/nginx pash-own             instrumented r1 fell back to bash    3.240s same=True koala=None split=[]
+analytics/nginx naive-sed2           instrumented r1 fell back to bash    3.264s same=True koala=None split=[]
+analytics/nginx caruca-pash-all      instrumented r1 fell back to bash    3.253s same=True koala=None split=[]
+{'start': '2026-12-09 09:46:38 -0500', 'end': '2026-12-09 09:46:50 -0500'}
+analytics/pcaps bash                 instrumented r1 reference          123.010s same=True koala=None split=None
+analytics/pcaps pash-own             instrumented r1 fell back to bash  127.160s same=True koala=None split=[]
+analytics/pcaps naive-sed2           instrumented r1 fell back to bash  126.093s same=True koala=None split=[]
+analytics/pcaps caruca-pash-all      instrumented r1 fell back to bash  127.237s same=True koala=None split=[]
+{'start': '2026-12-09 09:46:50 -0500', 'end': '2026-12-09 09:55:14 -0500'}
+analytics/ray-tracing bash                 instrumented r1 reference            0.010s same=True koala=None split=None
+analytics/ray-tracing pash-own             instrumented r1 split                1.773s same=True koala=None split=['cut', 'grep']
+analytics/ray-tracing naive-sed2           instrumented r1 split                1.812s same=True koala=None split=['cat', 'cut', 'grep']
+analytics/ray-tracing caruca-pash-all      instrumented r1 split                1.334s same=True koala=None split=['cat', 'grep']
+{'start': '2026-12-09 09:55:14 -0500', 'end': '2026-12-09 09:55:20 -0500'}
+BATCH DONE
+=== rows === 224 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1322556|00:26:29|00:00:00||64|b001|RUNNING
+1322556.batch|00:26:29|00:00:00||64|b001|RUNNING
+1322556.extern|00:26:29|00:00:00||64|b001|RUNNING
+=== exit === answers_rc=0 run_rc=0 results=rung5/2026-12-09_092853_1322556_inst-mixcovid

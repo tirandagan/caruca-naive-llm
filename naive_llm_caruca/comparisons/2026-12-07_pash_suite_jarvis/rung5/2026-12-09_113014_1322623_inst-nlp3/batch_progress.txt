@@ -1,0 +1,7 @@
+nlp/letter_words
+nlp/compare_exodus_genesis
+nlp/count_trigrams
+nlp/find_anagrams
+nlp/sort_words_by_folding
+nlp/trigram_rec
+nlp/verses_2om_3om_2instances

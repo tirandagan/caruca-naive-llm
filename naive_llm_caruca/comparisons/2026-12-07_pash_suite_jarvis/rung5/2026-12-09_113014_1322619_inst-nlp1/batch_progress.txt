@@ -1,0 +1,8 @@
+nlp/syllable_words_1
+nlp/bigrams_appear_twice
+nlp/count_consonant_seq
+nlp/count_vowel_seq
+nlp/merge_upper
+nlp/sort_words_by_num_of_syllables
+nlp/uppercase_by_token
+nlp/vowel_sequencies_gr_1K

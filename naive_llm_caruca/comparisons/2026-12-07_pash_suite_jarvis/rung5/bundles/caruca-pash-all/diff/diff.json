@@ -1,0 +1,13 @@
+{
+    "flag": [
+        [
+            "-B",
+            "--ignore-blank-lines"
+        ],
+        [
+            "-q",
+            "--brief"
+        ]
+    ],
+    "option": []
+}

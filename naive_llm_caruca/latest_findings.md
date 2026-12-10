@@ -34,7 +34,65 @@ up on a later day than it was made, the bullet gives both dates.
 written into its document and a link to the section that holds the evidence. Never edit an old bullet
 to change its number: add a new bullet and mark the old one "corrected on <date>".
 
+## 2026-12-10
+
+- **Not yet committed · Naive LLM / PaSh · The three-way comparison has now run on a PaSh that splits what the paper split
+  (today's PaSh with faults B6 and B7 fixed), on 64 cores in the C locale: all 79 runnable Koala scripts at small size.** PaSh's own
+  and the naive LLM's files gave bash's output on every completed run; Caruca's files were wrong on 10 of 63 (diff, spell, eight
+  Unix50 scripts). The naive LLM's files split the most (237 of 422 command uses against 148 for PaSh's own; 50 of 63 scripts with a
+  parallel part against 47) and ran the slowest (1.30 times PaSh's own); Caruca's split the least (133 uses, 33 scripts) at 1.10.
+  At this input size PaSh loses to bash under every set (geometric mean 0.24x / 0.18x / 0.22x) except on COVID (2.2x PaSh's own, 1.3x
+  naive, Caruca falls back) and weather (2.2x / 2.1x / 0.9x); the NLP loops are 3x to 100x slower than bash under every set, with 23
+  of 66 PaSh runs over a 30-minute cap, the per-iteration cost of just-in-time compilation. Same ordering of the sets as the November
+  VM run; the patched PaSh adds the COVID and weather splits that the unpatched one refused. Tables:
+  `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/merged/three_sets_by_script.md` (every script) and
+  `numbers_jarvis.md` (the counting script, 63 pairable scripts); task 025 section 12, "2026-12-10: rung 5 done".
+
+## 2026-12-09
+
+- **Not yet committed · Naive LLM · The naive LLM was right, in general, to withhold commutativity from `sort -u` and `sort -s`;
+  for the bare `sort -u` of the COVID scripts the caution was unnecessary, and PaSh's handling of the cautious case is what cost the
+  2x.** Tested on GNU sort 8.32: `sort -f -u`, `sort -n -u`, `sort -k1,1 -u` and `sort -s` give different outputs for different input
+  orders (equal-under-the-ordering lines keep the first seen), so a round-robin split would make the result depend on PaSh's dealing;
+  only the bare `sort -u` (equal = identical) is order-independent. A sharper file would declare commutativity for `-u` when no key,
+  fold, numeric or ignore option is present: a missing refinement, not an error. PaSh's own class sidesteps the question by refusing
+  `-u`/`-s` outright (B8); the 2022 annotation treated every `sort` as commutative, which is unsafe for the `-f`, `-n`, `-k` and `-s`
+  variants. PaSh's consecutive-chunk splitter copies the whole stream to a temporary file before splitting, which is the actual cost.
+  The naive files are not changed. Task 025 section 12, "Was the naive LLM wrong".
+
+- **Not yet committed · Naive LLM · On the COVID scripts under the patched PaSh, the naive LLM's files split more commands than
+  PaSh's own and run about twice as slow (covid 1 to 4: 1.2x to 1.6x against 2.1x to 4.6x).** Cause, from the compiled plans: the
+  naive `sort` file withholds commutativity when `-u` or `-s` is present, so PaSh cannot feed the 16 sort copies from the round-robin
+  stream and instead merges the 3.6 GB stream and re-splits it with `auto-split.sh`, which writes the whole stream to a temporary
+  file and counts its lines first; this funnel happens twice. The naive `cat` file also lets PaSh run 16 `cat` copies with a merge and
+  re-split for no work. Its real gain, 16 parallel `sort -u` copies with `sort -u -m` (the 2022 plan that PaSh's own class refuses,
+  B8), is eaten by the funnels. Caruca's files fall back on all five COVID scripts (sort and sed answer nothing at run time; a command
+  without standard input on two). Rung 5 covid slice, job 1322406; task 025 section 12, "Rung 5, first slice in".
+
+- **Not yet committed · PaSh · On the paper's full Classics and COVID groups, today's PaSh falls back on 5 of 10 Classics scripts and
+  on all 4 COVID scripts, where the 2022 branch splits all 14; against the paper's own numbers it reaches 0.49 of the Classics gain
+  and 0.14 of COVID's (the 2022 branch on the same node: 1.11 and 0.58).** Reasons per script: B6 (`head -15`, `awk -v`), B7
+  (`sort > fifo &`), B8 (`sort -u`), and two new ones: the annotation library shrank from 84 commands in 2022 to 22 today (`iconv`
+  gone, so `spell` runs as bash, B9), and a call to a script-defined shell function or a sourced file is side-effectful today
+  (bi-grams, FileEnc, Koala's nginx, B10). Where today's PaSh does split it equals the 2022 branch (sort 2.92x against 2.95x).
+  Rung 2 rerun, job 1321705, C locale; `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung2/2026-12-08_221413_1321705/vs_paper.md`;
+  task 025 section 12, "2026-12-09 morning".
+
 ## 2026-12-08
+
+- **Not yet committed · PaSh · With B6 and B7 fixed, three of the four paper scripts that today's PaSh ran as bash parallelize
+  again on JARVIS (COVID 2.2x, AvgTemp 1.6x, the NLP loop 1,060 of 1,063 parts); the 2022 branch gives COVID 3.8x because it
+  also parallelizes `sort -u` (B8); the FileEnc loop still runs as bash because today's compiler treats a call to a shell
+  function defined in the script as side-effectful (a fourth difference, not yet traced).** Six scripts, C locale, width 16,
+  medians of three, same node class, every output equal to bash's. Table: `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung2c/2026-12-08_221413_1321740/vs_versions.md`;
+  task 025 section 12, "2026-12-08 night: rung 2c done".
+
+- **Not yet committed · PaSh · A third 2022-versus-today difference: today's `sort` annotation refuses to parallelize `sort -u`
+  (also `-s`, `-z`), so the biggest stage of the COVID scripts runs as one copy.** Seen when the patched copy ran COVID 1.sh:
+  it splits (18.4 → 8.4 s) but the 2022 branch does 18.4 → 4.8 s with the same CPU seconds, because 2022 ran the 3.6 GB `sort -u`
+  as 16 copies merged by `sort -u -m` (a correct merge) and today's plan runs it as one. Cause:
+  `ParallelizabilityInfoGeneratorSort` line 17 in `pash-annotations` 0.2.4. Faults list B8; task 025 section 12, "2026-12-08 late";
+  write-up section 8.
 
 - **Not yet committed · PaSh · Faults B6 and B7 fixed in a separate copy of today's PaSh on JARVIS (`~/pash-fixed`; the clone
   untouched): the four shapes that today's PaSh runs as bash (`head -n1`, `awk -v`, `> file`, `tail -n 1`) compile and give

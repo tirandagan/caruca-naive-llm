@@ -1,0 +1,49 @@
+=== modes=plain bash=5.1.8
+=== job === host=b001 date=2026-12-09T11:30:14-05:00 job=1322618 partition=bigmem cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=3 results=rung5/2026-12-09_113014_1322618_nlp1 pash=42a8b87-fixed groups=nlp slice=1/3
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          25         867           0         119         981
+/dev/sda3      xfs     20G  199M   20G   1% /tmp
+tmpfs          tmpfs  806G     0  806G   0% /dev/shm
+mmfs1          gpfs   1.2P  553T  611T  48% /mmfs1
+ 11:30:14 up 47 days,  2:11,  0 users,  load average: 0.08, 0.13, 0.09
+JOBID USER CPUS STATE
+1322618 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (8) === nlp/syllable_words_1 nlp/bigrams_appear_twice nlp/count_consonant_seq nlp/count_vowel_seq nlp/merge_upper nlp/sort_words_by_num_of_syllables nlp/uppercase_by_token nlp/vowel_sequencies_gr_1K
+=== answers === 2026-12-09T11:30:14-05:00
+answers nlp/syllable_words_1: 9010 distinct command lines
+answers nlp/bigrams_appear_twice: 32976 distinct command lines
+answers nlp/count_consonant_seq: 9004 distinct command lines
+answers nlp/count_vowel_seq: 9008 distinct command lines
+answers nlp/merge_upper: 9009 distinct command lines
+answers nlp/sort_words_by_num_of_syllables: 21013 distinct command lines
+answers nlp/uppercase_by_token: 9007 distinct command lines
+answers nlp/vowel_sequencies_gr_1K: 8963 distinct command lines
+=== batch === 2026-12-09T11:44:20-05:00 answers_rc=0
+nlp/syllable_words_1 bash                 plain        r1 reference           39.963s same=True koala=None split=None
+nlp/syllable_words_1 pash-own             plain        r1 split              1793.854s same=True koala=None split=['grep', 'sort', 'tr']
+nlp/syllable_words_1 naive-sed2           plain        r1 timed out          1800.101s same=False koala=None split=['cat', 'grep', 'sort', 'tr']
+nlp/syllable_words_1 caruca-pash-all      plain        r1 compiled, nothing split 217.656s same=True koala=None split=[]
+nlp/syllable_words_1 pash-own-copy        plain        r1 timed out          1800.102s same=False koala=None split=['grep', 'sort', 'tr']
+nlp/syllable_words_1 bash                 plain        r2 reference           32.619s same=True koala=None split=None
+SIGTERM at 2026-12-09T13:30:09-05:00: time limit
+=== rows === 6 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1322618|01:59:58|00:00:00||64|b001|RUNNING
+1322618.batch|01:59:58|00:00:00||64|b001|RUNNING
+1322618.extern|01:59:58|00:00:00||64|b001|RUNNING
+=== exit === answers_rc=0 run_rc=124 results=rung5/2026-12-09_113014_1322618_nlp1

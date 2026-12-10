@@ -43,3 +43,9 @@ naive_llm_caruca/comparisons/*/full_run/occurrences.jsonl
 
 # report build scratch (page labels, written by report/build.ts)
 naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/report/.page_labels.json
+
+# task 025 rung 5: derived bulk and intermediate merges (rebuilt by rung5/merge_slices.py)
+naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/merged/answers.jsonl
+naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/merged/answers/
+naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/merged/logs/
+naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/merged_*/

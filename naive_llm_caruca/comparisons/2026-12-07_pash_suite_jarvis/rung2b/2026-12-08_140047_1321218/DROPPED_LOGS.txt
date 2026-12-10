@@ -1,0 +1,4 @@
+# PaSh logs over 5 MB dropped before committing (2026-12-10); the runs' records are in results.jsonl; the full logs stay on the cluster under the same folder
+osdi_nlp-1_1__pash_r1.log	41.6 MB
+osdi_nlp-1_1__pash_r2.log	41.6 MB
+osdi_nlp-1_1__pash_r3.log	41.6 MB

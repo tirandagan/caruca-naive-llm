@@ -1,0 +1,85 @@
+resuming in /home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322622_nlp3 (scripts already in its results.jsonl are skipped)
+=== modes=plain bash=5.1.8
+=== job === host=b001 date=2026-12-09T13:39:23-05:00 job=1322854 partition=bigmem cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=1 results=/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322622_nlp3 pash=42a8b87-fixed groups=nlp slice=3/3
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          26         866           0         119         981
+/dev/sda3      xfs     20G  277M   20G   2% /tmp
+tmpfs          tmpfs  806G     0  806G   0% /dev/shm
+mmfs1          gpfs   1.2P  554T  610T  48% /mmfs1
+ 13:39:23 up 47 days,  4:20,  0 users,  load average: 64.04, 54.02, 29.48
+JOBID USER CPUS STATE
+1322854 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (7) === nlp/letter_words nlp/compare_exodus_genesis nlp/count_trigrams nlp/find_anagrams nlp/sort_words_by_folding nlp/trigram_rec nlp/verses_2om_3om_2instances
+=== answers === 2026-12-09T13:39:23-05:00
+answers nlp/letter_words: 6008 distinct command lines
+answers nlp/compare_exodus_genesis: 10395 distinct command lines
+answers nlp/count_trigrams: 7098 distinct command lines
+answers nlp/find_anagrams: 12011 distinct command lines
+answers nlp/sort_words_by_folding: 6009 distinct command lines
+answers nlp/trigram_rec: 30012 distinct command lines
+answers nlp/verses_2om_3om_2instances: 6008 distinct command lines
+=== batch === 2026-12-09T13:52:10-05:00 answers_rc=0
+nlp/letter_words bash                 plain        r1 reference           67.873s same=True koala=None split=None
+nlp/letter_words pash-own             plain        r1 timed out          1800.102s same=False koala=None split=['grep', 'tr']
+nlp/letter_words naive-sed2           plain        r1 timed out          1800.103s same=False koala=None split=['cat', 'grep', 'sort', 'tr']
+nlp/letter_words caruca-pash-all      plain        r1 split              1408.508s same=True koala=None split=['cat', 'grep']
+nlp/letter_words pash-own-copy        plain        r1 timed out          1800.103s same=False koala=None split=['grep', 'tr']
+{'start': '2026-12-09 13:52:10 -0500', 'end': '2026-12-09 15:48:16 -0500'}
+nlp/compare_exodus_genesis bash                 plain        r1 reference          159.171s same=True koala=None split=None
+nlp/compare_exodus_genesis pash-own             plain        r1 fell back to bash  344.455s same=True koala=None split=[]
+nlp/compare_exodus_genesis naive-sed2           plain        r1 fell back to bash  345.008s same=True koala=None split=[]
+nlp/compare_exodus_genesis caruca-pash-all      plain        r1 compiled, nothing split 344.276s same=True koala=None split=[]
+nlp/compare_exodus_genesis pash-own-copy        plain        r1 fell back to bash  344.321s same=True koala=None split=[]
+{'start': '2026-12-09 15:48:16 -0500', 'end': '2026-12-09 16:14:01 -0500'}
+nlp/count_trigrams bash                 plain        r1 reference           96.700s same=True koala=None split=None
+nlp/count_trigrams pash-own             plain        r1 fell back to bash  284.331s same=True koala=None split=[]
+nlp/count_trigrams naive-sed2           plain        r1 fell back to bash  281.385s same=True koala=None split=[]
+nlp/count_trigrams caruca-pash-all      plain        r1 compiled, nothing split 281.595s same=True koala=None split=[]
+nlp/count_trigrams pash-own-copy        plain        r1 fell back to bash  285.000s same=True koala=None split=[]
+{'start': '2026-12-09 16:14:01 -0500', 'end': '2026-12-09 16:35:18 -0500'}
+nlp/find_anagrams bash                 plain        r1 reference           82.275s same=True koala=None split=None
+nlp/find_anagrams pash-own             plain        r1 fell back to bash  263.932s same=True koala=None split=[]
+nlp/find_anagrams naive-sed2           plain        r1 fell back to bash  264.078s same=True koala=None split=[]
+nlp/find_anagrams caruca-pash-all      plain        r1 compiled, nothing split 264.031s same=True koala=None split=[]
+nlp/find_anagrams pash-own-copy        plain        r1 fell back to bash  264.297s same=True koala=None split=[]
+{'start': '2026-12-09 16:35:18 -0500', 'end': '2026-12-09 16:54:23 -0500'}
+nlp/sort_words_by_folding bash                 plain        r1 reference           62.378s same=True koala=None split=None
+nlp/sort_words_by_folding pash-own             plain        r1 timed out          1800.103s same=False koala=None split=['grep', 'sort', 'tr']
+nlp/sort_words_by_folding naive-sed2           plain        r1 timed out          1800.102s same=False koala=None split=['cat', 'grep', 'sort', 'tr']
+nlp/sort_words_by_folding caruca-pash-all      plain        r1 compiled, nothing split 246.770s same=True koala=None split=[]
+nlp/sort_words_by_folding pash-own-copy        plain        r1 timed out          1800.048s same=False koala=None split=['grep', 'sort', 'tr']
+{'start': '2026-12-09 16:54:23 -0500', 'end': '2026-12-09 18:30:59 -0500'}
+nlp/trigram_rec bash                 plain        r1 reference           34.960s same=True koala=None split=None
+nlp/trigram_rec pash-own             plain        r1 fell back to bash  400.327s same=True koala=None split=[]
+nlp/trigram_rec naive-sed2           plain        r1 fell back to bash  400.083s same=True koala=None split=[]
+nlp/trigram_rec caruca-pash-all      plain        r1 compiled, nothing split 400.038s same=True koala=None split=[]
+nlp/trigram_rec pash-own-copy        plain        r1 fell back to bash  399.447s same=True koala=None split=[]
+{'start': '2026-12-09 18:30:59 -0500', 'end': '2026-12-09 18:58:30 -0500'}
+nlp/verses_2om_3om_2instances bash                 plain        r1 reference           15.667s same=True koala=None split=None
+nlp/verses_2om_3om_2instances pash-own             plain        r1 timed out          1800.102s same=False koala=None split=['grep']
+nlp/verses_2om_3om_2instances naive-sed2           plain        r1 timed out          1800.102s same=False koala=None split=['cat', 'grep']
+nlp/verses_2om_3om_2instances caruca-pash-all      plain        r1 timed out          1800.101s same=False koala=None split=['cat', 'grep']
+nlp/verses_2om_3om_2instances pash-own-copy        plain        r1 split              1173.996s same=True koala=None split=['grep']
+{'start': '2026-12-09 18:58:30 -0500', 'end': '2026-12-09 20:49:17 -0500'}
+BATCH DONE
+=== rows === 35 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1322854|07:09:55|00:00:00||64|b001|RUNNING
+1322854.batch|07:09:55|00:00:00||64|b001|RUNNING
+1322854.extern|07:09:55|00:00:00||64|b001|RUNNING
+=== exit === answers_rc=0 run_rc=0 results=/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322622_nlp3

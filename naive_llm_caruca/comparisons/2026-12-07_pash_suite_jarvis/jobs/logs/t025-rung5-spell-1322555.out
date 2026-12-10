@@ -1,0 +1,55 @@
+=== job === host=b001 date=2026-12-09T09:25:16-05:00 job=1322555 partition=bigmem cpus=64 mem_mb=256000 time_limit=1:00:00 width=16 reps=3 results=rung5/2026-12-09_092516_1322555_spell pash=42a8b87-fixed groups=all slice=1/1
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          25         867           0         119         981
+/dev/sda3      xfs     20G  199M   20G   1% /tmp
+tmpfs          tmpfs  806G     0  806G   0% /dev/shm
+mmfs1          gpfs   1.2P  552T  612T  48% /mmfs1
+ 09:25:17 up 47 days, 6 min,  0 users,  load average: 0.00, 0.04, 0.48
+JOBID USER CPUS STATE
+1322555 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (1) === oneliners/spell
+=== answers === 2026-12-09T09:25:17-05:00
+answers oneliners/spell: 9 distinct command lines
+=== batch === 2026-12-09T09:25:21-05:00 answers_rc=0
+oneliners/spell bash                 instrumented r1 reference            2.613s same=True koala=True split=None
+oneliners/spell pash-own             instrumented r1 split                2.426s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell naive-sed2           instrumented r1 split                4.346s same=True koala=True split=['cat', 'sed', 'sort', 'tr']
+oneliners/spell caruca-pash-all      instrumented r1 split                3.482s same=False koala=False split=['cat', 'col', 'sed', 'tr', 'uniq']
+oneliners/spell bash                 plain        r1 reference            2.634s same=True koala=True split=None
+oneliners/spell pash-own             plain        r1 split                1.408s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell naive-sed2           plain        r1 split                3.328s same=True koala=True split=['cat', 'sed', 'sort', 'tr']
+oneliners/spell caruca-pash-all      plain        r1 split                2.494s same=False koala=False split=['cat', 'col', 'sed', 'tr', 'uniq']
+oneliners/spell pash-own-copy        plain        r1 split                1.405s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell bash                 plain        r2 reference            2.649s same=True koala=True split=None
+oneliners/spell naive-sed2           plain        r2 split                3.612s same=True koala=True split=['cat', 'sed', 'sort', 'tr']
+oneliners/spell caruca-pash-all      plain        r2 split                2.492s same=False koala=False split=['cat', 'col', 'sed', 'tr', 'uniq']
+oneliners/spell pash-own-copy        plain        r2 split                1.403s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell pash-own             plain        r2 split                1.409s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell bash                 plain        r3 reference            2.635s same=True koala=True split=None
+oneliners/spell caruca-pash-all      plain        r3 split                2.500s same=False koala=False split=['cat', 'col', 'sed', 'tr', 'uniq']
+oneliners/spell pash-own-copy        plain        r3 split                1.401s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell pash-own             plain        r3 split                1.405s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell naive-sed2           plain        r3 split                3.413s same=True koala=True split=['cat', 'sed', 'sort', 'tr']
+{'start': '2026-12-09 09:25:21 -0500', 'end': '2026-12-09 09:26:09 -0500'}
+BATCH DONE
+=== rows === 19 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1322555|00:00:54|00:00:00||64|b001|RUNNING
+1322555.batch|00:00:54|00:00:00||64|b001|RUNNING
+1322555.extern|00:00:54|00:00:00||64|b001|RUNNING
+=== exit === answers_rc=0 run_rc=0 results=rung5/2026-12-09_092516_1322555_spell

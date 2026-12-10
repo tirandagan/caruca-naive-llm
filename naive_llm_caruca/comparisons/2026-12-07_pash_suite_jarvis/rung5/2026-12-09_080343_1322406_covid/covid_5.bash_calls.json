@@ -1,0 +1,12 @@
+[
+[
+"sed",
+"s/T\\(..\\):..:../,\\1/",
+"/mmfs1/home/tdagan/t025/shadow/covid/inputs/in_small.csv"
+],
+[
+"awk",
+"-F,",
+"\n!seen[$1 $2 $4] { seen[$1 $2 $4] = 1; hours[$1 $4]++; bus[$4] = 1; day[$1] = 1; }\nEND {\n   PROCINFO[\"sorted_in\"] = \"@ind_str_asc\"\n   for (d in day)\n     printf(\"\\t%s\", d);\n   printf(\"\\n\");\n   for (b in bus) {\n     printf(\"%s\", b);\n     for (d in day)\n       printf(\"\\t%s\", hours[d b]);\n     printf(\"\\n\");\n   }\n}"
+]
+]

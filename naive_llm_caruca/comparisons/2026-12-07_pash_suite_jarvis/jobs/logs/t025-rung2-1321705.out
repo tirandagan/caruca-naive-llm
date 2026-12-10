@@ -1,0 +1,343 @@
+=== job === host=b001 date=2026-12-08T22:14:13-05:00 job=1321705 partition=bigmem cpus=64 mem_mb=256000 time_limit=3:00:00 width=16 reps=3 results=rung2/2026-12-08_221413_1321705
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          25         867           0         119         981
+/dev/sda3      xfs     20G  176M   20G   1% /tmp
+tmpfs          tmpfs  806G     0  806G   0% /dev/shm
+mmfs1          gpfs   1.2P  550T  614T  48% /mmfs1
+ 22:14:13 up 46 days, 12:55,  0 users,  load average: 0.01, 0.01, 1.43
+JOBID USER CPUS STATE
+1321705 tdagan 64 RUNNING
+Python 3.12.16
+pash 0.13.0
+/cm/local/apps/slurm/var/spool/job1321705/slurm_script: line 27: git: command not found
+/cm/local/apps/slurm/var/spool/job1321705/slurm_script: line 27: git: command not found
+=== prep inputs === 2026-12-08T22:14:13-05:00
+=== prep start 2026-12-08T22:14:13-05:00 on b001
+--- oneliners: fetch.sh --small
+   900K .......... .......... .......... .......... .......... 92% 1022K 0s
+   950K .......... .......... .......... .......... .......... 97%  607K 0s
+  1000K .......... .......... ....                            100%  607K=0.3s
+
+2026-12-08 22:14:15 (3.29 MB/s) - '1M.txt' saved [1048576/1048576]
+
+[+] Generated IP lists in comm_small
+    - Total lines per file: 400000
+    - Common IPs: 200000
+    - Unique IPs per file: 200000
+    - Files: file1, file2
+
+real	0m6.341s
+user	0m3.993s
+sys	0m0.055s
+177M	/home/tdagan/koala/oneliners/inputs
+--- unixfun: fetch.sh --small
+
+real	0m0.008s
+user	0m0.002s
+sys	0m0.002s
+599M	/home/tdagan/koala/unixfun/inputs
+--- covid: fetch.sh --small
+
+real	0m0.004s
+user	0m0.001s
+sys	0m0.002s
+3.4G	/home/tdagan/koala/covid/inputs
+--- nlp: fetch.sh --small
+
+real	0m0.005s
+user	0m0.000s
+sys	0m0.004s
+1.1G	/home/tdagan/koala/nlp/inputs
+--- weather: fetch.sh --small
+Data already downloaded and extracted.
+
+real	0m0.012s
+user	0m0.001s
+sys	0m0.003s
+893M	/home/tdagan/koala/weather/inputs
+--- analytics: fetch.sh --small
+routeviews.mrt already exists, skipping download.
+
+real	0m0.043s
+user	0m0.001s
+sys	0m0.003s
+2.0G	/home/tdagan/koala/analytics/inputs
+--- paper inputs
+-rw-r--r-- 1 tdagan tdagan 102700600 Dec  7 22:39 /home/tdagan/t025/paper_inputs/100M.txt
+unix50 links: 21
+=== prep done 2026-12-08T22:14:22-05:00
+{"path": "/home/tdagan/koala/oneliners/inputs/10M.txt", "bytes": 10270060, "sha256": "1fe0747163f9196dd805cb199795f539e16163760e2abd0bc4c9c329d7e7ebe2"}
+{"path": "/home/tdagan/koala/unixfun/inputs/1_30M.txt", "bytes": 31450500, "sha256": "b62913fea9236d7586422fcd101b7c827ae57e1846c9576e553b29656f4a26c3"}
+{"path": "/home/tdagan/koala/covid/inputs/in_small.csv", "bytes": 3589542298, "sha256": "0fb4718095268f86eaa399d1e3b5e832118342107633f0ed0c68f83165609eae"}
+{"path": "/home/tdagan/koala/weather/inputs/temperatures.small.txt", "bytes": 929999187, "sha256": "20170550620a4a6c3edd54144b9dc6ab1cd7d3b3aa8aabfd6a9ea89c51f0ebc2"}
+{"path": "/home/tdagan/t025/paper_inputs/100M.txt", "bytes": 102700600, "sha256": "bcd65689f4f74b3e108881569d257e1fca484e703057f1b29bb33803becfdf21"}
+{"path": "/home/tdagan/koala/nlp/inputs/pg-small", "files": 3000, "bytes": 1118570034}
+{"path": "/home/tdagan/koala/analytics/inputs/nginx-logs_small", "files": 8, "bytes": 127701176}
+{"path": "/home/tdagan/koala/unixfun/inputs", "files": 20, "bytes": 627991980}
+
+=== run === 2026-12-08T22:14:27-05:00 prep_rc=0
+=== koala/oneliners/nfa-regex (10.3 MB) 22:14:27
+  bash r0    20.09s rc=0 out=9638790B files=0
+  bash r1    20.09s rc=0 out=9638790B files=0
+  bash r2    20.04s rc=0 out=9638790B files=0
+  bash r3    20.09s rc=0 out=9638790B files=0
+  pash r1     2.97s rc=0 out=9638790B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2     1.87s rc=0 out=9638790B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3     1.87s rc=0 out=9638790B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== koala/unixfun/1 (31.5 MB) 22:15:54
+  bash r0     0.11s rc=0 out=18978750B files=0
+  bash r1     0.11s rc=0 out=18978750B files=0
+  bash r2     0.11s rc=0 out=18978750B files=0
+  bash r3     0.11s rc=0 out=18978750B files=0
+  pash r1     0.56s rc=0 out=18978750B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2     0.56s rc=0 out=18978750B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3     0.56s rc=0 out=18978750B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== koala/covid/1 (3589.5 MB) 22:15:57
+  bash r0    18.39s rc=0 out=5389B files=0
+  bash r1    18.34s rc=0 out=5389B files=0
+  bash r2    18.39s rc=0 out=5389B files=0
+  bash r3    18.39s rc=0 out=5389B files=0
+  pash r1     8.43s rc=0 out=5389B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2     8.38s rc=0 out=5389B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3     8.33s rc=0 out=5389B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== koala/nlp/count_words (1459.5 MB) 22:17:36
+  bash r0    88.73s rc=0 out=5B files=3000
+  bash r1    56.94s rc=0 out=5B files=3000
+  bash r2    56.99s rc=0 out=5B files=3000
+  bash r3    57.34s rc=0 out=5B files=3000
+  pash r1   244.28s rc=0 out=5B files=3000 state=fell back to bash sent=3002 compiled=0 exec=0/0 same=True
+  pash r2   244.44s rc=0 out=5B files=3000 state=fell back to bash sent=3002 compiled=0 exec=0/0 same=True
+  pash r3   244.52s rc=0 out=5B files=3000 state=fell back to bash sent=3002 compiled=0 exec=0/0 same=True
+=== koala/weather/temp-analytics (930.0 MB) 22:34:17
+  bash r0     5.67s rc=1 out=0B files=0
+  bash r1     5.67s rc=1 out=0B files=0
+  bash r2     5.62s rc=1 out=0B files=0
+  bash r3     5.67s rc=1 out=0B files=0
+  pash r1     6.22s rc=1 out=0B files=0 state=fell back to bash sent=5 compiled=0 exec=0/0 same=True
+  pash r2     6.17s rc=1 out=0B files=0 state=fell back to bash sent=5 compiled=0 exec=0/0 same=True
+  pash r3     6.22s rc=1 out=0B files=0 state=fell back to bash sent=5 compiled=0 exec=0/0 same=True
+=== koala/analytics/nginx (129.1 MB) 22:34:58
+  bash r0     2.42s rc=0 out=0B files=8
+  bash r1     2.22s rc=0 out=0B files=8
+  bash r2     2.27s rc=0 out=0B files=8
+  bash r3     2.22s rc=0 out=0B files=8
+  pash r1     3.07s rc=0 out=0B files=8 state=fell back to bash sent=10 compiled=0 exec=0/0 same=True
+  pash r2     3.07s rc=0 out=0B files=8 state=fell back to bash sent=10 compiled=0 exec=0/0 same=True
+  pash r3     3.07s rc=0 out=0B files=8 state=fell back to bash sent=10 compiled=0 exec=0/0 same=True
+=== osdi/oneliners-nfa-regex (102.7 MB) 22:35:17
+  bash r0   200.04s rc=0 out=96387900B files=0
+  bash r1   200.30s rc=0 out=96387900B files=0
+  bash r2   200.29s rc=0 out=96387900B files=0
+  bash r3   200.60s rc=0 out=96387900B files=0
+  pash r1    14.28s rc=0 out=96387900B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2    14.28s rc=0 out=96387900B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3    14.28s rc=0 out=96387900B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== osdi/unix50-1 (628.0 MB) 22:49:21
+  bash r0     0.12s rc=0 out=18978750B files=0
+  bash r1     0.12s rc=0 out=18978750B files=0
+  bash r2     0.12s rc=0 out=18978750B files=0
+  bash r3     0.12s rc=0 out=18978750B files=0
+  pash r1     0.61s rc=0 out=18978750B files=0 state=split sent=2 compiled=1 exec=0/1 same=True
+  pash r2     0.61s rc=0 out=18978750B files=0 state=split sent=2 compiled=1 exec=0/1 same=True
+  pash r3     0.61s rc=0 out=18978750B files=0 state=split sent=2 compiled=1 exec=0/1 same=True
+=== osdi/analytics-mts-1 (3589.5 MB) 22:49:24
+  bash r0    18.34s rc=0 out=5389B files=0
+  bash r1    18.29s rc=0 out=5389B files=0
+  bash r2    18.29s rc=0 out=5389B files=0
+  bash r3    18.29s rc=0 out=5389B files=0
+  pash r1    18.64s rc=0 out=5389B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r2    18.59s rc=0 out=5389B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r3    18.79s rc=0 out=5389B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+=== osdi/nlp-1_1 (1118.6 MB) 22:51:33
+  bash r0    14.78s rc=0 out=5B files=0
+  bash r1    14.94s rc=0 out=5B files=0
+  bash r2    14.88s rc=0 out=5B files=0
+  bash r3    14.93s rc=0 out=5B files=0
+  pash r1    81.32s rc=0 out=5B files=0 state=fell back to bash sent=1063 compiled=0 exec=0/0 same=True
+  pash r2    81.27s rc=0 out=5B files=0 state=fell back to bash sent=1063 compiled=0 exec=0/0 same=True
+  pash r3    81.37s rc=0 out=5B files=0 state=fell back to bash sent=1063 compiled=0 exec=0/0 same=True
+=== osdi/max-temp-process (930.0 MB) 22:56:37
+  bash r0     2.87s rc=0 out=5B files=0
+  bash r1     2.87s rc=0 out=5B files=0
+  bash r2     2.82s rc=0 out=5B files=0
+  bash r3     2.87s rc=0 out=5B files=0
+  pash r1     3.17s rc=0 out=5B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r2     3.17s rc=0 out=5B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r3     3.12s rc=0 out=5B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+=== osdi/encrypt_files (628.0 MB) 22:56:58
+  bash r0     2.22s rc=0 out=5B files=40
+  bash r1     1.42s rc=0 out=5B files=40
+  bash r2     1.37s rc=0 out=5B files=40
+  bash r3     1.37s rc=0 out=5B files=40
+  pash r1     3.06s rc=0 out=5B files=40 state=fell back to bash sent=23 compiled=0 exec=0/0 same=False
+  pash r2     2.97s rc=0 out=5B files=40 state=fell back to bash sent=23 compiled=0 exec=0/0 same=False
+  pash r3     2.97s rc=0 out=5B files=40 state=fell back to bash sent=23 compiled=0 exec=0/0 same=False
+=== osdi/oneliners-sort (3145.7 MB) 22:57:18
+  bash r0    27.80s rc=0 out=3145728003B files=0
+  bash r1    27.85s rc=0 out=3145728003B files=0
+  bash r2    27.65s rc=0 out=3145728003B files=0
+  bash r3    27.70s rc=0 out=3145728003B files=0
+  pash r1     9.50s rc=0 out=3145728003B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2     9.08s rc=0 out=3145728003B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3     9.48s rc=0 out=3145728003B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== osdi/oneliners-top-n (1048.6 MB) 22:59:57
+  bash r0    53.23s rc=0 out=1248B files=0
+  bash r1    53.08s rc=0 out=1248B files=0
+  bash r2    53.23s rc=0 out=1248B files=0
+  bash r3    53.23s rc=0 out=1248B files=0
+  pash r1    10.73s rc=0 out=1248B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2    10.73s rc=0 out=1248B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3    10.73s rc=0 out=1248B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== osdi/oneliners-wf (3145.7 MB) 23:04:02
+  bash r0   175.12s rc=0 out=165493B files=0
+  bash r1   175.27s rc=0 out=165493B files=0
+  bash r2   175.12s rc=0 out=165493B files=0
+  bash r3   175.42s rc=0 out=165493B files=0
+  pash r1    32.06s rc=0 out=165493B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2    32.06s rc=0 out=165493B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3    31.81s rc=0 out=165493B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== osdi/oneliners-spell (1055.4 MB) 23:17:19
+  bash r0    95.27s rc=0 out=4327B files=0
+  bash r1    95.37s rc=0 out=4327B files=0
+  bash r2    95.72s rc=0 out=4327B files=0
+  bash r3    96.03s rc=0 out=4327B files=0
+  pash r1    94.92s rc=0 out=4327B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r2    95.22s rc=0 out=4327B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r3    94.47s rc=0 out=4327B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+=== osdi/oneliners-diff (3145.7 MB) 23:28:26
+  bash r0    32.00s rc=0 out=0B files=0
+  bash r1    33.15s rc=0 out=0B files=0
+  bash r2    32.00s rc=0 out=0B files=0
+  bash r3    32.45s rc=0 out=0B files=0
+  pash r1    32.55s rc=0 out=0B files=0 state=fell back to bash sent=3 compiled=0 exec=0/0 same=True
+  pash r2    32.55s rc=0 out=0B files=0 state=fell back to bash sent=3 compiled=0 exec=0/0 same=True
+  pash r3    33.85s rc=0 out=0B files=0 state=fell back to bash sent=3 compiled=0 exec=0/0 same=True
+=== osdi/oneliners-bi-grams (1048.6 MB) 23:32:14
+  bash r0    73.75s rc=0 out=968928B files=0
+  bash r1    75.87s rc=0 out=968928B files=0
+  bash r2    73.61s rc=0 out=968928B files=0
+  bash r3    73.66s rc=0 out=968928B files=0
+  pash r1    74.11s rc=0 out=968928B files=0 state=fell back to bash sent=2 compiled=0 exec=0/0 same=True
+  pash r2    74.01s rc=0 out=968928B files=0 state=fell back to bash sent=2 compiled=0 exec=0/0 same=True
+  pash r3    74.11s rc=0 out=968928B files=0 state=fell back to bash sent=2 compiled=0 exec=0/0 same=True
+=== osdi/oneliners-set-diff (3145.7 MB) 23:40:54
+  bash r0    53.13s rc=0 out=327696000B files=0
+  bash r1    53.03s rc=0 out=327696000B files=0
+  bash r2    53.13s rc=0 out=327696000B files=0
+  bash r3    53.08s rc=0 out=327696000B files=0
+  pash r1    53.53s rc=0 out=327696000B files=0 state=fell back to bash sent=3 compiled=0 exec=0/0 same=True
+  pash r2    53.53s rc=0 out=327696000B files=0 state=fell back to bash sent=3 compiled=0 exec=0/0 same=True
+  pash r3    53.53s rc=0 out=327696000B files=0 state=fell back to bash sent=3 compiled=0 exec=0/0 same=True
+=== osdi/oneliners-sort-sort (1048.6 MB) 23:47:09
+  bash r0    12.78s rc=0 out=1048576001B files=0
+  bash r1    12.68s rc=0 out=1048576001B files=0
+  bash r2    12.78s rc=0 out=1048576001B files=0
+  bash r3    12.73s rc=0 out=1048576001B files=0
+  pash r1     5.77s rc=0 out=1048576001B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r2     5.92s rc=0 out=1048576001B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+  pash r3     5.57s rc=0 out=1048576001B files=0 state=split sent=1 compiled=1 exec=0/1 same=True
+=== osdi/oneliners-shortest-scripts (5.3 MB) 23:48:24
+  bash r0    19.94s rc=0 out=330B files=0
+  bash r1    19.64s rc=0 out=330B files=0
+  bash r2    19.64s rc=0 out=330B files=0
+  bash r3    19.54s rc=0 out=330B files=0
+  pash r1    19.79s rc=0 out=330B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r2    19.79s rc=0 out=330B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r3    19.89s rc=0 out=330B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+=== osdi/analytics-mts-2 (3589.5 MB) 23:50:42
+  bash r0    18.89s rc=0 out=15434B files=0
+  bash r1    18.34s rc=0 out=15434B files=0
+  bash r2    18.29s rc=0 out=15434B files=0
+  bash r3    18.34s rc=0 out=15434B files=0
+  pash r1    18.64s rc=0 out=15434B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r2    18.79s rc=0 out=15434B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r3    18.64s rc=0 out=15434B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+=== osdi/analytics-mts-3 (3589.5 MB) 23:52:52
+  bash r0    26.64s rc=0 out=17022B files=0
+  bash r1    26.70s rc=0 out=17022B files=0
+  bash r2    27.35s rc=0 out=17022B files=0
+  bash r3    26.64s rc=0 out=17022B files=0
+  pash r1    27.25s rc=0 out=17022B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r2    26.95s rc=0 out=17022B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r3    27.00s rc=0 out=17022B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+=== osdi/analytics-mts-4 (3589.5 MB) 23:56:00
+  bash r0    21.49s rc=0 out=4856B files=0
+  bash r1    21.59s rc=0 out=4856B files=0
+  bash r2    21.49s rc=0 out=4856B files=0
+  bash r3    21.49s rc=0 out=4856B files=0
+  pash r1    21.79s rc=0 out=4856B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r2    21.79s rc=0 out=4856B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+  pash r3    21.84s rc=0 out=4856B files=0 state=fell back to bash sent=1 compiled=0 exec=0/0 same=True
+=== check ===
+| osdi/oneliners-shortest-scripts | 5 | 19.64 | 19.79 | 0.99x | fell back to bash | 3 / 0 / 0 | yes | 19.9 / 20.2 | 6001 | 1.1 / 1.7 | 1/1 |
+| osdi/analytics-mts-2 | 3590 | 18.34 | 18.64 | 0.98x | fell back to bash | 3 / 0 / 0 | yes | 29.5 / 29.8 | 6001 | 1.6 / 2.3 | 1/1 |
+| osdi/analytics-mts-3 | 3590 | 26.70 | 27.00 | 0.99x | fell back to bash | 3 / 0 / 0 | yes | 39.0 / 39.4 | 6001 | 1.5 / 2.0 | 1/1 |
+| osdi/analytics-mts-4 | 3590 | 21.49 | 21.79 | 0.99x | fell back to bash | 3 / 0 / 0 | yes | 33.5 / 33.8 | 6001 | 1.6 / 2.3 | 1/1 |
+
+## Not run on the bare install
+
+- web-search: needs pandoc and Koala's Node.js install (sudo apt)
+- file-mod: needs ffmpeg and ImageMagick built with sudo
+- bio: needs samtools built with sudo
+- web-index (paper): needs pandoc
+- pkg: excluded by Tiran (needs makedeb, root)
+
+## Traps
+
+- RED: PaSh repeat spread > 1.3: koala/oneliners/nfa-regex [2.968, 1.866, 1.867]
+- RED: split but slower than bash: koala/unixfun/1 bash 0.11 s, PaSh 0.56 s (finding or fault; see input size)
+- RED: PaSh traceback(s) in koala/nlp/count_words r1: 3000
+- RED: PaSh traceback(s) in koala/nlp/count_words r2: 3000
+- RED: PaSh traceback(s) in koala/nlp/count_words r3: 3000
+- RED: PaSh traceback(s) in koala/weather/temp-analytics r1: 3
+- RED: PaSh traceback(s) in koala/weather/temp-analytics r2: 3
+- RED: PaSh traceback(s) in koala/weather/temp-analytics r3: 3
+- RED: bash exit code 1: koala/weather/temp-analytics r1
+- RED: bash exit code 1: koala/weather/temp-analytics r2
+- RED: bash exit code 1: koala/weather/temp-analytics r3
+- RED: split but slower than bash: osdi/unix50-1 bash 0.12 s, PaSh 0.61 s (finding or fault; see input size)
+- RED: PaSh traceback(s) in osdi/analytics-mts-1 r1: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-1 r2: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-1 r3: 1
+- RED: PaSh traceback(s) in osdi/nlp-1_1 r1: 1060
+- RED: PaSh traceback(s) in osdi/nlp-1_1 r2: 1060
+- RED: PaSh traceback(s) in osdi/nlp-1_1 r3: 1060
+- RED: PaSh traceback(s) in osdi/max-temp-process r1: 1
+- RED: PaSh traceback(s) in osdi/max-temp-process r2: 1
+- RED: PaSh traceback(s) in osdi/max-temp-process r3: 1
+- RED: NOTE (not a PaSh fault): osdi/encrypt_files output differs between bash runs too (non-deterministic, e.g. openssl's random salt)
+- RED: NOTE (not a PaSh fault): osdi/encrypt_files output differs between bash runs too (non-deterministic, e.g. openssl's random salt)
+- RED: NOTE (not a PaSh fault): osdi/encrypt_files output differs between bash runs too (non-deterministic, e.g. openssl's random salt)
+- RED: PaSh traceback(s) in osdi/oneliners-diff r1: 1
+- RED: PaSh traceback(s) in osdi/oneliners-diff r2: 1
+- RED: PaSh traceback(s) in osdi/oneliners-diff r3: 1
+- RED: PaSh traceback(s) in osdi/oneliners-bi-grams r1: 1
+- RED: PaSh traceback(s) in osdi/oneliners-bi-grams r2: 1
+- RED: PaSh traceback(s) in osdi/oneliners-bi-grams r3: 1
+- RED: PaSh traceback(s) in osdi/oneliners-set-diff r1: 1
+- RED: PaSh traceback(s) in osdi/oneliners-set-diff r2: 1
+- RED: PaSh traceback(s) in osdi/oneliners-set-diff r3: 1
+- RED: PaSh traceback(s) in osdi/oneliners-shortest-scripts r1: 1
+- RED: PaSh traceback(s) in osdi/oneliners-shortest-scripts r2: 1
+- RED: PaSh traceback(s) in osdi/oneliners-shortest-scripts r3: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-2 r1: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-2 r2: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-2 r3: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-3 r1: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-3 r2: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-3 r3: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-4 r1: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-4 r2: 1
+- RED: PaSh traceback(s) in osdi/analytics-mts-4 r3: 1
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1321705|01:44:19|00:00:00||64|b001|RUNNING
+1321705.batch|01:44:19|00:00:00||64|b001|RUNNING
+1321705.extern|01:44:19|00:00:00||64|b001|RUNNING
+=== exit === prep_rc=0 run_rc=0 results=rung2/2026-12-08_221413_1321705

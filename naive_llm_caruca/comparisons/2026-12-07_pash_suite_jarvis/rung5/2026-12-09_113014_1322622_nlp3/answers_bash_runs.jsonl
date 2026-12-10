@@ -1,0 +1,14 @@
+{"id": "nlp/letter_words", "seconds": 94.306, "rc": 0, "timed_out": false, "starts": 60003, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/compare_exodus_genesis", "seconds": 196.605, "rc": 0, "timed_out": false, "starts": 83748, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_trigrams", "seconds": 144.882, "rc": 0, "timed_out": false, "starts": 70465, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/find_anagrams", "seconds": 108.022, "rc": 0, "timed_out": false, "starts": 26960, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort_words_by_folding", "seconds": 69.422, "rc": 0, "timed_out": false, "starts": 21004, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/trigram_rec", "seconds": 190.664, "rc": 0, "timed_out": false, "starts": 1678, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/verses_2om_3om_2instances", "seconds": 39.016, "rc": 0, "timed_out": false, "starts": 24004, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/letter_words", "seconds": 79.439, "rc": 0, "timed_out": false, "starts": 30004, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/compare_exodus_genesis", "seconds": 187.006, "rc": 0, "timed_out": false, "starts": 34987, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_trigrams", "seconds": 124.799, "rc": 0, "timed_out": false, "starts": 14246, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/find_anagrams", "seconds": 114.023, "rc": 0, "timed_out": false, "starts": 33004, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort_words_by_folding", "seconds": 69.445, "rc": 0, "timed_out": false, "starts": 21004, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/trigram_rec", "seconds": 81.525, "rc": 0, "timed_out": false, "starts": 75004, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/verses_2om_3om_2instances", "seconds": 30.09, "rc": 0, "timed_out": false, "starts": 24004, "out_bytes": 5, "stderr": ""}

@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 1626, in <module>
+    main()
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 1621, in main
+    {"build": cmd_build, "discover": cmd_discover, "answers": cmd_answers, "run": cmd_run, "batch": cmd_batch,
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 1529, in cmd_answers
+    inv = invocation(sid)
+          ^^^^^^^^^^^^^^^
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 489, in invocation
+    rows = {r["id"]: r for r in jl(OUT / "invocations.jsonl")}
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 118, in jl
+    with op(path, "rt") as f:
+         ^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322623_inst-nlp3/invocations.jsonl'
+/cm/local/apps/slurm/var/spool/job1322849/slurm_script: line 55: /home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322623_inst-nlp3/batch_errors.jsonl: No such file or directory

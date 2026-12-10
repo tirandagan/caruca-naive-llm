@@ -1,0 +1,16 @@
+{"id": "nlp/syllable_words_2", "seconds": 42.52, "rc": 0, "timed_out": false, "starts": 47389, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/bigrams", "seconds": 127.826, "rc": 0, "timed_out": false, "starts": 65511, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_morphs", "seconds": 46.731, "rc": 0, "timed_out": false, "starts": 23454, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_words", "seconds": 66.497, "rc": 0, "timed_out": false, "starts": 23889, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort", "seconds": 72.836, "rc": 0, "timed_out": false, "starts": 28606, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort_words_by_rhyming", "seconds": 133.582, "rc": 0, "timed_out": false, "starts": 43468, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/uppercase_by_type", "seconds": 61.954, "rc": 0, "timed_out": false, "starts": 23044, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/words_no_vowels", "seconds": 26.827, "rc": 0, "timed_out": false, "starts": 21004, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/syllable_words_2", "seconds": 36.441, "rc": 0, "timed_out": false, "starts": 33287, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/bigrams", "seconds": 117.871, "rc": 0, "timed_out": false, "starts": 43244, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_morphs", "seconds": 26.443, "rc": 0, "timed_out": false, "starts": 18004, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_words", "seconds": 65.343, "rc": 0, "timed_out": false, "starts": 7080, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort", "seconds": 71.382, "rc": 0, "timed_out": false, "starts": 9892, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort_words_by_rhyming", "seconds": 131.226, "rc": 0, "timed_out": false, "starts": 30452, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/uppercase_by_type", "seconds": 59.909, "rc": 0, "timed_out": false, "starts": 2455, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/words_no_vowels", "seconds": 26.671, "rc": 0, "timed_out": false, "starts": 21004, "out_bytes": 5, "stderr": ""}

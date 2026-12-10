@@ -1,0 +1,13 @@
+# PaSh logs over 5 MB dropped before committing (2026-12-10); the runs' records are in results.jsonl; the full logs stay on the cluster under the same folder
+nlp_count_consonant_seq__naive-sed2__instrumented.log.gz	6.6 MB
+nlp_count_consonant_seq__pash-own__instrumented.log.gz	6.6 MB
+nlp_count_vowel_seq__naive-sed2__instrumented.log.gz	6.6 MB
+nlp_count_vowel_seq__pash-own__instrumented.log.gz	6.6 MB
+nlp_merge_upper__pash-own__instrumented.log.gz	5.9 MB
+nlp_syllable_words_1__naive-sed2__instrumented.log.gz	6.2 MB
+nlp_syllable_words_1__pash-own__instrumented.log.gz	6.3 MB
+nlp_uppercase_by_token__caruca-pash-all__instrumented.log.gz	5.6 MB
+nlp_uppercase_by_token__naive-sed2__instrumented.log.gz	6.5 MB
+nlp_vowel_sequencies_gr_1K__caruca-pash-all__instrumented.log.gz	6.9 MB
+nlp_vowel_sequencies_gr_1K__naive-sed2__instrumented.log.gz	6.1 MB
+nlp_vowel_sequencies_gr_1K__pash-own__instrumented.log.gz	6.5 MB

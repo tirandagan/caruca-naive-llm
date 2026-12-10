@@ -1,0 +1,8 @@
+{"path": "/home/tdagan/koala/oneliners/inputs/10M.txt", "bytes": 10270060, "sha256": "1fe0747163f9196dd805cb199795f539e16163760e2abd0bc4c9c329d7e7ebe2"}
+{"path": "/home/tdagan/koala/unixfun/inputs/1_30M.txt", "bytes": 31450500, "sha256": "b62913fea9236d7586422fcd101b7c827ae57e1846c9576e553b29656f4a26c3"}
+{"path": "/home/tdagan/koala/covid/inputs/in_small.csv", "bytes": 3589542298, "sha256": "0fb4718095268f86eaa399d1e3b5e832118342107633f0ed0c68f83165609eae"}
+{"path": "/home/tdagan/koala/weather/inputs/temperatures.small.txt", "bytes": 929999187, "sha256": "20170550620a4a6c3edd54144b9dc6ab1cd7d3b3aa8aabfd6a9ea89c51f0ebc2"}
+{"path": "/home/tdagan/t025/paper_inputs/100M.txt", "bytes": 102700600, "sha256": "bcd65689f4f74b3e108881569d257e1fca484e703057f1b29bb33803becfdf21"}
+{"path": "/home/tdagan/koala/nlp/inputs/pg-small", "files": 3000, "bytes": 1118570034}
+{"path": "/home/tdagan/koala/analytics/inputs/nginx-logs_small", "files": 8, "bytes": 127701176}
+{"path": "/home/tdagan/koala/unixfun/inputs", "files": 20, "bytes": 627991980}

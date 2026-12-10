@@ -16,9 +16,10 @@ SHIM="$T025/shim"; mkdir -p "$SHIM" "$T025/paper_inputs"
 # Koala's oneliners/fetch.sh calls dos2unix, which the cluster lacks; sed does the same job
 [ -x "$SHIM/dos2unix" ] || printf '#!/bin/bash\nfor f in "$@"; do sed -i "s/\\r$//" "$f"; done\n' > "$SHIM/dos2unix" && chmod +x "$SHIM/dos2unix"
 # compute nodes have no git; Koala's fetch.sh and a few scripts locate the checkout with `git rev-parse --show-toplevel`
-cat > "$SHIM/git" <<GITEOF
+cat > "$SHIM/git" <<'GITEOF'
 #!/bin/bash
-if [ "\$1" = rev-parse ]; then echo "$KOALA"; exit 0; fi
+# rev-parse --show-toplevel: the nearest folder holding .git above the current directory (a shadow copy), else Koala's
+if [ "$1" = rev-parse ]; then d=$PWD; while [ "$d" != / ]; do [ -e "$d/.git" ] && { echo "$d"; exit 0; }; d=$(dirname "$d"); done; echo "$HOME/koala"; exit 0; fi
 echo "git shim: only rev-parse is answered (compute nodes have no git)" >&2; exit 1
 GITEOF
 chmod +x "$SHIM/git"

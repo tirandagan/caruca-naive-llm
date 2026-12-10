@@ -4,6 +4,58 @@ description: 2026-11-24 goal set by Tiran: run PaSh's whole published benchmark 
 metadata:
   type: project
 ---
+**2026-12-10 03:45, RUNG 5 DONE (all 79 scripts, patched PaSh, C locale, 64 cores):** merged `rung5/merged/`
+(`three_sets_by_script.md`, `numbers_jarvis.md` on 63 pairable scripts, `excluded.json` = 16 NLP scripts over the cap in the
+instrumented pass, `results_all.jsonl`). Own / naive / Caruca: output = bash 63/63 / 63/63 / 53/63; scripts with a parallel part
+47 / 50 / 33; uses split 148 / 237 / 133 of 422; geomean speedup 0.24x / 0.18x / 0.22x; time vs own 1.00 / 1.30 / 1.10; covid 2.19x /
+1.29x / 0.98x; weather 2.17x / 2.12x / 0.90x; NLP hopeless under all (23 of 66 PaSh runs over the 30-min cap). NLP logs pulled are
+large (~500 MB .log.gz under rung5/*nlp*/logs): trim before commit. Next decision: full-size run (oneliners/unixfun), with or
+without B8.
+
+**2026-12-09 11:30, NLP replanned:** the instrumented pass (stand-ins) makes a 1,060-iteration loop exceed 30 min per run under
+the patched copy (plain: ~6 min), so the NLP slices were split into plain timed jobs (1322618/20/22, REPS=3, `RUNG5_MODES=plain`)
+and instrumented jobs (1322619/21/23, REPS=1, `RUN_TIMEOUT=5400`), 22 h each; first-try folders set aside in
+`rung5/cancelled_nlp_first_try/`. Rule: on loop scripts, run the instrumented pass as its own job.
+
+**2026-12-09 09:30, rung 5 gotchas:** the November runner's PaSh-side helper reads PaSh's variable dump per bash version
+(default 5.2.21 = the VM); JARVIS bash is 5.1.8 → every region's "as PaSh passes them" answers were lost in the first slices
+(`count_report.py` dies: "no rows with method 'as PaSh passes them'"); fixed by `PASH_BASH_VERSION` from the node; instrumented-only
+reruns 1322556-1322559 (`RUNG5_MODES=instrumented`), merged per (script, pass) by `rung5/merge_slices.py`. Koala's dict.txt was
+UTF-8-sorted by the fetch → spell's comm exit 1 → re-sorted under C, spell redone (1322555: own 1.87x, naive 0.79x, Caruca wrong).
+opt-parallel cannot run (no mawk on the cluster). `preemptable` also holds compute-v2 nodes (b005-b010, Xeon Gold 6444Y): exclude them.
+
+**2026-12-09 11:00, rung 5 mix slice (1322405, 51 scripts):** at small size all sets lose to bash (geomean 0.19 / 0.14 / 0.18
+own / naive / Caruca); weather splits 2.1x under own and naive (fell back unpatched); Caruca wrong output on 10 of 51 (spell,
+diff, unixfun 23, 26, 28-33), own and naive 51/51 correct; 4 scripts exit non-zero under bash (ray-tracing, opt-parallel, spell,
+temp-analytics). NLP slices due ~21:00.
+
+**2026-12-09 09:00, rung 5 covid slice (1322406):** PaSh's own splits covid 1-4 (2.1-4.6x), naive splits all five but at 1.2-1.6x,
+Caruca falls back on all five (sort/sed classes answer nothing; pipe_append on 1 and 4). Why naive is slower: its sort file
+withholds commutativity with -u/-s → PaSh funnels the stream through r_merge + auto-split.sh (which COPIES the whole stream to a
+temp file and counts lines before splitting) before each parallel sort; its cat file lets PaSh run 16 useless cat copies. Lesson for
+the "what accelerates well" question: a non-commutative parallel stage costs a full serialization of the stream; splitting a
+pass-through command (cat) is pure overhead. Tested 2026-12-09 (GNU sort 8.32): `sort -u` is order-dependent with -f/-n/-k and `sort -s` with ties, order-independent only bare; the naive file is correct and conservative (missing refinement: bare -u is commutative), PaSh's own refuses -u (B8), 2022 was unsafe. Tiran: never change the naive files retroactively; note it as a finding.
+
+**2026-12-09 08:05, RUNG 5 RUNNING (Tiran's word):** the Koala suite (79 scripts, 6 groups) under `~/pash-fixed` with sets
+bash / pash-own / naive-sed2 / caruca-pash-all / pash-own-copy, C locale, width 16, instrumented + 3 repeats; five jobs
+1322405 (mix: oneliners+unixfun+weather+analytics), 1322406 (covid), 1322409, 1322411, 1322412 (nlp in three slices, each with its own shadow copy after 1322407/8 collided; the first try 1322396-1322400 died on `git status`, compute nodes have no git); results under
+`rung5/<stamp>_<jobid>_<slice>/`; runner `rung5/run_koala_jarvis.py` (= run_koala_caruca_all.py + 21 "# jarvis" changes),
+sets built from the PATCHED package + `rung5/bundles/` (naive 82 cmds, Caruca 53). Login-node prep must use real git; the
+stand-in git now walks up to the nearest .git. B8 not in the copy. Counting scripts of the November folder still to be adapted.
+
+**2026-12-09 07:40, rung 2 rerun in (1321705, b001, C locale, 24 scripts):** today's PaSh vs the paper on the full Classics +
+COVID: 0.49 / 0.14 (2022 branch 1.11 / 0.58); falls back on spell (iconv unannotated: the library shrank 84 → 22 commands, B9),
+diff/set-diff (B7 `> fifo`), bi-grams (`.` sourcing + the `Arg` NameError), shortest-scripts (`head -15`, B6), COVID 1-4 (B6);
+script-defined functions are side-effectful (B10: encrypt_files, nginx). Where it splits it equals 2022. Next job on Tiran's word:
+rung 3 under `~/pash-fixed` (B8 added first if he wants). Runner: output-folder rule widened (`.small` is not a file suffix).
+
+**2026-12-08 23:00, rung 2c result (job 1321740, bigmem b002 = same Xeon 8358):** with B6/B7 fixed, COVID 1.sh splits 2.2x
+(2022: 3.8x, gap = B8 `sort -u`), max-temp 1.6x (2022 1.7x), nlp 1_1 1,060/1,063 parts (as slow as 2022, 0.04x at this size);
+encrypt_files STILL falls back: "InputOutputInformation for run_tests not provided so considered side-effectful" (a script-defined
+shell function; 2022 compiled 21/23) = fourth difference, untraced. Spell redo 7.85x with the C-sorted dict. Three-way table
+`rung2c/…/vs_versions.md`. Rung 2 rerun 1321705 still running (Classics under 42a8b87). Jobs ran on `bigmem` after
+`jarvis modify ... Partition=compute-short,bigmem,preemptable` (same CPU; see the Jarvis skill's cluster facts).
+
 **2026-12-08 night, way 2 chosen by Tiran:** `~/pash-fixed` on JARVIS = `cp -a ~/pash` (42a8b87) + B7 (`_fd_number()` in
 `redirection.py`) + B6 (attached-value branch in BOTH `src/pash/compiler/annotations_utils/util_parsing.py`, which the
 daemon runs, and the package's `parser.py`; `awk.json` -v/-F and `tail.json` -n/-c/-s as options); venv repointed; `~/pash`

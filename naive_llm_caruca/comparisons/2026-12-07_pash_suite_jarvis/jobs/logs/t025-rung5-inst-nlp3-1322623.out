@@ -1,0 +1,44 @@
+=== modes=instrumented bash=5.1.8
+=== job === host=c007 date=2026-12-09T11:30:14-05:00 job=1322623 partition=preemptable cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=1 results=rung5/2026-12-09_113014_1322623_inst-nlp3 pash=42a8b87-fixed groups=nlp slice=3/3
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:             251          27         217           0           8         223
+/dev/sda3      xfs     20G  180M   20G   1% /tmp
+tmpfs          tmpfs  201G   28M  201G   1% /dev/shm
+mmfs1          gpfs   1.2P  553T  611T  48% /mmfs1
+ 11:30:14 up 183 days, 22:55,  0 users,  load average: 1.06, 1.21, 1.25
+JOBID USER CPUS STATE
+1322623 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (7) === nlp/letter_words nlp/compare_exodus_genesis nlp/count_trigrams nlp/find_anagrams nlp/sort_words_by_folding nlp/trigram_rec nlp/verses_2om_3om_2instances
+=== answers === 2026-12-09T11:30:14-05:00
+answers nlp/letter_words: 9008 distinct command lines
+answers nlp/compare_exodus_genesis: 21014 distinct command lines
+answers nlp/count_trigrams: 27010 distinct command lines
+answers nlp/find_anagrams: 15993 distinct command lines
+answers nlp/sort_words_by_folding: 6009 distinct command lines
+answers nlp/trigram_rec: 30295 distinct command lines
+answers nlp/verses_2om_3om_2instances: 6008 distinct command lines
+=== batch === 2026-12-09T11:46:59-05:00 answers_rc=0
+nlp/letter_words bash                 instrumented r1 reference           78.960s same=True koala=None split=None
+nlp/letter_words pash-own             instrumented r1 split              4079.902s same=True koala=None split=['grep', 'tr']
+SIGTERM at 2026-12-09T13:30:09-05:00: time limit
+=== rows === 2 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1322623|01:59:58|00:00:00||64|c007|RUNNING
+1322623.batch|01:59:58|00:00:00||64|c007|RUNNING
+1322623.extern|01:59:58|00:00:00||64|c007|RUNNING
+=== exit === answers_rc=0 run_rc=124 results=rung5/2026-12-09_113014_1322623_inst-nlp3

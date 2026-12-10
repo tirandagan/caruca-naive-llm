@@ -1,0 +1,51 @@
+{"id": "oneliners/nfa-regex", "seconds": 20.005, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 9638790, "stderr": ""}
+{"id": "oneliners/sort", "seconds": 0.217, "rc": 0, "timed_out": false, "starts": 2, "out_bytes": 30810180, "stderr": ""}
+{"id": "oneliners/top-n", "seconds": 1.568, "rc": 0, "timed_out": false, "starts": 8, "out_bytes": 1247, "stderr": ""}
+{"id": "oneliners/wf", "seconds": 1.568, "rc": 0, "timed_out": false, "starts": 7, "out_bytes": 165479, "stderr": ""}
+{"id": "oneliners/spell", "seconds": 2.635, "rc": 1, "timed_out": false, "starts": 9, "out_bytes": 88021, "stderr": "/usr/bin/comm: file 2 is not in sorted order\n/usr/bin/comm: input is not in sorted order\n"}
+{"id": "oneliners/diff", "seconds": 0.44, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 63338732, "stderr": ""}
+{"id": "oneliners/bi-grams", "seconds": 2.011, "rc": 0, "timed_out": false, "starts": 13, "out_bytes": 968923, "stderr": ""}
+{"id": "oneliners/set-diff", "seconds": 0.456, "rc": 0, "timed_out": false, "starts": 10, "out_bytes": 3263640, "stderr": ""}
+{"id": "oneliners/sort-sort", "seconds": 0.31, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 30810180, "stderr": ""}
+{"id": "oneliners/uniq-ips", "seconds": 0.137, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 7096110, "stderr": ""}
+{"id": "oneliners/comm", "seconds": 0.066, "rc": 0, "timed_out": false, "starts": 1, "out_bytes": 9174498, "stderr": ""}
+{"id": "oneliners/opt-parallel", "seconds": 0.005, "rc": 127, "timed_out": false, "starts": 2, "out_bytes": 0, "stderr": "/mmfs1/home/tdagan/t025/shadow/oneliners/scripts/opt-parallel.sh: line 3: mawk: command not found\n/usr/bin/xargs: mawk: No such file or directory\n"}
+{"id": "unixfun/1", "seconds": 0.099, "rc": 0, "timed_out": false, "starts": 2, "out_bytes": 18978750, "stderr": ""}
+{"id": "unixfun/2", "seconds": 0.527, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 18978750, "stderr": ""}
+{"id": "unixfun/3", "seconds": 0.006, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 17, "stderr": ""}
+{"id": "unixfun/4", "seconds": 0.51, "rc": 0, "timed_out": false, "starts": 5, "out_bytes": 261, "stderr": ""}
+{"id": "unixfun/5", "seconds": 0.084, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 3619500, "stderr": ""}
+{"id": "unixfun/6", "seconds": 0.089, "rc": 0, "timed_out": false, "starts": 5, "out_bytes": 2144790, "stderr": ""}
+{"id": "unixfun/7", "seconds": 0.126, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 8, "stderr": ""}
+{"id": "unixfun/8", "seconds": 0.056, "rc": 0, "timed_out": false, "starts": 5, "out_bytes": 7, "stderr": ""}
+{"id": "unixfun/9", "seconds": 0.057, "rc": 0, "timed_out": false, "starts": 7, "out_bytes": 7, "stderr": ""}
+{"id": "unixfun/10", "seconds": 0.099, "rc": 0, "timed_out": false, "starts": 10, "out_bytes": 40, "stderr": ""}
+{"id": "unixfun/11", "seconds": 0.111, "rc": 0, "timed_out": false, "starts": 10, "out_bytes": 50, "stderr": ""}
+{"id": "unixfun/12", "seconds": 0.476, "rc": 0, "timed_out": false, "starts": 10, "out_bytes": 2, "stderr": ""}
+{"id": "unixfun/13", "seconds": 0.057, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 9974250, "stderr": ""}
+{"id": "unixfun/14", "seconds": 1.308, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 16104570, "stderr": ""}
+{"id": "unixfun/15", "seconds": 0.086, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 7, "stderr": ""}
+{"id": "unixfun/16", "seconds": 0.336, "rc": 0, "timed_out": false, "starts": 8, "out_bytes": 10, "stderr": ""}
+{"id": "unixfun/17", "seconds": 0.313, "rc": 0, "timed_out": false, "starts": 6, "out_bytes": 16, "stderr": ""}
+{"id": "unixfun/18", "seconds": 0.03, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 5, "stderr": ""}
+{"id": "unixfun/19", "seconds": 0.041, "rc": 0, "timed_out": false, "starts": 5, "out_bytes": 9000, "stderr": ""}
+{"id": "unixfun/20", "seconds": 0.006, "rc": 0, "timed_out": false, "starts": 5, "out_bytes": 51, "stderr": ""}
+{"id": "unixfun/21", "seconds": 1.821, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 25500, "stderr": ""}
+{"id": "unixfun/23", "seconds": 0.101, "rc": 0, "timed_out": false, "starts": 7, "out_bytes": 5, "stderr": ""}
+{"id": "unixfun/24", "seconds": 0.079, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 1429800, "stderr": ""}
+{"id": "unixfun/25", "seconds": 0.08, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 3447360, "stderr": ""}
+{"id": "unixfun/26", "seconds": 0.124, "rc": 0, "timed_out": false, "starts": 6, "out_bytes": 3044246, "stderr": ""}
+{"id": "unixfun/28", "seconds": 0.11, "rc": 0, "timed_out": false, "starts": 11, "out_bytes": 1966076, "stderr": ""}
+{"id": "unixfun/29", "seconds": 0.085, "rc": 0, "timed_out": false, "starts": 5, "out_bytes": 4905677, "stderr": ""}
+{"id": "unixfun/30", "seconds": 0.156, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 2705996, "stderr": ""}
+{"id": "unixfun/31", "seconds": 0.157, "rc": 0, "timed_out": false, "starts": 10, "out_bytes": 2705995, "stderr": ""}
+{"id": "unixfun/32", "seconds": 0.046, "rc": 0, "timed_out": false, "starts": 5, "out_bytes": 6, "stderr": ""}
+{"id": "unixfun/33", "seconds": 0.046, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 401760, "stderr": ""}
+{"id": "unixfun/34", "seconds": 0.007, "rc": 0, "timed_out": false, "starts": 8, "out_bytes": 3, "stderr": ""}
+{"id": "unixfun/35", "seconds": 0.02, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 37050, "stderr": ""}
+{"id": "unixfun/36", "seconds": 0.117, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 8, "stderr": ""}
+{"id": "weather/temp-analytics", "seconds": 5.664, "rc": 1, "timed_out": false, "starts": 11, "out_bytes": 0, "stderr": "analytics.sh: line 16: /mmfs1/home/tdagan/t025/shadow/weather/outputs/statistics.small/min.txt: No such file or directory\n/mmfs1/home/tdagan/t025/shadow/weather/scripts/temp-analytics.sh: line 21: /mmfs1/home/tdagan/t025/shadow/weather/outputs/statistics.small/average.txt: No such file or directory\n"}
+{"id": "weather/tuft-weather", "seconds": 10.998, "rc": 0, "timed_out": false, "starts": 5322, "out_bytes": 0, "stderr": "module>\n    import matplotlib.pyplot as plt\nModuleNotFoundError: No module named 'matplotlib'\nTraceback (most recent call last):\n  File \"/mmfs1/home/tdagan/t025/shadow/weather/scripts/plot.py\", line 5, in <module>\n    import matplotlib.pyplot as plt\nModuleNotFoundError: No module named 'matplotlib'\n"}
+{"id": "analytics/nginx", "seconds": 2.351, "rc": 0, "timed_out": false, "starts": 369, "out_bytes": 0, "stderr": ""}
+{"id": "analytics/pcaps", "seconds": 123.437, "rc": 0, "timed_out": false, "starts": 967, "out_bytes": 0, "stderr": ""}
+{"id": "analytics/ray-tracing", "seconds": 0.034, "rc": 1, "timed_out": false, "starts": 7, "out_bytes": 0, "stderr": "irectory\n/mmfs1/home/tdagan/t025/shadow/analytics/scripts/ray-tracing.sh: line 9: /mmfs1/home/tdagan/t025/shadow/analytics/outputs/ray_tracing_small/rt.log: No such file or directory\n/usr/bin/cat: /mmfs1/home/tdagan/t025/shadow/analytics/outputs/ray_tracing_small/rays.csv: No such file or directory\n"}

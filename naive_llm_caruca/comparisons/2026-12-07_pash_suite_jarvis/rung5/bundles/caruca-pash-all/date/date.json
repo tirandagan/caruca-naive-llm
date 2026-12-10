@@ -1,0 +1,18 @@
+{
+    "flag": [],
+    "option": [
+        [
+            "-d",
+            "--date",
+            "STRING"
+        ],
+        [
+            "-f",
+            "--file",
+            [
+                "FILE",
+                "STREAM_INPUT"
+            ]
+        ]
+    ]
+}

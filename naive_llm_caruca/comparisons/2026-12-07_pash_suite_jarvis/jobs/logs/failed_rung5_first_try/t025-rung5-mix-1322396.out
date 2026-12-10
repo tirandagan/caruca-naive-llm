@@ -1,0 +1,82 @@
+=== job === host=b001 date=2026-12-09T08:00:15-05:00 job=1322396 partition=bigmem cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=3 results=rung5/2026-12-09_080015_1322396_mix pash=42a8b87-fixed groups=oneliners unixfun weather analytics slice=1/1
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          25         867           0         119         981
+/dev/sda3      xfs     20G  176M   20G   1% /tmp
+tmpfs          tmpfs  806G     0  806G   0% /dev/shm
+mmfs1          gpfs   1.2P  552T  612T  48% /mmfs1
+ 08:00:15 up 46 days, 22:41,  0 users,  load average: 0.00, 0.00, 0.00
+JOBID USER CPUS STATE
+1322396 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (51) === oneliners/nfa-regex oneliners/sort oneliners/top-n oneliners/wf oneliners/spell oneliners/diff oneliners/bi-grams oneliners/set-diff oneliners/sort-sort oneliners/uniq-ips oneliners/comm oneliners/opt-parallel unixfun/1 unixfun/2 unixfun/3 unixfun/4 unixfun/5 unixfun/6 unixfun/7 unixfun/8 unixfun/9 unixfun/10 unixfun/11 unixfun/12 unixfun/13 unixfun/14 unixfun/15 unixfun/16 unixfun/17 unixfun/18 unixfun/19 unixfun/20 unixfun/21 unixfun/23 unixfun/24 unixfun/25 unixfun/26 unixfun/28 unixfun/29 unixfun/30 unixfun/31 unixfun/32 unixfun/33 unixfun/34 unixfun/35 unixfun/36 weather/temp-analytics weather/tuft-weather analytics/nginx analytics/pcaps analytics/ray-tracing
+=== answers === 2026-12-09T08:00:15-05:00
+answers oneliners/nfa-regex: 3 distinct command lines
+answers oneliners/sort: 2 distinct command lines
+answers oneliners/top-n: 8 distinct command lines
+answers oneliners/wf: 7 distinct command lines
+answers oneliners/spell: 9 distinct command lines
+answers oneliners/diff: 7 distinct command lines
+answers oneliners/bi-grams: 13 distinct command lines
+answers oneliners/set-diff: 7 distinct command lines
+answers oneliners/sort-sort: 4 distinct command lines
+answers oneliners/uniq-ips: 3 distinct command lines
+answers oneliners/comm: 1 distinct command lines
+answers oneliners/opt-parallel: 2 distinct command lines
+answers unixfun/1: 2 distinct command lines
+answers unixfun/2: 3 distinct command lines
+answers unixfun/3: 3 distinct command lines
+answers unixfun/4: 5 distinct command lines
+answers unixfun/5: 3 distinct command lines
+answers unixfun/6: 5 distinct command lines
+answers unixfun/7: 4 distinct command lines
+answers unixfun/8: 5 distinct command lines
+answers unixfun/9: 7 distinct command lines
+answers unixfun/10: 10 distinct command lines
+answers unixfun/11: 10 distinct command lines
+answers unixfun/12: 10 distinct command lines
+answers unixfun/13: 4 distinct command lines
+answers unixfun/14: 4 distinct command lines
+answers unixfun/15: 4 distinct command lines
+answers unixfun/16: 8 distinct command lines
+answers unixfun/17: 6 distinct command lines
+answers unixfun/18: 4 distinct command lines
+answers unixfun/19: 5 distinct command lines
+answers unixfun/20: 5 distinct command lines
+answers unixfun/21: 4 distinct command lines
+answers unixfun/23: 6 distinct command lines
+answers unixfun/24: 3 distinct command lines
+answers unixfun/25: 3 distinct command lines
+answers unixfun/26: 6 distinct command lines
+answers unixfun/28: 8 distinct command lines
+answers unixfun/29: 4 distinct command lines
+answers unixfun/30: 9 distinct command lines
+answers unixfun/31: 9 distinct command lines
+answers unixfun/32: 5 distinct command lines
+answers unixfun/33: 4 distinct command lines
+answers unixfun/34: 8 distinct command lines
+answers unixfun/35: 3 distinct command lines
+answers unixfun/36: 9 distinct command lines
+answers weather/temp-analytics: 5 distinct command lines
+answers weather/tuft-weather: 2849 distinct command lines
+answers analytics/nginx: 93 distinct command lines
+SIGTERM at 2026-12-09T08:03:39-05:00: time limit
+=== rows ===  result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1322396|00:03:26|00:00:00||64|b001|RUNNING
+1322396.batch|00:03:26|00:00:00||64|b001|RUNNING
+1322396.extern|00:03:26|00:00:00||64|b001|RUNNING
+=== exit === answers_rc=skipped run_rc=124 results=rung5/2026-12-09_080015_1322396_mix

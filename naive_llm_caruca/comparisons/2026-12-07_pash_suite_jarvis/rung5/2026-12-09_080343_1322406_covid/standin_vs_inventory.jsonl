@@ -1,0 +1,5 @@
+{"id": "covid/1", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sed", "sort", "uniq"], "started_under_bash": ["awk", "cat", "cut", "sed", "sort", "uniq"]}
+{"id": "covid/2", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sed", "sort", "uniq"], "started_under_bash": ["awk", "cat", "cut", "sed", "sort", "uniq"]}
+{"id": "covid/3", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sed", "sort", "uniq"], "started_under_bash": ["awk", "cat", "cut", "sed", "sort", "uniq"]}
+{"id": "covid/4", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sed", "sort", "uniq"], "started_under_bash": ["awk", "cat", "cut", "sed", "sort", "uniq"]}
+{"id": "covid/5", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "sed"], "started_under_bash": ["awk", "sed"]}

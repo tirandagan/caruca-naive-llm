@@ -1,0 +1,13 @@
+{
+    "flag": [
+        [
+            "-b",
+            "--no-backspaces"
+        ],
+        [
+            "-x",
+            "--spaces"
+        ]
+    ],
+    "option": []
+}

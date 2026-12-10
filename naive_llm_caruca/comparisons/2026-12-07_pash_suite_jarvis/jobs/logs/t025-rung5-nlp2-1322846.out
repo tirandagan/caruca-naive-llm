@@ -1,0 +1,44 @@
+resuming in /home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2 (scripts already in its results.jsonl are skipped)
+=== modes=plain bash=5.1.8
+=== job === host=c008 date=2026-12-09T13:30:20-05:00 job=1322846 partition=preemptable cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=1 results=/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2 pash=42a8b87-fixed groups=nlp slice=2/3
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:             251          26         197           0          29         224
+/dev/sda3      xfs     20G  260M   20G   2% /tmp
+tmpfs          tmpfs  201G   52M  201G   1% /dev/shm
+mmfs1          gpfs   1.2P  554T  610T  48% /mmfs1
+ 13:30:20 up 184 days, 55 min,  0 users,  load average: 0.06, 0.02, 0.00
+JOBID USER CPUS STATE
+1322846 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+naive-sed2
+pash-own
+pash-own-copy
+=== scripts in this job (8) === nlp/syllable_words_2 nlp/bigrams nlp/count_morphs nlp/count_words nlp/sort nlp/sort_words_by_rhyming nlp/uppercase_by_type nlp/words_no_vowels
+=== answers === 2026-12-09T13:30:20-05:00
+=== batch === 2026-12-09T13:30:20-05:00 answers_rc=1
+BATCH ERROR nlp/syllable_words_2: FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2/invocations.jsonl'
+BATCH ERROR nlp/bigrams: FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2/invocations.jsonl'
+BATCH ERROR nlp/count_morphs: FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2/invocations.jsonl'
+BATCH ERROR nlp/count_words: FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2/invocations.jsonl'
+BATCH ERROR nlp/sort: FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2/invocations.jsonl'
+BATCH ERROR nlp/sort_words_by_rhyming: FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2/invocations.jsonl'
+BATCH ERROR nlp/uppercase_by_type: FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2/invocations.jsonl'
+BATCH ERROR nlp/words_no_vowels: FileNotFoundError: [Errno 2] No such file or directory: '/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2/invocations.jsonl'
+BATCH DONE
+=== rows === 6 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1322846|00:00:02|00:00:00||64|c008|RUNNING
+1322846.batch|00:00:02|00:00:00||64|c008|RUNNING
+1322846.extern|00:00:02|00:00:00||64|c008|RUNNING
+=== exit === answers_rc=1 run_rc=0 results=/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/2026-12-09_113014_1322620_nlp2

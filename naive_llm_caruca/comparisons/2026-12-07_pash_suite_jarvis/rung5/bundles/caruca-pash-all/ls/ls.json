@@ -1,0 +1,9 @@
+{
+    "flag": [
+        [
+            "-n",
+            "--numeric-uid-gid"
+        ]
+    ],
+    "option": []
+}

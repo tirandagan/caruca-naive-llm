@@ -24,7 +24,20 @@ when copying or adapting this file. See `LICENSE-TEMPLATES.md` for the full term
 
 # Task 025: Rerun the PaSh comparisons on JARVIS, on a machine like the OSDI'22 paper's
 
-> **Status (2026-12-08, 16:30 EST): pinned reruns done for rungs 1, 2b and 3; rung 2 crashed at script 7 (GPFS delete race, fixed)
+> **Status (2026-12-10, 03:45 EST): RUNG 5 DONE.** The Koala suite (79 scripts, six groups) under the patched copy of today's PaSh
+> with bash, PaSh's own, the naive LLM's and Caruca's annotation files (plus PaSh's own second copy), C locale, width 16, 64 cores.
+> Per-script table `rung5/merged/three_sets_by_script.md`; the November counting script's tables on the 63 pairable scripts
+> `rung5/merged/numbers_jarvis.md`; section 12, "2026-12-10: rung 5 done". Headline: correctness separates the sets (PaSh's own and
+> the naive LLM's files give bash's output on every script, Caruca's are wrong on 10); at Koala's small size PaSh loses to bash under
+> every set except on COVID and weather; the naive LLM's files split the most and run 1.30 times PaSh's own, Caruca's 1.10.
+>
+> **Earlier status (2026-12-09, 08:05 EST): rung 5 running (Tiran's word): the Koala suite under the PATCHED copy of today's PaSh
+> (`~/pash-fixed`, B6 and B7) with five sets, bash / PaSh's own / naive LLM / Caruca / PaSh's own second copy, 79 scripts in six
+> groups, C locale, width 16, instrumented pass plus three timed repeats, as five whole-node jobs 1322396 to 1322400 (section 12,
+> "2026-12-09 morning: rung 5"). Unpatched PaSh's rung 2 rerun confirmed in the C locale (168 of 168 rows).** Earlier results of the
+> day: unpatched PaSh on the full Classics and COVID groups reaches 0.49 / 0.14 of the paper (B6, B7, B8, B9, B10).
+>
+> **Earlier status (2026-12-08, 16:30 EST): pinned reruns done for rungs 1, 2b and 3; rung 2 crashed at script 7 (GPFS delete race, fixed)
 > and is requeued as job 1321705 (cluster full, SLURM estimates 2026-12-10 01:30); a spell-only redo waits as a short job.**
 > **Rung 3 verdict (2022 branch, C locale, the paper's inputs):** all 14 scripts split and gave bash's output. Classics matches the
 > paper: 8 of 10 scripts reach at least two thirds of the paper's per-script speedup, geometric mean of ours ÷ paper 1.11. COVID
@@ -856,4 +869,348 @@ SLURM's estimate, like the requeued rung 2 and the spell redo, is 2026-12-10 01:
 `vs_versions.md`: the fallback-against-split table for `42a8b87`, `42a8b87-fixed` and `osdi22-ae` side by side, to be produced
 when 1321740 and the requeued rung 2 (1321705) are in. The fixed copy is an experiment copy only: the two fixes stay with
 Michael for review before anything goes upstream (B6, B7 in the faults file).
+
+**Rescheduled 22:14 EST (Tiran: "figure out if we can reschedule the jobs so they run quickly").** `jarvis shop` found no variant
+on `compute-short` that would start before 2026-12-10 (the partition was full and two jobs ranked ahead). `sinfo` showed idle
+64-core nodes elsewhere; one-core probes gave their CPU model: `b001`-`b004` (partition `bigmem`, 1 TB) and `c007`-`c009` (partition
+`preemptable`, 257 GB) are the **same Xeon Platinum 8358, 2 × 32 cores, no hyper-threading** as the `compute` nodes, and both
+partitions are open to all users (`bigmem` without preemption; `c007`-`c009` belong to no other partition, so nothing can
+preempt a job there). The three pending jobs were widened with `jarvis modify <id> Partition=compute-short,bigmem,preemptable`
+and all three started within a minute on `b001` (rung 2, 1321705), `b002` (rung 2c, 1321740) and `b003` (spell redo, 1321709).
+Node and memory size are in each run's `node.txt`; the only hardware difference from the earlier runs is 1 TB of memory instead
+of 251 GB, which these scripts do not use (peak node memory 37 GB in rung 3). Recorded in the Jarvis skill's cluster facts.
+
+### 2026-12-08 late: why the patched copy is twice as slow as the 2022 branch on COVID 1 (Tiran's question)
+
+Rung 2c, first results (pinned, node b002): COVID `analytics-mts/1.sh` **splits** under `~/pash-fixed` (18.4 → 8.4 s, 2.2x) where
+today's PaSh fell back, but the 2022 branch did 18.4 → 4.8 s (3.8x) on the same node class and input. Both PaSh runs burned the
+same CPU (about 39 s user + 31 s system), both split the input with `r_split` into 16 branches, both merged with a 15-node `sort -m`
+tree; the fixed copy kept **8 cores** busy on average, the 2022 branch **14**. The compiled scripts (kept in the `-d 2` logs) differ in
+one place: the script's first `sort -u`, which deduplicates the whole 3.6 GB stream. The 2022 plan runs it as **16 `sort -u` copies**
+merged by **`sort -u -m`**; today's plan runs the 16 `cut` branches into an `r_merge` and then **one** `sort -u`, and parallelizes only
+the second, small `sort`. The heaviest stage of the script is therefore sequential under today's PaSh.
+
+**Cause (a third version difference, not a bug in the strict sense):** `pash-annotations` 0.2.4,
+`ParallelizabilityInfoGeneratorSort.generate_info`, line 17: if the invocation has any of `-c -C -u -z -R -s -m --files0-from
+--random-source`, "no parallelization". The 2022 `annotations/sort.json` parallelized `sort` by default (every flag except `-m`)
+with aggregator `sort -m` carrying the original flags, and `sort -u -m` is a correct merge of `-u`-sorted chunks (GNU sort removes
+duplicates across merged inputs). The same holds for `-s` and `-z`; `-c`, `-C`, `-m`, `-R` and the two options are rightly excluded.
+Impact: every script with `sort -u` loses its biggest parallel stage; among the paper's scripts that is the COVID group (1.sh to
+3.sh) and any Koala or Unix50 script that deduplicates. Listed as **B8** in the faults file for Tiran's review. The change would
+be one line (drop `-u`, `-s`, `-z` from the list) plus keeping those flags in the aggregator's filter; not applied to `~/pash-fixed`
+without Tiran's word, since it widens way 2 beyond B6 and B7.
+
+### 2026-12-08 night: rung 2c done, the three-way table (job 1321740, b002, 40 m; `rung2c/2026-12-08_221413_1321740/`, `vs_versions.md`)
+
+The six paper scripts, C locale, width 16, medians of three, under today's PaSh (`42a8b87`, rung 2 rerun 1321216 where it got
+that far), today's PaSh with B6 and B7 fixed (`42a8b87-fixed`, `~/pash-fixed`), and the 2022 artifact branch (`osdi22-ae`, rung 2b
+1321218). Parts = sent → compiled → executed from the compiled script.
+
+| script | `42a8b87` | `42a8b87-fixed` | `osdi22-ae` |
+|---|---|---|---|
+| nfa-regex, 100 MB | split, 200.4 → 14.3 s, 14.0x | split, 200.5 → 14.3 s, 14.0x | split, 200.2 → 14.2 s, 14.1x |
+| unix50 1.sh (0.1 s script) | split, 0.19x | split, 0.19x | split, 0.20x |
+| COVID 1.sh, 3.6 GB | **fell back**, 18.3 → 18.6 s, 0.99x | **split**, 18.4 → 8.4 s, **2.2x** | split, 18.3 → 4.8 s, **3.8x** |
+| nlp 1_1, 1,060 books | fell back on every part (job 1319954) | split 1,060 of 1,063 parts, 14.8 → 356.4 s, 0.04x | split 1,061 of 1,063, 15.7 → 363.9 s, 0.04x |
+| max-temp process, 930 MB | fell back, 0.98x (job 1319954) | **split**, 2.9 → 1.8 s, **1.6x** | split, 2.9 → 1.7 s, 1.7x |
+| encrypt_files loop | fell back on 23 parts | **still falls back** on 23 parts, 1.4 → 3.1 s | split 21 of 23, 2.1 → 3.4 s |
+
+Every PaSh output equalled bash's except encrypt_files, whose output differs between two bash runs as well (openssl's salt).
+**Readings.** (1) The two fixes restore parallelization on the COVID and AvgTemp shapes and on the NLP loop body: three of the
+four scripts where today's PaSh fell back now split. (2) COVID gains 2.2x against the 2022 branch's 3.8x: the third difference,
+B8 (`sort -u` not parallelized today), is the whole gap; same CPU seconds, 8 against 14 cores busy. max-temp has no `sort -u` and
+matches the 2022 branch (1.6x against 1.7x). (3) encrypt_files is a **fourth difference**: today's compiler refuses every region of
+that loop because it calls a shell function (`run_tests`), "InputOutputInformation for run_tests not provided so considered
+side-effectful" (20 of 23 regions; the others `mkdir`, `export`, `echo`), whereas the 2022 branch compiled 21 of 23 regions of the
+same script. Not investigated further tonight; noted for the faults list after a look at how the 2022 preprocessor treated
+function calls. (4) nlp 1_1: 47 of the 1,060 compiled parts have no "(4) Will execute" line in the log (1,013 found). PaSh's
+`--log_file` is known to lose shell-side lines when the server rewrites the file (finding of 1 December), the wall time matches the
+2022 branch's and the output equals bash's, so this is read as log loss, to be confirmed with the stderr capture in rung 4. The
+loop itself remains 24 times slower than bash under both versions at this input size (about 0.33 s per iteration). (5) The
+spell redo (job 1321709, b003, 7 m, `rung3/2026-12-08_221414_1321709_spell/`) with the C-sorted dictionary: 96.4 → 12.3 s,
+**7.85x** (paper 5.13x), exit code 0 in bash and PaSh, output equal; it replaces the spell row of rung 3 (7.88x with the bad
+dictionary; the verdict is unchanged). (6) The rung 2 rerun (1321705) was still running at 23:00, on the Classics under today's PaSh.
+
+### 2026-12-09 morning: the rung 2 rerun under today's PaSh is in (job 1321705, b001, 1 h 44 m; `rung2/2026-12-08_221413_1321705/`)
+
+Pinned C locale, today's unpatched PaSh `42a8b87`, width 16, medians of three: Koala's six scripts, the six paper scripts of rung
+2b, and the 13 Classics and COVID scripts added for rung 3. All 24 outputs equal to bash (encrypt_files aside, as before). The
+three-way table (`vs_versions.md`, also copied to the rung 2c folder) now has all six rung 2b scripts in its first column, with the
+same verdicts as the January-2026-style run of 7 December: nfa-regex and the tiny Unix50 script split, COVID, NLP, max-temp and
+encrypt_files fall back.
+
+**Today's PaSh against the paper, the full Classics and COVID groups** (`rung2/…_1321705/vs_paper.md`): Classics geometric mean of
+ours ÷ paper **0.49** (4 of 10 scripts at or above two thirds of the paper's speedup), COVID **0.14** (0 of 4). The 2022 branch on the
+same node class gave 1.11 and 0.58 (rung 3). Today's PaSh falls back on **five of the ten Classics scripts** and on **all four COVID
+scripts**, every one of which the 2022 branch split:
+
+| script | today's PaSh | why (compiler log) | fixed by B6/B7? |
+|---|---|---|---|
+| spell | fell back, 1.01x | `iconv` has no annotation today ("not provided so considered side-effectful"); the 2022 branch shipped `iconv.json` | no: a missing annotation (B9) |
+| diff, set-diff | fell back, 1.00x | `sort > s1 &` into a named pipe: "Unhandled redirection ('fixed', 1)" (B7); `mkfifo` and `rm` regions "outputs other than streaming" (harmless, separate regions) | yes, B7 |
+| bi-grams | fell back, 0.99x | `. bi-gram.aux.sh` (sourcing a file) is side-effectful, and a crash `NameError: name 'Arg' is not defined` (the lost import noted 2026-11-20) | partly: the crash is a separate fault |
+| shortest-scripts | fell back, 0.99x | `pipe_append` assertion: `head -15` (an attached value, B6) | yes, B6 |
+| COVID 1 to 4 | fell back, 0.98 to 0.99x | `pipe_append` assertion: `awk -v` and `head -n1` (B6) | yes, B6 (then B8 halves the gain) |
+| sort, top-n, wf, sort-sort, nfa-regex | split, 2.2x to 14.0x | same plans as the 2022 branch (sort 2.92x against 2022's 2.95x, wf 5.47x against 5.46x) | not needed |
+
+Koala's six under today's PaSh, pinned, against the Mac VM of November (`vs_mac.md`): the same six verdicts (three split, three fall
+back for B7, `[[`, and script-defined functions); nfa-regex 10.8x here against 4.3x on the 8-core VM, covid/1 2.2x against 1.5x.
+The weather script's bash run exited 1 again: its output folder name ends in `.small`, which the runner's folder rule read as a
+file suffix; rule widened (the row stays invalid for timing; both versions fall back on it for B7 and `[[` anyway).
+
+**Two more version differences, from this run:** (B9) the annotation library shrank from **84 JSON files in the 2022 artifact to 22
+commands in `pash-annotations` 0.2.4** (`iconv`, `comm`'s neighbours `col`, `wc`, `xargs`, `mkfifo` are there; `iconv` is not), so
+spell cannot be parallelized today whatever the compiler does; (B10) a call to a shell function defined in the script, or a
+sourced file, makes the region side-effectful today (`run_tests` in encrypt_files, `pure_func` in Koala's nginx, `bigrams_aux` via
+`.` in bi-grams), where the 2022 branch compiled 21 of encrypt_files' 23 regions; how the 2022 preprocessor handled functions is
+not yet traced. Both added to the faults file.
+
+**Where this leaves the ladder.** Under today's PaSh, phase 1 at full size would show about half the paper's Classics gain and
+none of COVID's, for reasons that have nothing to do with annotation files. The natural next job is **rung 3 under the fixed copy**
+(the 14 Classics and COVID scripts, about one hour): it shows how much of the paper B6 and B7 alone recover, and B8 can be added to
+the copy first if Tiran wants its effect in the same run. On Tiran's word.
+
+### 2026-12-09 morning: rung 5 submitted, the three-way comparison on the patched copy (Tiran's word)
+
+Tiran (2026-12-09): confirm the unpatched run was in the C locale, then run the full suite on the patched PaSh against PaSh's own,
+Caruca's and the naive LLM's annotations. Locale confirmed: every row of the pinned runs says `C` (rung 2 rerun 168 of 168, rung 2b
+42, rung 2c 42, rung 3 98).
+
+**How the three-set run reached the cluster** (`rung5/`): `make_bundles.py` (Mac) copies the three annotation files per command by
+the November runner's own rules into `rung5/bundles/` (naive LLM: 82 commands, the Fig. 7 campaign's first run of each, sed from
+its second run; Caruca: 53 commands, v1's converted `pash_grammar/trace_1` files; none left out). `run_koala_jarvis.py` is the
+November runner (`run_koala_caruca_all.py`) copied with 21 marked changes: paths, width and PaSh from the environment (the patched
+copy by default), the sets assembled from the bundles on top of the **patched copy's** annotation package (so the parser fix applies to
+every set; checked: all four set folders carry it), the six groups that run on the bare cluster (web-search, file-mod, bio need
+sudo-installed tools), the C-locale guard, the SLURM node and the PaSh label in the manifest and in every result row. `prep_rung5.sh`
+(login node, once; it needs the real `git`) discovered 79 scripts (oneliners 12, unixfun 34, covid 5, nlp 23, weather 2, analytics 3)
+and built the four set folders and 45 stand-in programs. The stand-in `git` now answers `rev-parse --show-toplevel` with the
+nearest folder holding `.git`, as real git would, so scripts write into the shadow copy and not into Koala's tree. End-to-end test on
+the login node (unixfun/1, four sets, both passes): every output equal to bash and to Koala's reference hash.
+
+**Jobs** (`jobs/rung5_three_sets.sbatch`, partition list compute-short,bigmem,preemptable, 22 h, whole node, sets bash, pash-own,
+naive-sed2, caruca-pash-all, pash-own-copy; instrumented pass + 3 timed repeats; `answers` then `batch --no-controls`):
+
+| job | slice | node | started |
+|---|---|---|---|
+| 1322396 `mix` | oneliners, unixfun, weather, analytics (51 scripts) | b001 (bigmem) | 08:00 EST |
+| 1322397 `covid` | covid (5) | b002 | 08:00 |
+| 1322398 `nlp1` | nlp, every third script from the 1st (8) | b003 | 08:00 |
+| 1322399 `nlp2` | nlp, from the 2nd (8) | b004 | 08:00 |
+| 1322400 `nlp3` | nlp, from the 3rd (7) | c011 (compute-short) | 08:00 |
+
+**First try failed within two minutes (jobs 1322396 to 1322400):** the runner's per-script bookkeeping (`vm_state`) ran `git status`
+on Koala's folder with its own search path, and compute nodes have no `git`; every slice died on its first script with
+`FileNotFoundError: 'git'` (logs kept in `jobs/logs/failed_rung5_first_try/`, result folders removed). The call is now
+tolerant. **Resubmitted 08:10 EST as 1322405 (mix, b001), 1322406 (covid, b002), 1322407 (nlp1, b003), 1322408 (nlp2),
+1322409 (nlp3, c011).** Second failure, NLP slices only: the three slices of one group shared the group's shadow copy
+(`~/t025/shadow/nlp`), whose output folders every run empties and recreates, so two jobs collided (`FileExistsError`) and would have
+compared each other's outputs. Each job now gets its own shadow copy (`RUNG5_SHADOW=~/t025/shadow_<slice>`; the runner rewrites the
+recorded paths and builds the copy on first use). **nlp1 and nlp2 resubmitted 08:17 EST as 1322411 (b003) and 1322412 (b004)**;
+mix, covid and nlp3 were unaffected (disjoint groups) and kept running. The NLP group is split three ways because the patched copy now compiles each of a script's 1,060 loop iterations (about 6 minutes
+per PaSh run, 16 PaSh runs per script): one job would not fit 24 hours. Expected: mix and covid within 1 to 3 hours, nlp about 13
+hours. Not in this rung: B8 (`sort -u`), kept out of the copy pending Tiran's word; the November control sets (naive-no-sort and the
+like), which need the naive folders; web-search, file-mod, bio.
+
+**Rung 5, first slice in: covid (job 1322406, b002, 28 m; `rung5/2026-12-09_080343_1322406_covid/`, 95 rows, 5 scripts).** Patched
+copy, C locale, width 16, medians of three; every output equal to bash's under every set.
+
+| script | bash | PaSh's own | naive LLM | Caruca | PaSh's own, 2nd copy |
+|---|---|---|---|---|---|
+| covid/1 | 18.3 s | split, 8.4 s, 2.19x | split, 15.6 s, 1.17x | fell back, 0.98x | split, 2.20x |
+| covid/2 | 18.4 s | split, 8.6 s, 2.14x | split, 15.9 s, 1.15x | fell back, 0.98x | split, 2.14x |
+| covid/3 | 26.7 s | split, 9.0 s, 2.97x | split, 16.5 s, 1.62x | fell back, 0.99x | split, 2.96x |
+| covid/4 | 21.5 s | split, 4.7 s, 4.61x | split, 15.4 s, 1.39x | fell back, 0.97x | split, 4.64x |
+| covid/5 | 20.7 s | fell back, 0.98x | split (sed only), 1.29x | fell back, 0.98x | fell back |
+
+Readings, provisional until the other slices are in: (1) **PaSh's own files split covid 1 to 4 again** under the patched copy (the
+November VM run had them split too, at 1.4 to 2x on 8 cores); covid/5 crashes PaSh's own compiler (`dfg_node.py:270` assertion; the
+artifact's run script marks 5.sh "not working yet"). (2) **Caruca's files fall back on all five**: `sort` and `sed` "InputOutputInformation
+not provided" (its classes answer nothing at run time) and the `pipe_append` assertion on 1 and 4 (a command without standard input),
+the same shapes as the November findings on Caruca's sort. (3) **The naive LLM's files split more commands and run slower**: its
+`sort` file parallelizes `sort -u` (16 copies merged by `sort -u -m`, exactly the 2022 plan that B8 says PaSh's own now refuses) and it
+also splits `cat` and the final `awk`, yet the script takes 15.6 s against PaSh's own 8.4 s: 80 wrapped stages against 48, 155
+buffer processes against 94, a second `r_merge`, and `cat` split straight off the input file. More splitting was not faster here. Why
+needs the per-stage timing and is the next question for the "what accelerates well" thread, after the remaining slices.
+
+**Why the naive LLM's files split more and run slower on COVID (Tiran's question, 2026-12-09; from the two compiled plans in the
+covid/1 logs and the two `sort` annotation files).** Three differences in the plans. (1) **The funnel before each parallel `sort`.**
+PaSh's own `sort` class declares the command *commutative*, so PaSh feeds its 16 `sort` copies straight from the round-robin
+branches as the data streams. The naive LLM's `sort` file declares commutativity only when neither `-s` nor `-u` is present (its
+comment: with `-s`, or `-u` which implies `-s`, equal lines keep input order, so the result could depend on the order of chunks). COVID
+has `sort -u`, so PaSh must give the copies *consecutive* chunks: it merges the 16 branches back into one stream (`r_merge`) and
+splits it again with `auto-split.sh`, which copies the whole stream to a temporary file, counts its lines, and only then cuts it into
+16 pieces. The 3.6 GB intermediate stream is thus serialized through one process and written to disk before any `sort -u` copy
+starts, and the same happens again before the second `sort`. (2) **`cat` is split.** The naive `cat` file offers a parallelizer, so
+PaSh runs 16 `cat` copies off a round-robin split of the input file and merges them back before re-splitting for `sed`: 16 processes
+and two more full passes of the data for no work. PaSh's own files leave `cat` alone. (3) **`awk` is split at the tail** (16 copies on a
+5 KB stream): harmless, but 16 more processes. Net: the naive plan has 80 wrapped stages against 48 and 155 buffer processes against
+94, and its one genuine advantage, 16 parallel `sort -u` copies with `sort -u -m` (the 2022 plan, refused by PaSh's own class, B8), is
+eaten by the two funnels: 15.6 s against 8.4 s. The naive file's caution about `-u` is defensible in general (with `-k` and `-u`
+the kept representative depends on order); for keys that are whole lines it is unnecessary. This is a finding about the naive
+arm's annotation *choices*, not about PaSh: the file splits correctly and conservatively, and pays for both.
+
+**Rung 5, second slice in: mix (job 1322405, b001, 2 h 35 m; `rung5/2026-12-09_080344_1322405_mix/`, 969 rows, 51 scripts: oneliners
+12, unixfun 34, weather 2, analytics 3).** Patched copy, C locale, width 16, Koala's small inputs (10 to 30 MB for the one-liners
+and Unix50 stand-ins), medians of three.
+
+| set | split | fell back | compiled, nothing split | output = bash | faster than bash (above 1.05x) | geometric mean of speedup |
+|---|---|---|---|---|---|---|
+| PaSh's own | 43 of 51 | 7 | 1 | 51 of 51 | 6 | 0.19 |
+| naive LLM | 45 of 51 | 5 | 1 | 51 of 51 | 4 | 0.14 |
+| Caruca | 34 of 51 | 16 | 1 | **41 of 51** | 2 | 0.18 |
+
+Per group, median speedup over its scripts: oneliners 0.33x / 0.30x / 0.46x (PaSh's own / naive / Caruca), unixfun 0.14x / 0.09x /
+0.12x, weather **2.17x / 2.12x** / 0.90x, analytics 0.72x / 0.71x / 0.72x. Readings: (1) at Koala's small size the one-liners and Unix50
+stand-ins lose to bash under every set, as in November and as the paper warns for short inputs: PaSh's fixed cost dominates 10 to
+30 MB jobs on this machine too. (2) The weather scripts (930 MB) now split under PaSh's own and the naive LLM's files at about 2.1x,
+where they fell back under the unpatched PaSh (B7 and `[[`); Caruca's files fall back on them. (3) Caruca's files give **wrong output
+on 10 of 51 scripts** (spell, diff, unixfun 23, 26, 28 to 33), the same shapes as the November run's 9 to 10 of 86; the naive LLM's
+and PaSh's own give bash's output everywhere. (4) Four scripts exit non-zero under bash itself (analytics/ray-tracing,
+oneliners/opt-parallel, oneliners/spell, weather/temp-analytics); their rows stand but the timing of those four is suspect until
+checked against the November run. The NLP slices (23 scripts) are still running at 09:15 EST, about 1 h in; expected around 21:00.
+
+**Was the naive LLM wrong to withhold commutativity from `sort -u`? (Tiran, 2026-12-09; tested on the cluster's GNU sort 8.32, C
+locale.)** No: in general `sort -u` is *not* commutative, and the naive file's judgment is the correct one. `-u` keeps the first of a
+run of lines that compare *equal under the ordering options*, and "equal" is wider than "identical" as soon as an ordering option is
+present: `sort -f -u` on `Apple`/`apple` keeps whichever came first; `sort -n -u` on `01`/`1` likewise; `sort -k1,1 -u` on `x 1`/`x 2`
+keeps the first; `sort -s` keeps ties in input order. In all four cases two chunk orders give two different outputs, so a
+round-robin split would make the result depend on how PaSh dealt the lines. Only the bare `sort -u`, where equal means
+byte-identical, is order-independent (tested: both orders give `a b`). The COVID scripts use the bare form, so for them the naive
+file's caution was unnecessary and cost the funnel; a sharper file would declare commutativity for `-u` exactly when no key, fold,
+numeric or ignore option is present. That refinement is missing, not a mistake. The other two parties: PaSh's own class declares
+`sort` commutative unconditionally but refuses to parallelize `-u` and `-s` at all (B8), so it never meets the unsafe cases and
+never gains on the safe one; the 2022 annotation parallelized every `sort` as commutative, which is unsafe for `-f -u`, `-n -u`,
+`-k … -u` and `-s` (none of which the paper's scripts use). And the slowness itself is PaSh's: its consecutive-chunk path
+(`auto-split.sh`) copies the stream to a temporary file and counts lines before splitting, where a streaming splitter could pass
+pieces on as they arrive. **For the findings:** the naive arm's `sort` file is correct and conservative; its 2x shortfall on COVID is
+the price PaSh charges for a non-commutative parallel stage, plus the needless `cat` split. Nothing is changed retroactively: the
+files stay as the naive LLM wrote them.
+
+**Rung 5 housekeeping, 2026-12-09 09:30 EST.** (1) **Four non-zero bash exits in the mix slice, checked against November:**
+ray-tracing and weather/temp-analytics exited 1 there too (the scripts' own missing-output quirks; comparable); oneliners/opt-parallel
+did not run here at all (`mawk` is not installed on the cluster, exit 127) and is excluded from the JARVIS numbers; oneliners/spell's
+`comm` found Koala's dictionary unsorted because the Koala fetch sorted it under the login node's UTF-8 locale on 7 December. The
+dictionary was re-sorted under C (`dict.txt.utf8sorted.bak` kept) and spell redone as job 1322555 (`RUNG5_IDS`, a new job option for
+single scripts). (2) **A lost record in the first slices:** the November counting script (`count_report.py`) died on the merged
+covid+mix records: no "as PaSh passes them" answers. Cause: the runner's PaSh-side helper reads PaSh's shell-variable dump according
+to a bash version, defaulting to the VM's 5.2.21; the cluster's bash is 5.1.8 and the dump format differs, so the helper failed on
+every region (`ValueError: not enough values to unpack`, `env_vars_util.py:34`; reproduced on the login node, where version 5.1.8 reads
+125 variables cleanly). The timings, split/fallback states and output checks of the finished slices are unaffected; only the
+per-region record of what PaSh's own parser saw is missing, and that record is produced by the one-run instrumented pass. The runner
+now takes the bash version from the node (`PASH_BASH_VERSION`), the job script takes `RUNG5_MODES=instrumented`, and
+`rung5/merge_slices.py` merges per (script, pass), so an instrumented-only rerun replaces only that pass. **Instrumented reruns
+submitted 09:28:** 1322556 (mix + covid, b001), 1322557 (nlp1, b002), 1322558 (nlp2, **b009: a compute-v2 node, Xeon Gold 6444Y with
+hyper-threads**, usable for the parse-level answers, not for timing; its instrumented-pass seconds are not to be quoted), 1322559
+(nlp3, c007). The job script now excludes `b[005-010]` and `c[101-103]` from the partition list. (3) The three timed NLP slices
+(1322409, 1322411, 1322412) keep running, 1 h 25 m in at 09:30.
+
+**Rung 5, the counting machinery proven on the cluster's records (10:10 EST).** The instrumented rerun of mix + covid (job 1322556,
+b001, 27 m) carries the PaSh-side answers (1,089 "as PaSh passes them" rows). `rung5/merge_slices.py` joined the mix slice, the covid
+slice, the spell redo and the instrumented rerun per (script, pass) into `rung5/merged_test/` (56 scripts, 1,064 result rows, 213
+region rows), and the November `count_report.py` ran on it with `--sleep-events` pointing at an empty file (no Mac to check):
+`numbers_jarvis_partial.md`, **12 of 15 checks pass**. The three that fail: weather/temp-analytics is not in the November inventory
+(coverage.jsonl); the inventory lists commands the cluster cannot start (`mawk`, `tcpdump`, `bigrams_aux`) and misses four the weather
+script starts; the Mac power check, which does not apply here. One check worth reading when the suite is complete: "PaSh split a use
+exactly when its files allowed a split PaSh can carry out" agrees on 743 of 758 uses; the 15 that differ (`cut -c 89-92`, `grep -v 999`,
+`sed -n …` under PaSh's own files; `awk`, `fmt -w1` under the naive LLM's) are uses allowed by the files that PaSh did not split.
+First numbers for the 56 scripts (Table 2 / Chart A of the partial file): the naive LLM's files split 237 of its 350 own uses (PaSh's
+own: 148 of the same), Caruca's 133 of 349; parts run in parallel: 48 of 71 with PaSh's own files, 53 with the naive LLM's (5 only
+with it), 33 with Caruca's (16 only with PaSh's own); Caruca wrong on 10 scripts for `cat`, 4 for `cut`. The full file is produced once
+the NLP slices and their instrumented reruns are in.
+
+**Rung 5, the NLP group replanned (11:30 EST).** After 3 h 21 m the three timed NLP slices had finished only two runs each: the
+instrumented pass routes every command through a logging stand-in, and a 1,060-iteration loop under the patched copy then exceeds
+the runner's 30-minute per-run limit (`syllable_words_1`, `letter_words`: "timed out, 1,800 s" under PaSh's own files; the same loop
+ran in 356 s without stand-ins in rung 2c). Each script paid that four times before its timed runs started; at that rate the 22-hour
+slices would have been cut around script 6 of 8, and the 6-hour instrumented reruns at script 5. All six NLP jobs were cancelled
+(folders and logs set aside under `cancelled_nlp_first_try/`, not to be used) and the work resubmitted as **three plain timed slices
+(1322618, 1322620, 1322622: no stand-ins, three repeats, `RUNG5_MODES=plain`) and three instrumented slices (1322619, 1322621,
+1322623: one run per set, per-run limit raised to 90 minutes, `RUN_TIMEOUT=5400`)**, all six with 22 hours, all started at 11:30 on
+b001-b004, c011 and c007. Expected: plain slices about 13 hours (8 scripts × 16 PaSh runs × about 6 minutes), instrumented slices
+within their limit if the stand-in runs stay under 90 minutes. The timed mix and covid slices had both passes in one job because
+their scripts are short; the loop scripts are the only group where the instrumented pass is the long pole. Lesson for the ladder:
+on loop scripts, run the instrumented pass as its own job with a longer per-run limit.
+
+**NLP, third plan (13:30 EST).** Two hours into the second plan the plain slices showed the real cost: a Koala NLP script takes 25 to
+70 minutes per PaSh run under the patched copy even without stand-ins (Caruca's files on `letter_words`: 1,437 s split; PaSh's own
+on `syllable_words_1`, instrumented: 4,155 s), so most PaSh runs hit the 30-minute cap and a script with three repeats costs up to six
+hours: 23 scripts do not fit. Since "slower than the cap" is the result for these loops whatever the repeat count, the timed NLP slices
+now run **one repeat** (`REPS=1`, cap kept at 30 min: 8 scripts × up to 2 h = 16 h per slice) and the instrumented slices a 45-minute cap
+(`RUN_TIMEOUT=2700`). The job script gained `RUNG5_RESUME_DIR` (resume in an existing folder, `--resume`) and takes absolute output
+paths; the six folders of the second plan were trimmed to complete scripts first (none were complete: 6, 6, 4 and 2, 2, 2 partial
+rows dropped, originals kept as `results.jsonl.before_resume`). Jobs: plain 1322850, 1322852, 1322854; instrumented 1322851,
+1322853, 1322855; four started at 13:31 on c007 to c011 (the bigmem nodes were taken), two pending. Expected: plain slices by about
+05:30 on 10 December. The NLP rows will carry one timed repeat where the other groups carry three; the second-copy control is
+not run for NLP in the instrumented pass (as in November).
+
+**Rung 5 at 23:45 EST on 9 December: 63 of 79 scripts in, four NLP jobs still running.** Done: mix (51), covid (5), the spell redo, the
+instrumented rerun of those 56, and NLP slice 3 in both passes (1322854 plain 7 h 10 m, 1322855 instrumented 7 h 38 m; 7 scripts).
+Running: plain nlp1 and nlp2 (on their 8th and last script), instrumented nlp1 (7 of 8) and nlp2 (6 of 8). `merge_slices.py` now
+writes `results_all.jsonl` (every timed row) and leaves out of the counting records any script whose instrumented pass hit the
+per-run cap under some set, because the counting script pairs parts across sets by their text and such a script has no parts for
+that set (`excluded.json`: letter_words, sort_words_by_folding, verses_2om_3om_2instances so far). On the 60 remaining scripts
+(`rung5/merged_partial/numbers_jarvis_partial63.md`, 12 of 15 checks pass): output equal to bash 60 / 60 / 50 of 60 (PaSh's own /
+naive LLM / Caruca; Caruca wrong on diff, spell and eight Unix50 scripts); scripts with a parallel part 47 / 50 / 33 of 60; parts run in
+parallel 48 / 53 / 33 of 88; command uses split 148 / 237 / 133 of 398; faster than bash 10 / 9 / 2 of 60; geometric-mean speedup
+over bash 0.24x / 0.18x / 0.21x; time against PaSh's own 1.00 / 1.31 / 1.10; noise band of the second copy 0.99 to 1.01. The full
+79-script table follows when the last four jobs end (expected between 01:00 and 03:00).
+
+### 2026-12-10: rung 5 done, the three-set comparison on the patched PaSh (all 79 scripts)
+
+Ten slice folders merged by `rung5/merge_slices.py` into `rung5/merged/` (79 scripts, 1,127 result rows, 300 region rows). Jobs: mix
+1322405 (2 h 35 m), covid 1322406 (28 m), spell redo 1322555, instrumented mix+covid 1322556 (27 m), NLP plain 1322850 / 1322852 /
+1322854 (11 h 49 m / 11 h 40 m / 7 h 10 m) and NLP instrumented 1322851 / 1322853 / 1322855 (13 h 35 m / 13 h 56 m / 7 h 38 m); all
+exit 0, no batch errors. The November counting script (`count_report.py`) ran unchanged on the merged records: `numbers_jarvis.md`,
+12 of 15 checks pass (the failing three: the weather script is not in the November inventory; the inventory names commands the cluster
+lacks; the Mac power check does not apply). It covers **63 scripts**: the 16 NLP scripts whose instrumented pass went over the per-run
+cap under at least one set have no parts to pair across sets and are listed in `merged/excluded.json`; their timed rows are in
+`results_all.jsonl` and in the per-script table.
+
+**Table 1 of the counting script (63 scripts):**
+
+| | PaSh's own files | naive LLM's files | Caruca's files |
+|---|---|---|---|
+| output equal to bash | 63 of 63 | 63 of 63 | 53 of 63 (wrong: diff, spell, unixfun 23, 26, 28 to 33) |
+| scripts with a parallel part | 47 of 63 | 50 of 63 | 33 of 63 |
+| parts run in parallel | 48 of 100 | 53 of 100 | 33 of 100 |
+| command uses split | 148 of 422 | 237 of 422 | 133 of 422 |
+| faster than bash | 10 of 63 | 9 of 63 | 2 of 63 |
+| speedup over bash, geometric mean | 0.24x | 0.18x | 0.22x |
+| time against PaSh's own | 1.00 | 1.30 (38 scripts slower by more than 10%, 2 faster) | 1.10 (26 slower, 11 faster) |
+
+Noise band of PaSh's own second copy against the first: 0.99 to 1.01 on 62 scripts; the one outlier and the five NLP disagreements
+in the per-script table are runs that fell on either side of the 30-minute cap.
+
+**Per group, all 79 scripts (`three_sets_by_script.md`; median speedup over the group's scripts, capped runs left out):**
+
+| group | scripts | PaSh's own: split / output = bash / median | naive LLM | Caruca |
+|---|---|---|---|---|
+| oneliners | 12 | 9 / 12 / 0.33x | 9 / 12 / 0.30x | 6 / 10 / 0.46x |
+| unixfun (Unix50) | 34 | 32 / 34 / 0.14x | 34 / 34 / 0.09x | 26 / 26 / 0.12x |
+| covid | 5 | 4 / 5 / **2.19x** | 5 / 5 / 1.29x | 0 / 5 / 0.98x |
+| nlp | 22 (+1 with bash over the cap) | 5 / 13 / 0.28x, 9 over the cap | 4 / 11 / 0.28x, 11 over the cap | 7 / 19 / 0.11x, 3 over the cap |
+| weather | 2 | 1 / 2 / **2.17x** | 1 / 2 / 2.12x | 1 / 2 / 0.90x |
+| analytics | 3 | 1 / 3 / 0.72x | 1 / 3 / 0.71x | 1 / 3 / 0.72x |
+
+(NLP "output = bash" counts only completed runs; a run over the cap has a truncated output.)
+
+**Readings.** (1) **Correctness is the dividing line.** PaSh's own and the naive LLM's files gave bash's output on every completed
+run; Caruca's files gave wrong output on 10 scripts (the same `cat`/`cut`/`sed` shapes as in November). (2) **At Koala's small size PaSh
+loses to bash under every set** on the one-liners, Unix50 and analytics (10 to 130 MB inputs, scripts of seconds), as in November and
+as the paper warns; it wins only on COVID (3.6 GB) and weather (930 MB), the two groups with enough data per script. (3) **The naive
+LLM's files split the most (237 of 422 command uses against PaSh's own 148) and run the slowest** (1.30 times PaSh's own, slower on 38
+of 63 scripts): the funnel for a non-commutative `sort` and the needless `cat` split (entry of 9 December). (4) **Caruca's files split
+the least** (133 uses; 16 parts only PaSh's own files parallelize) and are faster than PaSh's own on 11 scripts, mostly by not
+parallelizing what does not pay at this size. (5) **The NLP loops are hopeless at this size under every set**: 3x slower than bash where
+PaSh gives up (it pays the compile attempt on each of 1,060 iterations), 10x to 100x where it splits, and 23 of 66 PaSh runs over the
+30-minute cap; the 2022 PaSh showed the same on the paper's loop (rung 2b). This is the per-iteration cost of just-in-time compilation,
+not an annotation effect. (6) Against the November VM run of the same suite under the unpatched PaSh (8 cores, width 8, locale not
+recorded): the ordering of the three sets is the same (naive splits more and runs slower, Caruca wrong on about 10, PaSh's own
+correct), and the patched copy adds the weather and COVID splits that the unpatched PaSh refused.
+
+**What rung 5 does not settle:** the full-size run (phases 2 and 3 of the plan), where the one-liner and Unix50 inputs are 1 to 3 GB
+and the start-up cost stops dominating; B8 (`sort -u`) is still out of the copy; the NLP group would need either the paper's full-size
+books or a way to amortize the per-iteration cost before any set can gain there. Next decision for Tiran: full size for the groups
+where it matters (oneliners, unixfun at Koala `--full`), with or without B8.
 

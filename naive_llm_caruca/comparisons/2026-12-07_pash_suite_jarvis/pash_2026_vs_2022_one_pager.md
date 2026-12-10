@@ -50,6 +50,9 @@ Both are written up for Tiran's review first, as faults B6 and B7 in the project
 - Next: the paper's suite at full size under both PaSh versions. Then the three annotation sets on today's PaSh. The report will show all three side by side.
 
 **Update, 2026-12-08 night.** Both fixes were tried in a separate copy of today's PaSh on JARVIS (the clone is untouched).
-The four failing shapes (`head -n1`, `awk -v`, `> file`, `tail -n 1`) now compile and give bash's output. The paper's six
-scripts are being rerun under the copy, next to today's PaSh and the 2022 branch. Diff: `rung2c/pash_fixed.diff`.
+The four failing shapes (`head -n1`, `awk -v`, `> file`, `tail -n 1`) now compile and give bash's output. Rerun of the paper's six scripts under the copy: COVID 18.4 → 8.4 s (2.2x; 2022: 4.8 s), AvgTemp 1.6x (2022: 1.7x), the NLP loop
+parallelized like 2022. The FileEnc loop still runs as bash (shell-function calls are treated as side-effectful today; a fourth difference). Diff: `rung2c/pash_fixed.diff`.
+**Third difference (2026-12-08 late).** With both fixes, the COVID script splits but runs at half the 2022 speed (8.4 s against
+4.8 s). Today's `sort` annotation stops parallelizing when `-u` is present; the 2022 one parallelized it and merged with `sort -u -m`,
+which is correct. The script's biggest stage therefore runs as one copy. One line to change; listed as B8.
 

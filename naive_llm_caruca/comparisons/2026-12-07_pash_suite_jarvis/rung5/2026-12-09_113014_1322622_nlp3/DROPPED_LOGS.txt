@@ -1,0 +1,10 @@
+# PaSh logs over 5 MB dropped before committing (2026-12-10); the runs' records are in results.jsonl; the full logs stay on the cluster under the same folder
+nlp_letter_words__caruca-pash-all__plain.log.gz	6.8 MB
+nlp_letter_words__naive-sed2__plain.log.gz	9.4 MB
+nlp_letter_words__pash-own-copy__plain.log.gz	9.5 MB
+nlp_letter_words__pash-own__plain.log.gz	9.5 MB
+nlp_sort_words_by_folding__naive-sed2__plain.log.gz	9.3 MB
+nlp_sort_words_by_folding__pash-own-copy__plain.log.gz	9.6 MB
+nlp_sort_words_by_folding__pash-own__plain.log.gz	9.6 MB
+nlp_verses_2om_3om_2instances__caruca-pash-all__plain.log.gz	6.7 MB
+nlp_verses_2om_3om_2instances__naive-sed2__plain.log.gz	6.7 MB

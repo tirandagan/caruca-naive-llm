@@ -1,0 +1,13 @@
+{
+    "flag": [
+        [
+            "-y"
+        ]
+    ],
+    "option": [
+        [
+            "-i",
+            "PATH_UNTRACED"
+        ]
+    ]
+}

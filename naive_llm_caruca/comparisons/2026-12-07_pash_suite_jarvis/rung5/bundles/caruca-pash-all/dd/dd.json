@@ -1,0 +1,15 @@
+{
+    "flag": [],
+    "option": [
+        [
+            "if",
+            "--input-file",
+            "PATH_UNTRACED"
+        ],
+        [
+            "of",
+            "--output-file",
+            "PATH_UNTRACED"
+        ]
+    ]
+}

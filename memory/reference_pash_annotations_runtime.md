@@ -254,3 +254,11 @@ gap: PaSh formats a quoted operand as `"…"` (`QArgChar.format`) before the fil
 the output (tested); PaSh's own file is the permissive one; in `spell` it is safe only because `sed` removed
 those characters first. `cat` split (naive + Caruca) = correct, not useful. `sort` (Caruca) = method limit
 (only joins it observed; `sort -m` only). Table 2 of the report said "col: a wrong judgment"; corrected 0.9.
+
+**2026-12-08 late (B8):** `ParallelizabilityInfoGeneratorSort.generate_info` (0.2.4, line 17) turns parallelization off for
+`-c -C -u -z -R -s -m --files0-from --random-source`; the 2022 `sort.json` parallelized everything but `-m` and merged with
+`sort -m` + the original flags (`sort -u -m` is correct). Effect measured on JARVIS: COVID 1.sh under today's PaSh with B6/B7
+fixed 8.4 s vs 4.8 s under the 2022 branch (same CPU seconds, 8 vs 14 cores busy): the 3.6 GB `sort -u` runs as one copy.
+Also seen in the compiled plans: today's uses `dgsh-tee -I -f -b 5M` binaries and an `r_merge` before the sequential stage; 2022 used
+`dgsh_tee.sh`. Faults file B8.
+

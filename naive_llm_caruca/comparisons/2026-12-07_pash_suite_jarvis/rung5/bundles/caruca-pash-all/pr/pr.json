@@ -1,0 +1,19 @@
+{
+    "flag": [
+        [
+            "-T",
+            "--omit-pagination"
+        ],
+        [
+            "-t",
+            "--omit-header"
+        ]
+    ],
+    "option": [
+        [
+            "-h",
+            "--header",
+            "STRING"
+        ]
+    ]
+}

@@ -1,0 +1,17 @@
+Traceback (most recent call last):
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 1608, in <module>
+    main()
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 1603, in main
+    {"build": cmd_build, "discover": cmd_discover, "answers": cmd_answers, "run": cmd_run, "batch": cmd_batch,
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 1512, in cmd_answers
+    calls = invocations_of(sid)
+            ^^^^^^^^^^^^^^^^^^^
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 1485, in invocations_of
+    res, standin, log, out = run_one("bash", inv, rdir, "answers_bash")
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/run_koala_jarvis.py", line 578, in run_one
+    (gdir / name).mkdir()
+  File "/mmfs1/home/tdagan/.local/python3.12/lib/python3.12/pathlib.py", line 1311, in mkdir
+    os.mkdir(self, mode)
+FileExistsError: [Errno 17] File exists: '/home/tdagan/t025/shadow/nlp/outputs'
+no answers for nlp/bigrams_appear_twice: run `answers --script nlp/bigrams_appear_twice` first

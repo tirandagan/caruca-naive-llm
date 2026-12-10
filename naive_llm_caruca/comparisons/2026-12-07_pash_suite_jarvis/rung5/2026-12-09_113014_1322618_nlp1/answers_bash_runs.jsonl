@@ -1,0 +1,16 @@
+{"id": "nlp/syllable_words_1", "seconds": 52.636, "rc": 0, "timed_out": false, "starts": 47711, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/bigrams_appear_twice", "seconds": 156.707, "rc": 0, "timed_out": false, "starts": 71657, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_consonant_seq", "seconds": 90.703, "rc": 0, "timed_out": false, "starts": 35360, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_vowel_seq", "seconds": 37.008, "rc": 0, "timed_out": false, "starts": 35818, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/merge_upper", "seconds": 77.728, "rc": 0, "timed_out": false, "starts": 41934, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort_words_by_num_of_syllables", "seconds": 116.012, "rc": 0, "timed_out": false, "starts": 77766, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/uppercase_by_token", "seconds": 34.981, "rc": 0, "timed_out": false, "starts": 29337, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/vowel_sequencies_gr_1K", "seconds": 200.334, "rc": 0, "timed_out": false, "starts": 46880, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/syllable_words_1", "seconds": 51.551, "rc": 0, "timed_out": false, "starts": 46516, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/bigrams_appear_twice", "seconds": 156.315, "rc": 0, "timed_out": false, "starts": 70302, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_consonant_seq", "seconds": 90.421, "rc": 0, "timed_out": false, "starts": 34214, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/count_vowel_seq", "seconds": 34.612, "rc": 0, "timed_out": false, "starts": 34466, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/merge_upper", "seconds": 73.184, "rc": 0, "timed_out": false, "starts": 41123, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/sort_words_by_num_of_syllables", "seconds": 114.254, "rc": 0, "timed_out": false, "starts": 77482, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/uppercase_by_token", "seconds": 45.365, "rc": 0, "timed_out": false, "starts": 29800, "out_bytes": 5, "stderr": ""}
+{"id": "nlp/vowel_sequencies_gr_1K", "seconds": 83.662, "rc": 0, "timed_out": false, "starts": 47768, "out_bytes": 5, "stderr": ""}

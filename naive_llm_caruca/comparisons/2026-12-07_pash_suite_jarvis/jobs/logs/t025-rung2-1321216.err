@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung2/run_rung2.py", line 203, in <module>
+    main()
+  File "/mmfs1/home/tdagan/caruca-naive-llm/naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung2/run_rung2.py", line 176, in main
+    if scratch.exists(): shutil.rmtree(scratch)
+                         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/mmfs1/home/tdagan/.local/python3.12/lib/python3.12/shutil.py", line 766, in rmtree
+    _rmtree_safe_fd(stack, onexc)
+  File "/mmfs1/home/tdagan/.local/python3.12/lib/python3.12/shutil.py", line 704, in _rmtree_safe_fd
+    onexc(func, path, err, direntry=orig_entry, dir_fd=parent_fd)
+  File "/mmfs1/home/tdagan/.local/python3.12/lib/python3.12/shutil.py", line 663, in _rmtree_safe_fd
+    os.rmdir(name, dir_fd=dirfd)
+OSError: [Errno 39] Directory not empty: '/home/tdagan/t025/scratch/osdi_nlp-1_1/nlp_1_1'

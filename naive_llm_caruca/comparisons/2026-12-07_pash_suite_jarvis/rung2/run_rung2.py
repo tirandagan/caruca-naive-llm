@@ -184,7 +184,7 @@ def main():
                     print(f"  using fresh scratch {scratch}", flush=True)
                 scratch.mkdir(parents=True, exist_ok=True)
                 for v in list(env.values()) + list(argv[1:]):  # folders the script expects to exist (weather: statistics_dir; nlp: ./outputs/<script>/)
-                    if v.startswith(str(scratch)) and not Path(v).suffix: Path(v).mkdir(parents=True, exist_ok=True)
+                    if v.startswith(str(scratch)) and Path(v).suffix.lower() not in (".txt", ".csv", ".out", ".log", ".json", ".gz", ".sh"): Path(v).mkdir(parents=True, exist_ok=True)   # weather's statistics_dir ends in ".small", which is not a file suffix (rung 2 reruns had bash rc=1 there)
                 o = LOGS / f"{tag}__{mode}_r{rep}.out"; e = LOGS / f"{tag}__{mode}_r{rep}.err"; lg = LOGS / f"{tag}__{mode}_r{rep}.log"
                 cmd = ["bash"] + argv if mode == "bash" else PASH_LAUNCH + ["-w", str(WIDTH), "-d", "2", "--log_file", str(lg)] + PASH_FLAGS + argv
                 res = run(cmd, str(cwd), full_env, o, e)
