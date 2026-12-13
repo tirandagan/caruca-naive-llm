@@ -25,10 +25,23 @@ date the document was finished and ends with its version, so two drafts can neve
 
 | Document | Date | What it is | Status |
 |---|---|---|---|
-| **[PaSh benchmark suite: naive LLM vs Caruca vs PaSh's own annotations, Draft 2.6](current/2026-12-01_pash_benchmark_suite_report_draft-2.6.pdf)** | 1 Dec 2026 | The report for Prof. Greenberg. PaSh's current benchmark suite (Koala, 86 scripts, three timed runs each, smallest inputs; one larger-input set) run under three sets of annotation files: the naive LLM's, Caruca's (two grammars) and PaSh's own. Which scripts PaSh split, how often the output stayed right, how long it took. Source: `naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/report/` | **Current.** Supersedes drafts 1.0 (26 Nov), 2.0 to 2.3 and 2.5 (27 Nov), which are not kept. Draft 2.6 corrects one row of Draft 2.5 (the naive LLM's time with start-up removed, 1.26 to 1.14; see `jit_check`) |
-| **[Latest findings](../naive_llm_caruca/latest_findings.md)** | living, last entry 1 Dec 2026 | Every finding of the project, dated, newest first, each linked to its evidence | **Current, always.** New findings are added here first |
+| **[Our bug-fixed PaSh, run with the naive LLM's and Caruca's annotations (report v1)](current/2026-12-13_pash_suite_jarvis_full_inputs_report_v1.pdf)** | 13 Dec 2026 | The report for Prof. Greenberg (task 025). PaSh's suite (Koala) on JARVIS, 64-core nodes like the PaSh paper's, under a copy of today's PaSh with two small faults fixed, at Koala's small and full input sizes, with PaSh's own, the naive LLM's and Caruca's annotation files. At full size (53 scripts): output same as bash 53/53/44; faster than bash on 32/20/8 scripts; the naive LLM's files take 1.96x PaSh's own time, because they let PaSh split `cat` (a tax of about 2 s per GB that big inputs never amortize; the report's question-and-answer section explains the results that contradict intuition). Source: `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/report/` | **Current.** Supersedes Draft 2.6 (1 Dec), which ran the same comparison on an 8-CPU virtual machine with small inputs only |
+| **[Latest findings](../naive_llm_caruca/latest_findings.md)** | living, last entry 13 Dec 2026 | Every finding of the project, dated, newest first, each linked to its evidence | **Current, always.** New findings are added here first |
 
 ## 2. All reports and analyses, newest first
+
+### 7 to 13 December 2026: the comparison redone on JARVIS (task 025)
+
+The question: on the hardware the PaSh paper used (64 cores) and with PaSh's own regressions fixed, how accurate are the naive
+LLM's and Caruca's annotation files and how do they run against bash and against PaSh's own files. Folder:
+[`naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/`](../naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/README.md);
+task log `ai_docs/tasks/025_pash_suite_on_jarvis_64_cores.md`.
+
+| Document | Date | What it is | Status |
+|---|---|---|---|
+| [Report v1 (PDF)](current/2026-12-13_pash_suite_jarvis_full_inputs_report_v1.pdf) | 13 Dec | As in section 1 | **Current** |
+| [`rung6/merged/README.md`](../naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung6/merged/README.md) | 12 Dec | The full-size records behind the report: what ran, what was redone and why | Current (records) |
+| [`pash_2026_vs_2022.md`](../naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/pash_2026_vs_2022.md) | 8 Dec | Why today's PaSh runs as plain bash scripts its 2022 version parallelized, and the fixes | Current |
 
 ### 24 to 28 November 2026: PaSh's whole benchmark suite
 
@@ -38,7 +51,7 @@ lines. Folder: [`naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_car
 
 | Document | Date | What it is | Status |
 |---|---|---|---|
-| [Report, Draft 2.6 (PDF)](current/2026-12-01_pash_benchmark_suite_report_draft-2.6.pdf) | 1 Dec | As in section 1 | **Current** |
+| [Report, Draft 2.6 (PDF)](earlier/2026-12-01_pash_benchmark_suite_report_draft-2.6.pdf) | 1 Dec | The report for Prof. Greenberg until 13 December: Koala's 86 scripts on an 8-CPU virtual machine, smallest inputs plus one larger-input set | **Superseded** by the task 025 report of 13 December (64-core nodes, a bug-fixed PaSh, full inputs); kept as the record of the November runs |
 | [`jit_check/jit_check.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/jit_check/jit_check.md) | 1 Dec | Did PaSh run the parallel scripts it compiled? Counts over every saved log of the three runs (all 901 compiled parts executed), the copies that ran, the machine (8 virtual CPUs, 8 copies per split), the OSDI'22 paper's conditions beside ours, and the one-row correction that made Draft 2.6 | Current |
 | [`numbers_full.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/numbers_full.md), [`per_command.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/per_command.md), [`overhead_adjusted.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/overhead_adjusted.md) | 27 Nov | The counted numbers behind the report: per set, per command, and PaSh's start-up overhead taken out | Current (the report's tables come from these) |
 | [`full_run/README.md`](../naive_llm_caruca/comparisons/2026-11-24_pash_suite_naive_vs_caruca/full_run/README.md), `full_run_caruca_all/`, `full_run_large/` | 25 to 28 Nov | The three record sets: the main run, Caruca's full set of converted commands, the larger inputs; each README says what was run and what went wrong | Current (records) |

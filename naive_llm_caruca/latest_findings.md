@@ -34,6 +34,24 @@ up on a later day than it was made, the bullet gives both dates.
 written into its document and a link to the section that holds the evidence. Never edit an old bullet
 to change its number: add a new bullet and mark the old one "corrected on <date>".
 
+## 2026-12-13
+
+- **Not yet committed · Naive LLM / PaSh · The cost of the naive LLM's `cat` split, measured: about 2 seconds per gigabyte of
+  input (median 2.1 s/GB over the 12 slower scripts with a recorded input size, 1.0 to 3.4 s/GB; spell 67 s/GB, which also has an
+  unsplit `col`), paid for by the megabyte, so bigger inputs do not amortize it.** PaSh's compiled plan for wf shows the stage:
+  under the naive LLM's files PaSh deals the 3.1 GB input out to 16 copies of `cat` (each restarted for every 1 MB block by
+  `r_wrap`), gathers the 16 streams back into one, and deals that out again for `tr`; under PaSh's own files the file goes straight
+  to the `tr` copies (26 s against 36 s; `rung5/*_r6-one-inst/logs/oneliners_wf__*__instrumented.log.gz`). The tax is invisible
+  where the real work per gigabyte is heavy (nfa-regex, 128 s/GB under PaSh's own files: no loss) and doubles or triples the light
+  pipelines that make up most of Koala (the middle half of the slower scripts take 1.6 to 3.1 times PaSh's own time, the lightest
+  7.8, Unix50 23). Control: the naive LLM's files split `cat` on 48 of 53 scripts and are slower on 44 of those; on the 5 without a
+  `cat` split they run level with PaSh's own files (4 within 1%) or faster (COVID 5, `sed`). Why even PaSh's own files reach only
+  1.48× for the typical script: Unix50 is 34 of the 53 and 25 of those finish within 15 s under bash (PaSh's own files reach 1.30×
+  on the group), while scripts whose work is nearly all splittable gain 6 to 16× (nfa-regex, spell, wf, top-n, set-diff). The report
+  gained a question-and-answer section ("What is faster, what is slower, and why": five of Tiran's questions answered from the
+  records, a scorecard of the naive LLM's files for better and worse) and Figure 1, the two compiled plans drawn as stages; it is
+  re-dated 13 December. `report/make_figures.py` (`explain`, `chart_cat_stage`), `numbers.json` key `explain`.
+
 ## 2026-12-12
 
 - **Not yet committed · Naive LLM / PaSh · Rung 6 complete at Koala's full input sizes (53 usable scripts, 64 cores, the patched

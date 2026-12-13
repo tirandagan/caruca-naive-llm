@@ -1,4 +1,134 @@
 {
+ "explain": {
+  "big_wins": [
+   {
+    "id": "oneliners/nfa-regex",
+    "x": 15.65820911880754
+   },
+   {
+    "id": "oneliners/spell",
+    "x": 9.085127413127413
+   },
+   {
+    "id": "oneliners/top-n",
+    "x": 7.336745815492409
+   },
+   {
+    "id": "oneliners/wf",
+    "x": 7.279439035697728
+   },
+   {
+    "id": "oneliners/set-diff",
+    "x": 6.2150563704691475
+   }
+  ],
+  "cat_slow_quartiles": [
+   1.5997425437090982,
+   2.1545691581908692,
+   3.155626018313099
+  ],
+  "cat_split_not_slower": 4,
+  "cat_split_scripts": 48,
+  "cat_split_slower": 44,
+  "examples": {
+   "covid/1": {
+    "bash": 27.917,
+    "extra": [
+     "awk",
+     "cat"
+    ],
+    "gb": 5.456385063,
+    "naive-sed2": 22.775,
+    "pash-own": 12.115,
+    "work_per_gb": 2.220334499878386
+   },
+   "oneliners/nfa-regex": {
+    "bash": 2000.117,
+    "extra": [
+     "cat"
+    ],
+    "gb": 1.027006,
+    "naive-sed2": 127.802,
+    "pash-own": 127.736,
+    "work_per_gb": 124.37707277270044
+   },
+   "oneliners/wf": {
+    "bash": 188.421,
+    "extra": [
+     "cat"
+    ],
+    "gb": 3.081018,
+    "naive-sed2": 35.833,
+    "pash-own": 25.884,
+    "work_per_gb": 8.401119370286056
+   },
+   "weather/temp-analytics": {
+    "bash": 1302.762,
+    "extra": [
+     "cat"
+    ],
+    "gb": null,
+    "naive-sed2": 1439.695,
+    "pash-own": 471.028,
+    "work_per_gb": null
+   }
+  },
+  "naive_miss": 33,
+  "naive_miss_only": 13,
+  "naive_miss_only_cat": 13,
+  "naive_miss_own_too": 20,
+  "naive_only_splits": {
+   "awk": 6,
+   "cat": 48,
+   "cut": 2,
+   "grep": 1,
+   "sed": 1,
+   "sort": 1,
+   "tr": 3
+  },
+  "no_cat": {
+   "analytics/nginx": 1.0045093538624037,
+   "covid/5": 0.7622538361185314,
+   "oneliners/bi-grams": 0.9937768428433693,
+   "oneliners/comm": 1.0057311282135255,
+   "weather/tuft-weather": 1.0007255577725374
+  },
+  "no_cat_level": 4,
+  "no_cat_level_pct": 1,
+  "own_only_splits": {
+   "col": 1
+  },
+  "per_gb": {
+   "analytics/ray-tracing": 0.9820424664383386,
+   "covid/1": 1.9536744340655048,
+   "covid/2": 1.941028698985719,
+   "covid/3": 2.0075562617967675,
+   "covid/4": 2.899722035251822,
+   "oneliners/set-diff": 2.066849333564426,
+   "oneliners/sort": 2.094113049647876,
+   "oneliners/sort-sort": 1.9230656880290868,
+   "oneliners/spell": 67.20376187351064,
+   "oneliners/top-n": 3.3699900487436296,
+   "oneliners/uniq-ips": 2.1024379671978783,
+   "oneliners/wf": 3.229127515645802
+  },
+  "per_gb_max": 67.20376187351064,
+  "per_gb_min": 0.9820424664383386,
+  "rest_geomean_own": 2.799582365411675,
+  "rest_n": 19,
+  "slower": 44,
+  "spell": 7.3955521235521235,
+  "starts_per_3gb": 3000.0,
+  "tax_per_gb": 2.080481191606151,
+  "tax_per_gb_n": 12,
+  "unix50_geomean_own": 1.0322844587671154,
+  "unix50_n": 34,
+  "unix50_short": 25,
+  "wf_extra_per_gb": 3.229127515645802,
+  "wf_extra_s": 9.948999999999998,
+  "worst": 7.804583068109484,
+  "worst_id": "unixfun/23"
+ },
  "full": {
   "groups": {
    "analytics": {
@@ -1364,6 +1494,7 @@
    "oneliners/opt-parallel": "a program it needs is not installed on the cluster"
   }
  },
+ "paper_agree_pct": 3.472531499390552,
  "paper_bash_scripts": {
   "2022": 0,
   "patched": 2,

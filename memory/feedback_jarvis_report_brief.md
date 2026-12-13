@@ -1,6 +1,6 @@
 ---
 name: feedback_jarvis_report_brief
-description: 2026-12-10 Tiran's brief for the JARVIS three-set report (task 025): headline the bug-fixed PaSh vs naive LLM vs Caruca, very brief setup, a glance-readable executive summary, designed charts with hand-drawn-style callouts, a short issues-and-fixes section
+description: 2026-12-10 Tiran's brief for the JARVIS three-set report (task 025): headline the bug-fixed PaSh vs naive LLM vs Caruca, very brief setup, a glance-readable executive summary, designed charts with hand-drawn-style callouts, a short issues-and-fixes section; 2026-12-13: plus a question-and-answer section of his own questions, counter-intuitive results explained, the naive LLM shown for better or worse (no guidance by design), audited by an external Codex agent before shipping
 metadata:
   type: feedback
 ---
@@ -19,6 +19,13 @@ metadata:
   collisions, bash-version helper, NLP loop caps, dictionary sort).
 - Everything brief; his standing report rules still apply: [[feedback_greenberg_report_style]], [[feedback_report_pdf_hand_built]],
   [[feedback_report_metrics_in_pdf]], [[feedback_findings_answer_next_question]], [[feedback_single_results]].
+
+**2026-12-13 addition (Tiran, after reading the 12 December report):** the report must carry *his own questions and the
+answers* as an executive question-and-answer section; explain the results that contradict intuition where they appear (level
+at small size yet 2× at full size; 64 cores and big inputs still slower than bash; only 1.48× typical); and show the naive LLM's
+performance *for better or worse*, with the framing that it got no specific guidance by design, "and that's fine". He wants a
+planned writeup audited for readability by an external Herdr agent (Codex, model `gpt-6.3-astra`) before it ships. Applied as
+the section "What is faster, what is slower, and why" (five questions, a scorecard, Figure 1: the two compiled plans as stages).
 
 **Why:** most of the earlier reports were too dense; this one is for a glance.
 **How to apply:** build it as a hand-built HTML + CSS report (impeccable, `DESIGN.md`) with an executive summary first; keep

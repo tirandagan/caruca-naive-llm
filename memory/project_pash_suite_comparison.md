@@ -4,6 +4,8 @@ description: 2026-11-24 goal set by Tiran: run PaSh's whole published benchmark 
 metadata:
   type: project
 ---
+**2026-12-13, THE CAT TAX MEASURED + Q&A SECTION:** the naive LLM's `cat` split costs about 2 s per GB of input (median 2.1 over 12 scripts with a recorded size; paid per megabyte, so big inputs never amortize it; invisible on nfa-regex at 128 s of work per GB); PaSh's compiled plan for wf shows the stage (r_split → 16 `r_wrap bash -c cat` → `cat` of 16 streams → r_split again → the tr copies; 26 s → 36 s); control: 48 of 53 scripts split `cat`, 44 slower, the 5 without run level (4 within 1%) or faster; Unix50 25 of 34 within 15 s under bash explains the 1.48× typical. Report re-dated 13 December with "What is faster, what is slower, and why" (five of Tiran's questions) and Figure 1 (`figures/cat_stage.svg`, `make_figures.py` `explain`/`chart_cat_stage`); untested next step: a diagnostic set = the naive LLM's files minus the `cat` permission.
+
 **2026-12-12, RUNG 6 COMPLETE (53 usable scripts):** weather/temp-analytics, ray-tracing, comm rerun at full size (jobs 1330692, 1330701, 1330700 timed out at 6 h, 1330940 = weather's third round on a second node, merged as phase `extra-round`); own/naive/Caruca output = bash 53/53/44, faster than bash 32/20/8, vs own 1/1.96/2.19; weather 2.77x own, 0.90x naive; weather part records lost in the kill (runner buffers regions/occurrences: a SIGTERM loses them); report re-dated 12 December. Supersedes the 50-script line below.
 
 **2026-12-11, RUNG 6 DONE + REPORT BUILT (Koala full inputs, 50 usable of 56 scripts):** `rung6/merged/`, report

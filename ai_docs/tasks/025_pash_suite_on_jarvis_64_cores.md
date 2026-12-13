@@ -1279,6 +1279,39 @@ explanation, speed against bash, problems and fixes, appendix table. Chart text 
 SVG shown as an image cannot use the page's fonts. Final build when rung 6 is merged.
 
 
+**2026-12-13: the report gains "What is faster, what is slower, and why".** Tiran's questions on reading the 12 December
+report (why 2× slower when the earlier JARVIS runs looked level; why 64 cores and big inputs do not beat bash by a wide margin;
+why only 1.48× for the typical script), answered in the report in executive form, with the naive LLM's performance shown for
+better and for worse (his framing: it got no guidance by design, and that is fine). New facts computed into `numbers.json`
+(`explain`, by `make_figures.py`): the `cat` tax is 2.1 s per GB (median over the 12 slower scripts with a recorded input size),
+invisible on nfa-regex (128 s of real work per GB), 48 of 53 scripts split `cat` under the naive LLM's files and 44 of those are
+slower, the 5 without run level (4 within 1%) or faster; Unix50: 25 of 34 within 15 s under bash. New Figure 1
+(`figures/cat_stage.svg`): PaSh's two compiled plans for wf drawn as stages, read from
+`rung5/2026-12-10_132457_1325829_r6-one-inst/logs/oneliners_wf__{pash-own,naive-sed2}__instrumented.log.gz` (under the naive
+LLM's files an `r_split` of the input to 16 `r_wrap bash -c ' cat '`, a `cat` of the 16 streams into one, and an `r_split` again
+before the `tr` copies; under PaSh's own files `cat file` straight into `r_split`); `r_wrap.c` forks and execs its command for
+every block. Figures 1 to 5 renumbered 2 to 6; "What we did" now names the three sets; the one-minute version and the callout
+point at question 2. Audit: a Codex agent (model gpt-6.3-astra) in a Herdr pane read the built report against a brief
+(session scratchpad, `workers/auditor_brief.md`, launched through the mission-control helper in a pane of the agents tab). Its
+verdict: the ranking lands and Figure 1 shows the insertion, but some sentences claimed more than the runs establish. Ten
+findings; applied: (1) "accounts for all 44" and "one habit is behind" rewritten as the correlation it is ("every one of the 44
+scripts over 1.10× splits cat; so do 4 that did not") and question 5 now opens "No, not yet", noting that no run isolates the
+cost (Unix50 14 splits cat and still wins); (2) the cutoffs behind the counts stated where they appear (faster = over 5%; slower
+than PaSh's own = over 10%) and Caruca's 8 wins over bash marked "4 wrong answers"; (3) question 2 opens with the cross-count
+(of the 33 scripts where the naive LLM's files are not faster than bash, 20 are not faster under PaSh's own files either; the
+other 13 all split cat), the box analogy dropped; (4) the 2 s/GB stated as the median over the 12 scripts with a recorded size,
+with its range, the quartiles over the 44, "same share at 3 GB as at 30 GB" dropped; (5) "answered right every time" and "not a
+flaw in the experiment" replaced by "matched bash on all 53 full-size and all 64 completed small-size scripts" and the by-design
+framing; Caruca's 20 + 19 split stated in the one-minute version; (6) question 1 gives the small-size ratios with their paired
+counts (62, 65) instead of "every set looks alike"; "2.0× slower" is now "1.96× the time"; (7) question 3 says PaSh runs 16 copies
+per split, and gives the geometric mean on Unix50 (1.03×) against the other 19 scripts (2.80×) instead of the group median; the
+Q&A lead-in defines speed, "faster", typical and group figures; (8) Figure 1 relabelled split / join / split again, "one cat start
+per block", wf's own 10 s more for 3.1 GB in the note, the ring moved clear of the neighbouring boxes and the arrow dropped; (9)
+the NLP bullet no longer says a capped run counts as slower (they are left out), the appendix names the completed counts per
+set, "10 at small size" is "10 of 72"; (10) Figure 2's "agree within 3%" is computed (sort-sort gives 3.5%, printed as 4%). Not
+applied: replacing the pen ring with a bracket (the brief asks for hand-drawn rings), cutting the PaSh paper's average (kept, one
+sentence, with its 16 copies). Published copy renamed to the 13 December date.
+
 **2026-12-12: three full-size scripts rerun, report rebuilt (53 usable scripts).** On Tiran's word (2026-12-11) weather/temp-analytics,
 analytics/ray-tracing and oneliners/comm were rerun at full size after the runner fix (`run_one()` makes the output folders Koala's
 `execute.sh` makes; paths compared with `realpath`, since `/home` and `/mmfs1/home` name the same place) and with `comm_full`

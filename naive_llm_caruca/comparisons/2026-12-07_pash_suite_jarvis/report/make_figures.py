@@ -16,7 +16,7 @@ Run with the repo's virtual environment:  .venv/bin/python <this file>
 Charts: one colour per annotation source (DESIGN.md), one annotation ink for the sketch-style circles and arrows the
 brief asks for. Deterministic: every wobble comes from a fixed seed."""
 import csv, json, math, statistics
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 import matplotlib
@@ -24,6 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from matplotlib.lines import Line2D
+from matplotlib.patches import Rectangle
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
@@ -401,6 +402,112 @@ def chart_fix(rows):
     finish(fig, "fix.svg")
 
 
+# ------------------------------------------------------------------ the question-and-answer section (2026-12-13)
+def explain(summ):
+    """The facts behind the report's "what is faster, what is slower, and why": the naive LLM's permission to split cat, what
+    it costs per gigabyte of input, the scripts without it (the control), where its other permissions win, and why 64 cores
+    give the typical script only 1.5x. Input sizes come from the merged invocations (recorded for the one-file groups only)."""
+    ps = summ["per_script"]
+    size = {r["id"]: r.get("input_bytes") for r in jl(RUNS / "rung6/merged/invocations.jsonl")}
+    both = {k: r for k, r in ps.items() if "naive-sed2" in r and "pash-own" in r}
+
+    def extra(r):  # the commands the naive LLM's files let PaSh split that PaSh's own files do not
+        return sorted(set(r["split_commands"]["naive-sed2"]) - set(r["split_commands"]["pash-own"]))
+
+    ratio = {k: r["naive-sed2"] / r["pash-own"] for k, r in both.items()}
+    cat = sorted(k for k, r in both.items() if "cat" in extra(r))
+    slow_cat = [k for k in cat if ratio[k] > 1.1]
+    per_gb = {k: (both[k]["naive-sed2"] - both[k]["pash-own"]) / (size[k] / 1e9) for k in slow_cat if size.get(k)}
+    no_cat = {k: ratio[k] for k in both if k not in cat}
+    level = [v for v in no_cat.values() if 1 / 1.1 <= v <= 1.1]
+    examples = {}
+    for k in ("oneliners/wf", "covid/1", "weather/temp-analytics", "oneliners/nfa-regex"):
+        if k in both:
+            r, gb = both[k], size[k] / 1e9 if size.get(k) else None
+            examples[k] = {"bash": r["bash"], "pash-own": r["pash-own"], "naive-sed2": r["naive-sed2"], "extra": extra(r),
+                           "gb": gb, "work_per_gb": r["pash-own"] / gb if gb else None}
+    wins = sorted(((r["bash"] / r["pash-own"], k) for k, r in ps.items() if "pash-own" in r), reverse=True)[:5]
+    u50 = [r for r in ps.values() if r["group"] == "unixfun" and "pash-own" in r]
+    rest = [r for r in ps.values() if r["group"] != "unixfun" and "pash-own" in r]
+    own_only = Counter(c for r in both.values() for c in set(r["split_commands"]["pash-own"]) - set(r["split_commands"]["naive-sed2"]))
+    # the naive LLM's files not faster than bash (the 5% cutoff the counts use): how many of those PaSh's own files miss too
+    miss = [k for k, r in both.items() if r["bash"] / r["naive-sed2"] <= 1.05]
+    miss_only = [k for k in miss if both[k]["bash"] / both[k]["pash-own"] > 1.05]
+    wf_extra = both["oneliners/wf"]["naive-sed2"] - both["oneliners/wf"]["pash-own"]
+    return {"tax_per_gb": statistics.median(per_gb.values()), "tax_per_gb_n": len(per_gb), "per_gb": per_gb,
+            "per_gb_min": min(per_gb.values()), "per_gb_max": max(per_gb.values()),
+            "naive_miss": len(miss), "naive_miss_own_too": len(miss) - len(miss_only), "naive_miss_only": len(miss_only),
+            "naive_miss_only_cat": sum(1 for k in miss_only if k in cat), "cat_split_not_slower": len(cat) - len(slow_cat),
+            "unix50_geomean_own": statistics.geometric_mean(r["bash"] / r["pash-own"] for r in u50),
+            "rest_geomean_own": statistics.geometric_mean(r["bash"] / r["pash-own"] for r in rest), "rest_n": len(rest),
+            "wf_extra_s": wf_extra, "wf_extra_per_gb": wf_extra / (size["oneliners/wf"] / 1e9),
+            "cat_split_scripts": len(cat), "cat_split_slower": len(slow_cat), "slower": sum(v > 1.1 for v in ratio.values()),
+            "worst": max(ratio.values()), "worst_id": max(ratio, key=ratio.get), "spell": ratio.get("oneliners/spell"),
+            "cat_slow_quartiles": statistics.quantiles([ratio[k] for k in slow_cat], n=4),
+            "no_cat": no_cat, "no_cat_level": len(level),
+            "no_cat_level_pct": math.ceil(max(abs(v - 1) for v in level) * 100) if level else 0,
+            "examples": examples, "big_wins": [{"id": k, "x": v} for v, k in wins],
+            "unix50_short": sum(r["bash"] <= 15 for r in u50), "unix50_n": len(u50),
+            "naive_only_splits": dict(Counter(c for r in both.values() for c in extra(r)).most_common()),
+            "own_only_splits": dict(own_only.most_common()), "starts_per_3gb": 3e9 / 1e6}
+
+
+def chart_cat_stage(ex):
+    """Where the extra time goes: what PaSh did with wf's input under PaSh's own files and under the naive LLM's, as its two
+    compiled scripts show (rung5/*_r6-one-inst/logs/oneliners_wf__{pash-own,naive-sed2}__instrumented.log.gz). A sketch, not
+    a chart: the boxes are PaSh's runtime stages, the lanes its 16 copies; the pen ring marks the stage only the naive LLM's
+    files add."""
+    wf = ex["examples"]["oneliners/wf"]
+    fig, ax = plt.subplots(figsize=(6.6, 2.55), dpi=DPI)
+    ax.set_xlim(-6, 100); ax.set_ylim(0, 100); ax.axis("off")  # room at the left for the row labels
+    EDGE = "#C9D1D9"
+    Y1, Y2 = 80, 22
+
+    def box(x0, x1, y, text, sub=None, h=11, fc=TINT):
+        ax.add_patch(Rectangle((x0, y - h / 2), x1 - x0, h, fc=fc, ec=EDGE, lw=0.8, zorder=2))
+        ax.text((x0 + x1) / 2, y + (2.4 if sub else 0), text, ha="center", va="center", fontsize=7.4, fontweight=600,
+                color=INK, zorder=3)
+        if sub:
+            ax.text((x0 + x1) / 2, y - 2.9, sub, ha="center", va="center", fontsize=6.3, color=GRAY6, zorder=3)
+
+    def lanes(x0, x1, y, text, sub=None, n=4, h=4.4, g=1.0, label_x=None):
+        top = y + (n * h + (n - 1) * g) / 2
+        for i in range(n):
+            yc = top - h / 2 - i * (h + g)
+            ax.add_patch(Rectangle((x0, yc - h / 2), x1 - x0, h, fc="white", ec=EDGE, lw=0.8, zorder=2))
+            ax.text((x0 + x1) / 2, yc, text, ha="center", va="center", fontsize=6.6, color=INK, zorder=3)
+        ax.text(label_x if label_x is not None else (x0 + x1) / 2, top + 1.0, "16 copies" + (f", {sub}" if sub else ""),
+                ha="center", va="bottom", fontsize=6.3, color=GRAY6)
+
+    def arrow(x0, x1, y):
+        ax.annotate("", xy=(x1, y), xytext=(x0, y), zorder=1,
+                    arrowprops=dict(arrowstyle="-|>", color=GRAY5, lw=0.8, mutation_scale=7, shrinkA=0, shrinkB=0))
+
+    for y, s in ((Y1, "pash-own"), (Y2, "naive-sed2")):
+        ax.text(12.5, y, NAME[s], ha="right", va="center", fontsize=7.8, fontweight=600, color=SRC[s])
+        box(14, 23, y, f"{wf['gb']:.1f} GB", "wf's input", fc="white")
+        arrow(23, 27, y)
+        box(27, 35, y, "split", "1 MB blocks")
+        lanes(70, 79, y, "tr … sort")
+        arrow(79, 82, y); box(82, 88, y, "join"); arrow(88, 91, y)
+        ax.add_patch(Rectangle((91, y - 5.5), 9, 11, fc="white", ec=SRC[s], lw=1.0, zorder=2))
+        ax.text(95.5, y, f"{wf[s]:.0f} s", ha="center", va="center", fontsize=8.6, fontweight=700, color=SRC[s], zorder=3)
+    arrow(35, 70, Y1)
+    arrow(35, 38, Y2)
+    lanes(38, 45.5, Y2, "cat", "one cat start per block", label_x=51.5)  # the label sits inside the ring, over the join box
+    arrow(45.5, 48.5, Y2); box(48.5, 55, Y2, "join"); arrow(55, 58, Y2); box(58, 65, Y2, "split", "again"); arrow(65, 70, Y2)
+    fig.subplots_adjust(left=0.01, right=0.99, top=0.99, bottom=0.01)
+    fig.canvas.draw()
+    ux = _px(ax, 1, 0)[0] - _px(ax, 0, 0)[0]
+    uy = _px(ax, 0, 1)[1] - _px(ax, 0, 0)[1]
+    sketch_ring(ax, 51.5, 23, 16 * ux, 17.5 * uy, seed=61, lw=1.4, loops=1.08)  # the added stage only; clear of the other boxes
+    pen_note(ax, 51.5, 52, "does no work: cat only passes data along\n"
+             f"3 extra passes over every byte, about {ex['starts_per_3gb']:,.0f} starts per 3 GB\n"
+             f"wf: {ex['wf_extra_s']:.0f} s more for {wf['gb']:.1f} GB, about {ex['wf_extra_per_gb']:.0f} s per GB",
+             ha="center", va="center", size=7.2)
+    finish(fig, "cat_stage.svg")
+
+
 # ------------------------------------------------------------------ main
 def main():
     small = summarise(RUNS / "rung5/merged/results_all.jsonl", 1799.0)
@@ -415,13 +522,21 @@ def main():
     if full:
         chart_scripts_vs_bash(full, "scripts_vs_bash_full.svg")
     chart_fix(paper)
+    ex = explain(full) if full else None
+    if ex:
+        chart_cat_stage(ex)
     def gm(rows, k):
         xs = [r[k]["speedup"] / r["paper"] for r in rows if r.get(k) and r.get("paper")]
         return statistics.geometric_mean(xs) if xs else None
-    numbers = {"small": small, "full": full, "paper_rows": paper, "slow_causes": slow_causes(full or small),
+    numbers = {"small": small, "full": full, "paper_rows": paper, "slow_causes": slow_causes(full or small), "explain": ex,
                "paper_share": {g: {k: gm([r for r in paper if r["group"] == g], k) for k in ("unpatched", "patched", "2022")}
                                for g in ("Classics", "COVID-mts")},
                "paper_bash_scripts": {k: sum(1 for r in paper if r.get(k) and not r[k]["split"]) for k in ("unpatched", "patched", "2022")}}
+    # how far the three PaSh versions agree where all three ran a paper script in parallel (max speedup over min, as a percentage)
+    three = ("unpatched", "patched", "2022")
+    agree = [max(r[k]["speedup"] for k in three) / min(r[k]["speedup"] for k in three)
+             for r in paper if all(r.get(k) and r[k]["split"] for k in three)]
+    numbers["paper_agree_pct"] = (max(agree) - 1) * 100 if agree else None
     (HERE / "numbers.json").write_text(json.dumps(numbers, indent=1, sort_keys=True, default=str))
     s = small["sets"]
     print("small:", {k: (v["right"], v["finished"], round(v["vs_own_geomean"] or 0, 2), round(v["vs_bash_geomean"] or 0, 2)) for k, v in s.items() if k in SETS})
@@ -429,6 +544,10 @@ def main():
     print("paper share:", {g: {k: round(v or 0, 2) for k, v in d.items()} for g, d in numbers["paper_share"].items()},
           "bash scripts:", numbers["paper_bash_scripts"])
     print("full present:", bool(full))
+    if ex:
+        print("explain:", {k: ex[k] for k in ("tax_per_gb", "tax_per_gb_n", "cat_split_scripts", "cat_split_slower", "slower",
+                                                "worst", "worst_id", "no_cat", "no_cat_level", "no_cat_level_pct", "unix50_short",
+                                                "unix50_n", "naive_only_splits", "own_only_splits")})
 
 
 if __name__ == "__main__":
