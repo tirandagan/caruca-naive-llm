@@ -25,7 +25,12 @@ def rows(p):
     return [json.loads(l) for l in gzip.open(gz, "rt") if l.strip()] if gz.exists() else []
 owner = {}  # (script id, mode) -> slice that owns it (last wins): a later instrumented-only rerun replaces only that pass
 for d in slices:
-    for r in rows(d / "results.jsonl"): owner[(r["id"], r["mode"])] = d
+    for r in rows(d / "results.jsonl"):
+        if r.get("phase") != "extra-round": owner[(r["id"], r["mode"])] = d
+# 2026-12-11: a timed round run alone on another node (phase "extra-round", e.g. weather's third round when the first job's
+# time ran out) adds its rows to the owning slice's; it replaces only the owner's rows of the same set and repeat
+extra = [r for d in slices for r in rows(d / "results.jsonl") if r.get("phase") == "extra-round"]
+extra_keys = {(r["id"], r["mode"], r["set"], r["repeat"]) for r in extra}
 def owns(d, sid, mode): return owner.get((sid, mode)) == d
 merged = {"results.jsonl": [], "regions.jsonl": [], "occurrences.jsonl": [], "commands.jsonl": [], "answers_bash_runs.jsonl": [], "run_windows.jsonl": [], "batch_errors.jsonl": [], "standin_vs_inventory.jsonl": []}
 answers = []
@@ -35,7 +40,7 @@ for d in slices:
     for name in merged:
         for r in rows(d / name):
             sid = r.get("id") or r.get("script_id")
-            if name == "results.jsonl": keep = owns(d, sid, r["mode"])
+            if name == "results.jsonl": keep = owns(d, sid, r["mode"]) and r.get("phase") != "extra-round" and (sid, r["mode"], r["set"], r["repeat"]) not in extra_keys
             elif name in INSTR_ONLY: keep = sid is None or sid in mine_i
             else: keep = sid is None or owns(d, sid, "plain") or owns(d, sid, "instrumented")
             if keep: merged[name].append(r)
@@ -49,6 +54,7 @@ for d in slices:
 # a script whose instrumented pass hit the per-run cap under any set has no region record for that set, and the counting
 # script cannot pair parts across sets; such scripts are left out of the counting records and listed in excluded.json
 # (their timed rows stay in results_all.jsonl for the timing tables)
+merged["results.jsonl"] += [r for r in extra if (r["id"], r["mode"]) in owner]
 capped = sorted({r["id"] for r in merged["results.jsonl"] if r["mode"] == "instrumented" and r["state"] == "timed out"})
 with open(out / "results_all.jsonl", "w") as f:
     for r in merged["results.jsonl"]: f.write(json.dumps(r, sort_keys=True) + "\n")

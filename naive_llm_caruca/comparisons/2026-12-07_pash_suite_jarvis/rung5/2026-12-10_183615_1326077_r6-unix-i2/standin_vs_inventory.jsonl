@@ -1,0 +1,17 @@
+{"id": "unixfun/2", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "sort"], "started_under_bash": ["cat", "cut", "sort"]}
+{"id": "unixfun/4", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "sort", "uniq"], "started_under_bash": ["cat", "cut", "sort", "uniq"]}
+{"id": "unixfun/6", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "tr"], "started_under_bash": ["cat", "cut", "tr"]}
+{"id": "unixfun/8", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "tr", "wc"], "started_under_bash": ["cat", "grep", "tr", "wc"]}
+{"id": "unixfun/10", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "grep", "sort", "tr", "uniq"], "started_under_bash": ["cat", "cut", "grep", "sort", "tr", "uniq"]}
+{"id": "unixfun/12", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "grep", "head", "sort", "tail", "tr", "uniq"], "started_under_bash": ["cat", "cut", "grep", "head", "sort", "tail", "tr", "uniq"]}
+{"id": "unixfun/14", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sort"], "started_under_bash": ["awk", "cat", "cut", "sort"]}
+{"id": "unixfun/16", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "head", "sort", "tail", "tr", "uniq"], "started_under_bash": ["cat", "cut", "head", "sort", "tail", "tr", "uniq"]}
+{"id": "unixfun/18", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "tr", "wc"], "started_under_bash": ["cat", "grep", "tr", "wc"]}
+{"id": "unixfun/20", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "grep", "head"], "started_under_bash": ["cat", "cut", "grep", "head"]}
+{"id": "unixfun/23", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "grep", "tr"], "started_under_bash": ["cat", "cut", "grep", "tr"]}
+{"id": "unixfun/25", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "tr"], "started_under_bash": ["cat", "cut", "tr"]}
+{"id": "unixfun/28", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "sed", "tr"], "started_under_bash": ["cat", "grep", "sed", "tr"]}
+{"id": "unixfun/30", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "sed", "tr"], "started_under_bash": ["cat", "grep", "sed", "tr"]}
+{"id": "unixfun/32", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "grep", "sed", "wc"], "started_under_bash": ["cat", "cut", "grep", "sed", "wc"]}
+{"id": "unixfun/34", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "fmt", "grep", "head", "tr"], "started_under_bash": ["cat", "cut", "fmt", "grep", "head", "tr"]}
+{"id": "unixfun/36", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "fmt", "head", "sed", "sort", "uniq"], "started_under_bash": ["cat", "cut", "fmt", "head", "sed", "sort", "uniq"]}

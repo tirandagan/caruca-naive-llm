@@ -1,0 +1,2 @@
+{"id": "analytics/ray-tracing", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "head"], "started_under_bash": ["cat", "grep", "head"]}
+{"id": "oneliners/comm", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["comm"], "started_under_bash": ["comm"]}

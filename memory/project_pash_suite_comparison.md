@@ -4,6 +4,17 @@ description: 2026-11-24 goal set by Tiran: run PaSh's whole published benchmark 
 metadata:
   type: project
 ---
+**2026-12-12, RUNG 6 COMPLETE (53 usable scripts):** weather/temp-analytics, ray-tracing, comm rerun at full size (jobs 1330692, 1330701, 1330700 timed out at 6 h, 1330940 = weather's third round on a second node, merged as phase `extra-round`); own/naive/Caruca output = bash 53/53/44, faster than bash 32/20/8, vs own 1/1.96/2.19; weather 2.77x own, 0.90x naive; weather part records lost in the kill (runner buffers regions/occurrences: a SIGTERM loses them); report re-dated 12 December. Supersedes the 50-script line below.
+
+**2026-12-11, RUNG 6 DONE + REPORT BUILT (Koala full inputs, 50 usable of 56 scripts):** `rung6/merged/`, report
+`report/report.pdf` (6 pp, dated 11 Dec, built by make_figures.py -> make_report.py -> build.ts). Own / naive / Caruca: output =
+bash 50 / 50 / 41; faster than bash 31 / 20 / 8; geomean vs bash 1.48x / 0.74x / 0.66x (nfa-regex 15.7x); vs own 1 / 1.99 / 2.24.
+Cause of naive's slowdown: in all 42 slower scripts its files split `cat` (PaSh's own never do); `r_wrap` forks bash+cat per 1 MB
+block. Caruca: loses the `sort` split (19) or splits `cat` (19). **Harness fault found:** weather/temp-analytics and
+analytics/ray-tracing never did their work at either size (replay skips Koala execute.sh's `mkdir` of output subfolders), so
+rung 5's weather 2.2x is an artefact (corrected); comm_full input empty; diff full = memory exhausted; all dropped by
+make_figures.py. Rerun of the three setup-broken scripts offered, not submitted.
+
 **2026-12-10 03:45, RUNG 5 DONE (all 79 scripts, patched PaSh, C locale, 64 cores):** merged `rung5/merged/`
 (`three_sets_by_script.md`, `numbers_jarvis.md` on 63 pairable scripts, `excluded.json` = 16 NLP scripts over the cap in the
 instrumented pass, `results_all.jsonl`). Own / naive / Caruca: output = bash 63/63 / 63/63 / 53/63; scripts with a parallel part

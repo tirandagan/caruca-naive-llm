@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A bug-fixed PaSh, run with the naive LLM's and Caruca's annotations</title>
+<meta name="running-title" content="A bug-fixed PaSh with the naive LLM's and Caruca's annotations · 12 December 2026">
+</head><body>
+
+<header class="title">
+<h1>Our bug-fixed PaSh, run with the naive LLM's and Caruca's annotations</h1>
+<div class="line"><b>Tiran Dagan</b> · 12 December 2026 · task 025 · JARVIS cluster, 64-core Intel Xeon nodes ·
+Koala benchmark suite: 53 scripts at full input size, 75 at small size · three annotation sets</div>
+</header>
+
+<h2>The one-minute version</h2>
+<div class="answers">
+ <div class="answer">
+  <div><div class="q">Does our fix work?</div><div class="fig">7 of 9</div>
+  <div class="basis">of the PaSh paper's own scripts that today's PaSh runs as plain bash are parallelized again</div></div>
+  <div class="say"><p>Today's PaSh gives up on scripts its 2022 version parallelized, because of two small faults. With both fixed,
+  it reaches <mark>0.76 of the paper's speedups on the Classics scripts</mark> (today's PaSh:
+  0.49; the 2022 code on the same machine: 1.11).</p></div>
+ </div>
+ <div class="answer">
+  <div><div class="q">Are the annotations right?</div>
+  <div class="fig tri"><span class="pash">53</span><span class="sep"> · </span><span class="naive">53</span><span class="sep"> · </span><span class="caruca">44</span><span class="sep"> of 53</span></div>
+  <div class="basis">scripts giving bash's exact output at full size: PaSh's own · naive LLM · Caruca</div></div>
+  <div class="say"><p><mark>The naive LLM's files never changed a result</mark>, at either input size. Caruca's files gave a wrong
+  answer on 9 of 53 scripts at full size (10 at small size).</p></div>
+ </div>
+ <div class="answer">
+  <div><div class="q">Does PaSh beat plain bash?</div>
+  <div class="fig tri"><span class="pash">32</span><span class="sep"> · </span><span class="naive">20</span><span class="sep"> · </span><span class="caruca">8</span><span class="sep"> of 53</span></div>
+  <div class="basis">scripts faster than bash at full size: PaSh's own · naive LLM · Caruca</div></div>
+  <div class="say"><p>With big inputs, yes. With its own files PaSh is faster than bash on <mark>32
+  of 53 scripts</mark>, 1.48× for the typical script and up to 15.7× (nfa-regex).
+  At Koala's small sizes only 9 of 66: start-up costs swamp the work.</p></div>
+ </div>
+ <div class="answer">
+  <div><div class="q">How fast, against PaSh's own files?</div><div class="fig naive">2.0× slower</div>
+  <div class="basis">naive LLM's files, typical script at full size (44 of 53 slower by
+  over 10%); Caruca's files 2.2×</div></div>
+  <div class="say"><p><mark>Our runs are mostly slower than PaSh's own.</mark> In all 44 slower scripts the naive LLM's
+  files let PaSh split <code>cat</code>, which does no work but costs PaSh a fresh process for every megabyte. Caruca's files do the
+  same and also stop PaSh splitting <code>sort</code>.</p></div>
+ </div>
+</div>
+
+<h2>What we did</h2>
+<dl class="facts">
+ <dt>What changed</dt><dd>Not the annotation files. We ran a separate copy of today's PaSh (commit <code>42a8b87</code>) with two
+ small fixes; the published code is untouched and the fixes are written up for the PaSh authors, not sent.</dd>
+ <dt>The two bugs</dt><dd>Today's parser hands PaSh the file number of a redirection as a pair, <code>('fixed', 1)</code>, while
+ PaSh checks for the number 1, so every <code>&gt; file</code> was refused. And options written with their value attached
+ (<code>head -n1</code>, <code>awk -v x=1</code>) were read as file names, which left the command without input.</dd>
+ <dt>Fair comparison</dt><dd>Every set ran on the same kind of node, with the same inputs, the same PaSh settings (16 parallel
+ copies) and the C locale, three timed repeats each (one for the NLP loops). Each output was compared byte for byte with bash's.
+ PaSh's own files ran twice as a noise check: the two runs differ by 0.5% for the typical script.</dd>
+ <dt>Where</dt><dd>JARVIS, Stevens' SLURM cluster; every job had a whole node to itself.</dd>
+ <dt>Machine</dt><dd>2 × 32-core Intel Xeon Platinum 8358 at 2.6 GHz: 64 cores, no hyper-threading, 251 GB (1 TB on the
+ bigmem nodes). The same core count as the server in the PaSh paper.</dd>
+</dl>
+
+<section class="block"><h2>Does the fix work?</h2>
+<p class="read">each row is one script from the PaSh paper; further right is faster than bash. A hollow dot is today's PaSh, a
+black dot our fixed copy; a red ring marks a script the fix turned from plain bash into a parallel run.</p>
+<figure><img src="figures/fix.svg" alt="Speedup over bash of the paper's 14 Classics and COVID scripts under today's PaSh, the fixed copy and the 2022 code">
+<figcaption><b>Figure 1.</b> The paper's Classics and COVID scripts at the paper's input sizes. Today's PaSh runs
+9 of 14 as plain bash; the fixed copy only 2: spell, whose
+<code>iconv</code> has no annotation today, and bi-grams, which sources a helper file. On COVID the fixed copy stays below the
+2022 code because today's sort annotation also refuses to parallelize <code>sort -u</code>, a third difference we have not changed.
+Where all three versions run in parallel they agree within 3%.</figcaption></figure></section>
+
+<section class="block"><h2>Are the annotations right?</h2>
+<p class="read">each bar is the share of scripts whose output was exactly bash's output. A full bar means no annotation file ever
+changed a result.</p>
+<figure><img src="figures/accuracy.svg" alt="Share of scripts with bash's output, per annotation set, small and full inputs">
+<figcaption><b>Figure 2.</b> Scripts that ran to completion under each set; left: Koala's small inputs, right: full inputs.
+Caruca's wrong answers at full size (spell, Unix50 23, Unix50 26, Unix50 28, Unix50 29, Unix50 30, Unix50 31, Unix50 32, Unix50 33) have the same shapes as in our November run on 8 cores:
+its files let PaSh split <code>sed</code> line addresses, <code>uniq</code> and <code>tr -d</code> in ways that change the output.</figcaption></figure></section>
+
+<section class="block"><h2>Does PaSh beat plain bash?</h2>
+<p class="read">each dot is one script at full input size. Right of the "bash" line (the green side) is faster than plain bash; the
+black tick is the typical script; the number on the right counts the scripts that were faster.</p>
+<figure><img src="figures/scripts_vs_bash_full.svg" alt="Speed of each script against plain bash at full input size, per annotation set">
+<figcaption><b>Figure 3.</b> Koala's full inputs (1 to 157 GB), 53 scripts. Typical script: PaSh's own files
+1.48×, the naive LLM's 0.75×, Caruca's
+0.68× the speed of bash.</figcaption></figure></section>
+<section class="block">
+<p class="read">each dot is the typical script of one group under one set; left panel small inputs, right panel full inputs.</p>
+<figure><img src="figures/vs_bash.svg" alt="Typical speed against bash per group of scripts, per annotation set, small and full inputs">
+<figcaption><b>Figure 4.</b> PaSh needs work to amortize: about half a second to start a script and about a third of a second for
+each loop pass it compiles. At small sizes (10 to 130 MB for most scripts) that cost dominates and only COVID gains; the 1,060-pass
+NLP loops lose badly under every set (the 2022 PaSh too) and have no full-size run. At full size the one-liners gain most,
+5.4× with PaSh's own files.</figcaption></figure></section>
+
+<section class="block"><h2>How fast, against PaSh's own files?</h2>
+<p class="read">each dot is one script at full input size. The shaded band is "as fast as PaSh's own files"; dots to the right took
+longer. The black tick is the typical script.</p>
+<figure><img src="figures/vs_own_full.svg" alt="Time of each script under the naive LLM's and Caruca's files, divided by its time under PaSh's own files">
+<figcaption><b>Figure 5.</b> Time under each set divided by the time under PaSh's own files, Koala's full inputs,
+53 scripts. At small size the gap is smaller: 1.30× for the naive LLM's
+files, 1.02× for Caruca's.</figcaption></figure></section>
+<div class="callout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 13.6c1.6-.4 2.9-1.2 4.1-2.4l6.3-6.4c.6-.6.6-1.5 0-2.1-.6-.6-1.5-.6-2.1 0L4.2 9c-1.1 1.1-1.9 2.5-2.3 4.1z" fill="none" stroke="#C8102E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 3.6l2.6 2.6" stroke="#C8102E" stroke-width="1.3" stroke-linecap="round"/></svg>
+<p class="lead">Why our runs are slower, though the naive LLM's files split more</p>
+<p><b>The naive LLM's files</b> let PaSh split <code>cat</code>, which PaSh's own files never do. <code>cat</code> only passes data
+along, so splitting it gains nothing, and it costs a second stage of 16 copies in which PaSh starts <code>bash</code> and
+<code>cat</code> afresh for every 1 MB block (about 3,000 starts on a 3 GB input). That accounts for all 44 scripts where
+these files are slower. They are faster on 2, where they let PaSh split a command PaSh's own files do not
+(COVID 5: <code>sed</code>, 1.3× faster, Unix50 14: <code>awk</code>, 2.4× faster).</p>
+<p><b>Caruca's files</b> are slower on 39 scripts: on 20 they stop PaSh splitting <code>sort</code>, the
+heaviest step of those scripts, and on the other 19 they split <code>cat</code> too. The 3
+scripts where they are faster are all among their wrong answers. We left every file exactly as written.</p></div>
+
+<h2>Problems we hit, and what we did</h2>
+<ul class="issues">
+ <li><b>Wrong locale.</b> Jobs inherited the Mac's UTF-8 locale through SLURM, which makes <code>sort</code> and <code>grep</code>
+ several times slower. Every job now pins the C locale; everything measured before was thrown away and rerun.</li>
+ <li><b>A full partition.</b> When the compute nodes were taken, we found identical Xeon 8358 nodes in two other partitions; jobs
+ started in under a minute instead of a day.</li>
+ <li><b>No <code>git</code> on compute nodes.</b> Koala's scripts ask git for their folder; a three-line stand-in answers that one question.</li>
+ <li><b>Parallel jobs sharing a scratch folder</b> overwrote each other's outputs. Each job now has its own.</li>
+ <li><b>A dictionary sorted in the wrong locale</b> made <code>spell</code> fail under bash itself. Re-sorted and rerun.</li>
+ <li><b>Scripts that did no work at first, even under bash.</b> Our replay skipped two output folders Koala's launcher creates
+ (weather/temp-analytics, analytics/ray-tracing), and Koala's input generator left the full-size <code>comm</code> input empty
+ when we fetched the inputs (generated again on a compute node, its output matches Koala's published checksum). PaSh then "won" by failing faster. We fixed both and reran the three scripts at full size
+ (weather's third timed round ran on a second node when the first job hit its 6-hour limit); at small size the two are left out. Also out: full-size <code>diff</code> runs out of memory under bash, and one analytics script
+ runs over the hour under bash.</li>
+ <li><b>NLP loops that run 25 to 70 minutes</b> per PaSh run at small size. They get one timed repeat and a 30-minute cap per run; a run
+ over the cap counts as slower than bash. They have no full-size run.</li>
+ <li><b>A missing program.</b> <code>mawk</code> is not installed on the cluster, so one script (opt-parallel) is left out.</li>
+</ul>
+
+<div class="page-break"></div>
+<h2>Appendix: the numbers per group</h2>
+<p class="note">Typical speedup over bash (median over the group's scripts). Green: faster than bash. Runs over the per-run cap are left
+out of the medians.</p>
+<table><thead><tr><th>Koala full inputs</th><th>scripts</th><th class="pash">PaSh's own files</th><th class="naive">Naive LLM's files</th><th class="caruca">Caruca's files</th></tr></thead><tbody><tr><td>COVID</td><td>5</td><td class="ref win">2.30×</td><td class=" win">1.31×</td><td class=" ">0.99×</td></tr><tr><td>Weather</td><td>2</td><td class="ref win">1.85×</td><td class=" ">0.92×</td><td class=" ">0.93×</td></tr><tr><td>Log analytics</td><td>2</td><td class="ref ">1.01×</td><td class=" ">0.93×</td><td class=" ">1.01×</td></tr><tr><td>One-liners</td><td>10</td><td class="ref win">5.39×</td><td class=" win">2.62×</td><td class=" ">1.00×</td></tr><tr><td>Unix50</td><td>34</td><td class="ref win">1.30×</td><td class=" ">0.46×</td><td class=" ">0.84×</td></tr></tbody></table>
+<table><thead><tr><th>Koala small inputs</th><th>scripts</th><th class="pash">PaSh's own files</th><th class="naive">Naive LLM's files</th><th class="caruca">Caruca's files</th></tr></thead><tbody><tr><td>COVID</td><td>5</td><td class="ref win">2.19×</td><td class=" win">1.29×</td><td class=" ">0.98×</td></tr><tr><td>Weather</td><td>1</td><td class="ref ">0.93×</td><td class=" ">0.92×</td><td class=" ">0.92×</td></tr><tr><td>Log analytics</td><td>2</td><td class="ref ">0.84×</td><td class=" ">0.83×</td><td class=" ">0.84×</td></tr><tr><td>One-liners</td><td>11</td><td class="ref ">0.34×</td><td class=" ">0.32×</td><td class=" ">0.50×</td></tr><tr><td>Unix50</td><td>34</td><td class="ref ">0.14×</td><td class=" ">0.09×</td><td class=" ">0.12×</td></tr><tr><td>NLP loops</td><td>19</td><td class="ref ">0.28×</td><td class=" ">0.28×</td><td class=" ">0.11×</td></tr></tbody></table>
+<p class="note">Accuracy at small size: PaSh's own files 66 of 66, the naive LLM's
+64 of 64, Caruca's 62 of 72 scripts with bash's
+exact output (scripts over the per-run cap are not counted). Noise check at full size: PaSh's own files run twice differ by
+0.5% for the typical script, 5.5% at most.</p>
+<p class="note">Scripts left out. <b>Full size:</b> analytics/pcaps (bash itself ran over the 60-minute cap); oneliners/diff (diff ran out of memory under bash); oneliners/opt-parallel (a program it needs is not installed on the cluster). <b>Small size:</b> analytics/ray-tracing, weather/temp-analytics (a folder or input file of its own was missing, so bash never did the work); nlp/uppercase_by_type (bash itself ran over the 30-minute cap); oneliners/opt-parallel (a program it needs is not installed on the cluster).</p>
+<p class="note">Records: <code>rung6/merged/</code> (full), <code>rung5/merged/</code> (small), <code>rung3/</code> (the
+paper's scripts under three PaSh versions). Every number in this report is computed from them by
+<code>report/make_figures.py</code>. The task log is <code>ai_docs/tasks/025_pash_suite_on_jarvis_64_cores.md</code>.</p>
+</body></html>

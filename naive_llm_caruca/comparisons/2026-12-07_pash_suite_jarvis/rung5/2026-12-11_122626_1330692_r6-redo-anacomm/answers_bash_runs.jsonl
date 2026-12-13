@@ -1,0 +1,2 @@
+{"id": "analytics/ray-tracing", "seconds": 0.022, "rc": 1, "timed_out": false, "starts": 7, "out_bytes": 0, "stderr": "o-anacomm/analytics/scripts/ray-tracing.sh: line 9: /mmfs1/home/tdagan/t025/shadow_r6-redo-anacomm/analytics/outputs/ray_tracing_full/rt.log: No such file or directory\n/usr/bin/cat: /mmfs1/home/tdagan/t025/shadow_r6-redo-anacomm/analytics/outputs/ray_tracing_full/rays.csv: No such file or directory\n"}
+{"id": "oneliners/comm", "seconds": 5.849, "rc": 0, "timed_out": false, "starts": 1, "out_bytes": 917465678, "stderr": ""}

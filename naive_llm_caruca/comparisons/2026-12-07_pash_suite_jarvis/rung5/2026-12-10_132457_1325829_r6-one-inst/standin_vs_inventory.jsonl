@@ -1,0 +1,12 @@
+{"id": "oneliners/nfa-regex", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "tr"], "started_under_bash": ["cat", "grep", "tr"]}
+{"id": "oneliners/sort", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "sort"], "started_under_bash": ["cat", "sort"]}
+{"id": "oneliners/top-n", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "sed", "sort", "tr", "uniq"], "started_under_bash": ["cat", "grep", "sed", "sort", "tr", "uniq"]}
+{"id": "oneliners/wf", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "sort", "tr", "uniq"], "started_under_bash": ["cat", "grep", "sort", "tr", "uniq"]}
+{"id": "oneliners/spell", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "col", "comm", "sed", "sort", "tr", "uniq"], "started_under_bash": ["cat", "col", "comm", "sed", "sort", "tr", "uniq"]}
+{"id": "oneliners/diff", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "diff", "mkfifo", "rm", "sort", "tr"], "started_under_bash": ["cat", "diff", "mkfifo", "rm", "sort", "tr"]}
+{"id": "oneliners/bi-grams", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "mkfifo", "mktemp", "paste", "rm", "sed", "sort", "tail", "tee", "tr", "uniq"], "started_under_bash": ["cat", "grep", "mkfifo", "mktemp", "paste", "rm", "sed", "sort", "tail", "tee", "tr", "uniq"]}
+{"id": "oneliners/set-diff", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "comm", "cut", "mkfifo", "rm", "sort", "tr"], "started_under_bash": ["cat", "comm", "cut", "mkfifo", "rm", "sort", "tr"]}
+{"id": "oneliners/sort-sort", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "sort", "tr"], "started_under_bash": ["cat", "sort", "tr"]}
+{"id": "oneliners/uniq-ips", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "sort", "uniq"], "started_under_bash": ["cat", "sort", "uniq"]}
+{"id": "oneliners/comm", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["comm"], "started_under_bash": ["comm"]}
+{"id": "oneliners/opt-parallel", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["find", "xargs"], "started_under_bash": ["find", "xargs"]}

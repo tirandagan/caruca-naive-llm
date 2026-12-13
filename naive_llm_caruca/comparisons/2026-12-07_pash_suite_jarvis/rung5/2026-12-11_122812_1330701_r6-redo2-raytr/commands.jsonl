@@ -1,0 +1,20 @@
+{"command": "cat", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "grep", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "head", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "cut", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "sed", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}

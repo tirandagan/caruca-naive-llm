@@ -1,0 +1,6 @@
+{"id": "oneliners/nfa-regex", "seconds": 2060.436, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 963879000, "stderr": ""}
+{"id": "oneliners/top-n", "seconds": 188.289, "rc": 0, "timed_out": false, "starts": 8, "out_bytes": 1252, "stderr": ""}
+{"id": "oneliners/spell", "seconds": 289.994, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 10809, "stderr": ""}
+{"id": "oneliners/bi-grams", "seconds": 235.617, "rc": 0, "timed_out": false, "starts": 13, "out_bytes": 968923, "stderr": ""}
+{"id": "oneliners/sort-sort", "seconds": 41.677, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 3081018000, "stderr": ""}
+{"id": "oneliners/comm", "seconds": 0.006, "rc": 1, "timed_out": false, "starts": 1, "out_bytes": 0, "stderr": "/usr/bin/comm: /mmfs1/home/tdagan/t025/shadow_r6-one-p1/oneliners/inputs/comm_full/file1: No such file or directory\n"}

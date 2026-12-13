@@ -1,0 +1,15 @@
+[
+[
+"cat",
+"/mmfs1/home/tdagan/t025/shadow_r6-one-inst/oneliners/inputs/1G.txt"
+],
+[
+"grep",
+"\\(.\\).*\\1\\(.\\).*\\2\\(.\\).*\\3\\(.\\).*\\4"
+],
+[
+"tr",
+"A-Z",
+"a-z"
+]
+]

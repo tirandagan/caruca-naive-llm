@@ -1,0 +1,2 @@
+{"id": "weather/temp-analytics", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "cut", "grep", "sort"], "started_under_bash": ["cat", "cut", "grep", "sort"]}
+{"id": "weather/tuft-weather", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "comm", "cut", "git", "grep", "head", "join", "mkdir", "python3", "rm", "sed", "seq", "sort", "tail", "tr"], "started_under_bash": ["awk", "cat", "comm", "cut", "git", "grep", "head", "join", "mkdir", "python3", "rm", "sed", "seq", "sort", "tail", "tr"]}

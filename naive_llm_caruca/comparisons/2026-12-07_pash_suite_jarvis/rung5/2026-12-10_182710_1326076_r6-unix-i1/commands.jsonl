@@ -1,0 +1,260 @@
+{"command": "cat", "group": "unixfun", "id": "unixfun/1", "script": "1", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/1", "script": "1", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/1", "script": "1", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/1", "script": "1", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/1", "script": "1", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/1", "script": "1", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/1", "script": "1", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/1", "script": "1", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "head", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/3", "script": "3", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/5", "script": "5", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_091448_naive-run-wc_wc_PROMPT_v1"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (wc/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/7", "script": "7", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_091448_naive-run-wc_wc_PROMPT_v1"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (wc/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/9", "script": "9", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "unixfun", "id": "unixfun/11", "script": "11", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/13", "script": "13", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_091448_naive-run-wc_wc_PROMPT_v1"}
+{"command": "wc", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (wc/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/15", "script": "15", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/17", "script": "17", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "awk", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "unixfun", "id": "unixfun/19", "script": "19", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "awk", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "unixfun", "id": "unixfun/21", "script": "21", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/24", "script": "24", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/26", "script": "26", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/29", "script": "29", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/31", "script": "31", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/33", "script": "33", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_100411_naive-run-cat_cat_PROMPT_v1"}
+{"command": "cat", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cat/pash_grammar/trace_1)"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "pash-own-copy", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "naive-sed2", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "unixfun", "id": "unixfun/35", "script": "35", "set": "caruca-pash-all", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}

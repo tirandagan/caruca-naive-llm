@@ -1,0 +1,8 @@
+{"id": "covid/1", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sed", "sort", "uniq"], "started_under_bash": ["awk", "cat", "cut", "sed", "sort", "uniq"]}
+{"id": "covid/2", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sed", "sort", "uniq"], "started_under_bash": ["awk", "cat", "cut", "sed", "sort", "uniq"]}
+{"id": "covid/3", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sed", "sort", "uniq"], "started_under_bash": ["awk", "cat", "cut", "sed", "sort", "uniq"]}
+{"id": "covid/4", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "sed", "sort", "uniq"], "started_under_bash": ["awk", "cat", "cut", "sed", "sort", "uniq"]}
+{"id": "covid/5", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "sed"], "started_under_bash": ["awk", "sed"]}
+{"id": "analytics/nginx", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "basename", "cat", "cut", "head", "mkdir", "mktemp", "rm", "sort", "tee", "uniq"], "started_under_bash": ["awk", "basename", "cat", "cut", "head", "mkdir", "mktemp", "rm", "sort", "tee", "uniq"]}
+{"id": "analytics/pcaps", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["basename", "cat", "egrep", "grep", "mkdir", "mktemp", "rm", "sort", "uniq"], "started_under_bash": ["basename", "cat", "egrep", "grep", "mkdir", "mktemp", "rm", "sort", "uniq"]}
+{"id": "analytics/ray-tracing", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "head"], "started_under_bash": ["cat", "grep", "head"]}

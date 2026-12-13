@@ -1,0 +1,6 @@
+oneliners/sort
+oneliners/wf
+oneliners/diff
+oneliners/set-diff
+oneliners/uniq-ips
+oneliners/opt-parallel

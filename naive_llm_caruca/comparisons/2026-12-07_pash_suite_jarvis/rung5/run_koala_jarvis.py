@@ -78,8 +78,8 @@ WIDTH = int(os.environ.get("WIDTH", "16"))  # jarvis
 TIMEOUT = int(os.environ.get("RUN_TIMEOUT", "1800"))  # jarvis: per-run limit; the NLP loops under the instrumented pass need more
 GEN = "annotation_generation/annotation_generators"
 DATA = "parser/command_flag_option_info/data"
-GROUPS = {"oneliners": "--small", "unixfun": "--small", "covid": "--small", "nlp": "--small",
-          "weather": "--small", "analytics": "--small"}  # jarvis: the groups that run on the bare cluster
+KOALA_SIZE = os.environ.get("KOALA_SIZE", "--small")  # jarvis: --small (rung 5) or --full (rung 6)
+GROUPS = {g: KOALA_SIZE for g in os.environ.get("KOALA_GROUPS", "oneliners unixfun covid nlp weather analytics").split()}  # jarvis: the groups that run on the bare cluster
 # Tiran, 2026-11-24: also analytics (without port-scan), file-mod, bio.sh at min, the two pkg scripts once
 # at min. Discovered by default only once the inputs worker has written orchestration/inputs_setup.md.
 EXTRA_GROUPS = {}  # jarvis: web-search, file-mod, bio need tools installed with sudo
@@ -588,6 +588,15 @@ def run_one(sname, inv, rdir, tag, shim=True):
     for name in OWN_DIRS:
         shutil.rmtree(gdir / name, ignore_errors=True)
         (gdir / name).mkdir(exist_ok=True)
+    # jarvis 2026-12-11: the group launcher (execute.sh) makes the folders a script writes into (weather's statistics_dir,
+    # analytics' ray_tracing_<size>) before calling it; the replay skips the launcher, so make them here, as it does:
+    # a "*_dir" variable, or an argument naming a folder (no extension) under the group's own output folders
+    # (compare resolved paths: the records say /mmfs1/home/..., the shadow is named through the /home link)
+    own = tuple(os.path.realpath(gdir / d) + "/" for d in OWN_DIRS)
+    made = [v for k, v in (inv.get("env") or {}).items() if k.endswith("_dir") and os.path.realpath(str(v)).startswith(own)]
+    made += [a for a in inv["argv"][1:] if os.path.realpath(a).startswith(own) and not Path(a).suffix]
+    for d in made:
+        Path(d).mkdir(parents=True, exist_ok=True)
     stdout_was = Path(inv["stdout_was"])
     if str(stdout_was).startswith(str(gdir)):  # the launcher's own output folder, e.g. outputs/small/
         stdout_was.parent.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,6 @@
+{"id": "oneliners/sort", "seconds": 26.754, "rc": 0, "timed_out": false, "starts": 2, "out_bytes": 3081018000, "stderr": ""}
+{"id": "oneliners/wf", "seconds": 188.172, "rc": 0, "timed_out": false, "starts": 7, "out_bytes": 165484, "stderr": ""}
+{"id": "oneliners/diff", "seconds": 30.983, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 0, "stderr": "/usr/bin/diff: memory exhausted\n"}
+{"id": "oneliners/set-diff", "seconds": 51.29, "rc": 0, "timed_out": false, "starts": 10, "out_bytes": 326364000, "stderr": ""}
+{"id": "oneliners/uniq-ips", "seconds": 19.965, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 709635910, "stderr": ""}
+{"id": "oneliners/opt-parallel", "seconds": 0.016, "rc": 127, "timed_out": false, "starts": 2, "out_bytes": 0, "stderr": "/mmfs1/home/tdagan/t025/shadow_r6-one-p2/oneliners/scripts/opt-parallel.sh: line 3: mawk: command not found\n/usr/bin/xargs: mawk: No such file or directory\n"}

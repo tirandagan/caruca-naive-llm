@@ -1214,3 +1214,116 @@ and the start-up cost stops dominating; B8 (`sort -u`) is still out of the copy;
 books or a way to amortize the per-iteration cost before any set can gain there. Next decision for Tiran: full size for the groups
 where it matters (oneliners, unixfun at Koala `--full`), with or without B8.
 
+### 2026-12-10 midday: full-size runs started; the report brief received
+
+Tiran: "do the full size runs and any outstanding work, then pause so I can tell you how to shape the report"; the brief followed
+as a `/goal` and is saved in `memory/feedback_jarvis_report_brief.md`. Outstanding work taken: (a) **rung 3 under the patched copy**
+(job 1325562, the paper's 14 Classics and COVID scripts, today's default flags, `jobs/rung3_fixed.sbatch`) to show how much of the
+paper's result B6 and B7 recover; (b) **rung 6 = the Koala suite at `--full` size** under the patched copy with the five sets, for
+the groups where input size is the limit: oneliners (1 GB and 3 GB texts), unixfun (36 files of 3 GB), covid (`in_full.csv`),
+analytics, weather (`temperatures.full`). NLP stays at small size: its cost is per loop iteration, so larger books would only
+lengthen runs that already exceed the caps. B8 stays out of the copy (no decision taken). The runner, prep and job scripts take
+`KOALA_SIZE`, `KOALA_GROUPS` and `RUNG5_PREP` from the environment; the full-size inputs are being fetched on the login node
+(`~/t025/prep/fetch_full.log`), then discovery at full size (`RUNG5_PREP=rung6_prep KOALA_SIZE=--full`, sets reused) and the jobs.
+
+**Rung 3 under the patched copy (job 1325562, b002, 1 h 12 m; `rung3/2026-12-10_114029_1325562_fixed/`, `vs_paper.md`).** The paper's
+14 Classics and COVID scripts at the paper's inputs, today's default flags, C locale, width 16. Three PaSh versions on the same
+scripts, node class and locale (speedup over bash, medians of three; every output equal to bash's):
+
+| script | unpatched `42a8b87` | patched (B6+B7) | 2022 `osdi22-ae` | paper |
+|---|---|---|---|---|
+| nfa-regex | 14.03x | 13.96x | 14.11x | 10.85x |
+| sort | 2.92x | 2.92x | 2.95x | 4.91x |
+| top-n | 4.96x | 4.94x | 5.00x | 4.46x |
+| wf | 5.47x | 5.46x | 5.46x | 6.43x |
+| spell | **ran as bash** 1.01x | **ran as bash** 0.98x | 7.85x | 5.13x |
+| diff | **ran as bash** 1.00x | 1.97x | 2.28x | 2.71x |
+| bi-grams | **ran as bash** 0.99x | **ran as bash** 0.99x | 3.76x | 6.39x |
+| set-diff | **ran as bash** 0.99x | 6.22x | 6.34x | 5.24x |
+| sort-sort | 2.21x | 2.13x | 2.19x | 2.89x |
+| shortest-scripts | **ran as bash** 0.99x | 8.15x | 8.55x | 1.62x |
+| COVID 1 | **ran as bash** 0.98x | 2.18x | 3.75x | 9.51x |
+| COVID 2 | **ran as bash** 0.98x | 2.11x | 3.55x | 8.47x |
+| COVID 3 | **ran as bash** 0.99x | 2.96x | 4.82x | 8.23x |
+| COVID 4 | **ran as bash** 0.99x | 4.55x | 4.42x | 3.90x |
+
+Against the paper's own numbers (geometric mean of ours ÷ paper): Classics 0.49 → **0.76** → 1.11, COVID 0.14 → **0.39** → 0.58
+(unpatched → patched → 2022). **B6 and B7 recover seven of the nine scripts** the unpatched PaSh ran as bash (diff, set-diff,
+shortest-scripts, COVID 1 to 4). The two left are spell (`iconv` has no annotation today, B9) and bi-grams (a sourced helper file is
+side-effectful today, B10, plus the `Arg` NameError). The remaining gap on COVID 1 to 3 is B8 (`sort -u` not parallelized; COVID 4 has
+no `sort -u` and matches 2022). Where all three split, they agree within 3%. Trap note: diff and set-diff show "compiled parts not all
+executed" because their compiled part runs in the background (`sort > fifo &`) and leaves no "(4) Will execute" line; split state,
+speedup and output confirm it ran.
+
+**Rung 6 (full size) started, 13:40 EST.** Koala `--full` inputs fetched on the login node so far: covid 8.5 GB (`in.csv` 5.46 GB),
+analytics 81 GB (nginx 3.6 GB, pcaps 37 GB, ray-tracing 6.8 GB; port-scan 35 GB unused), oneliners 13 GB (1 GB and 3 GB texts,
+chess data 8.5 GB); weather (over 100 GB, unpacking) and unixfun (36 files of 3 GB) still downloading. Discovery at full size for the
+three fetched groups (`RUNG5_PREP=rung6_prep KOALA_SIZE=--full`, set folders reused): 20 scripts. Jobs, timed and instrumented passes
+separate, per-run cap one hour (`RUN_TIMEOUT=3600`): oneliners plain in two slices 1325827, 1325828 and instrumented 1325829
+(c007-c009); covid + analytics plain 1325830 and instrumented 1325831 (pending). opt-parallel cannot run (no `mawk`).
+
+**Rung 6, all inputs fetched (14:01 EST) and all jobs submitted.** weather 147 GB (`temperatures.full.txt` 156.6 GB; both weather
+scripts read it), unixfun 60 GB (20 files of 3 GB shared by 34 scripts). Discovery appended weather and unixfun to `rung6_prep`
+(56 scripts in all). Jobs: unixfun plain in three slices 1326073 to 1326075, instrumented in two 1326076, 1326077; weather plain
+1326078, instrumented 1326079; all with the one-hour per-run cap. At 14:05 every matching node was taken (bigmem by another user's
+four jobs, compute-short full); SLURM's upper-bound estimates put covid+analytics at 11 December 11:25 and unixfun at 14:40. The
+three oneliners jobs (c007-c009) run on. The hyper-threaded compute-v2 nodes were not used, to keep the hardware match.
+
+**The report pipeline is built (14:10 EST), waiting for the full-size data.** `report/` in the run folder: `make_figures.py` (every
+number from the records into `numbers.json`, four vector charts with sketch-style rings and arrows in one annotation ink),
+`make_report.py` (writes `report.html` from `numbers.json`, dated the day it runs; includes the full-size panels automatically once
+`rung6/merged/results_all.jsonl` exists), `report.css` (the Caruca identity plus the brief's highlighter and annotation ink), and
+`build.ts` (puppeteer + pdf-lib running head and foot in Lexend Deca). A trial build on the small-size and paper-script data gives
+five pages: the one-minute version (four answers), what we did, the fix, accuracy, speed against PaSh's own files with the
+explanation, speed against bash, problems and fixes, appendix table. Chart text is set as outlines (`svg.fonttype: path`) because an
+SVG shown as an image cannot use the page's fonts. Final build when rung 6 is merged.
+
+
+**2026-12-12: three full-size scripts rerun, report rebuilt (53 usable scripts).** On Tiran's word (2026-12-11) weather/temp-analytics,
+analytics/ray-tracing and oneliners/comm were rerun at full size after the runner fix (`run_one()` makes the output folders Koala's
+`execute.sh` makes; paths compared with `realpath`, since `/home` and `/mmfs1/home` name the same place) and with `comm_full`
+regenerated inside the job (`jobs/rung6_redo.sbatch`, `REGEN_COMM=1`; output matches Koala's checksum). Jobs: 1330691 cancelled
+(textual path compare missed), 1330692 comm (5 min), 1330701 ray-tracing (17 min), 1330700 weather (TIMEOUT at 6 h: bash takes
+1,300 s per run, the naive LLM's files 1,440 to 2,170 s), 1330940 weather's third timed round alone on b001 (1 h 47; Tiran chose this
+over taking 2 rounds; `jobs/rung6_extra_round.sbatch`, a copy of the rung 5 script with `--first-repeat`/`--phase`, because bash
+reads a running job's script as it goes). `merge_slices.py` now adds phase `extra-round` rows and drops the owner's rows of the same
+set and repeat; the two copies of round 3 agree within 2%. Weather's `regions`/`occurrences` were lost in the kill (buffered), so two
+part-count checks of `count_report.py` fail; the report does not read them. Results, full size, 53 scripts: output same as bash
+53/53/44 (own/naive/Caruca), faster than bash 32/20/8, geometric mean vs bash 1.48/0.75/0.68, time vs PaSh's own 1/1.96/2.19.
+Weather 2.77x with PaSh's own files, 0.90x naive (it splits `cat`), 0.92x Caruca. Report dated 12 December, 6 pages.
+
+**2026-12-11: rung 6 done, report built.** All twelve rung 6 jobs COMPLETED with exit 0 (sacct, 11:52 EST; the VPN was down
+overnight, so the end times were not watched): one-p1 5 h 02, one-p2 0 h 49, one-inst 2 h 25, covana-p 16 h 46, covana-inst 5 h 17,
+unix-p1/p2/p3 0 h 45 / 1 h 00 / 1 h 01, unix-i1/i2 0 h 30 / 0 h 34, weather-p 1 h 58, weather-i 0 h 51. 1326073 (unix-p1) ran with
+NumCPUs 48 and 64 GB (left over from the H100 attempt; whole node, width 16). Pulled with files over 5 MB skipped (the two weather
+answers files pulled gzipped), merged into `rung6/merged/` (56 scripts, 15 timed + 4 instrumented rows each; `analytics/pcaps`
+excluded, every run over the hour), counted by `count_report.py` (12 of 15 checks, the same three failures as at small size).
+
+*Runs that did no work, found while checking the numbers.* weather/temp-analytics showed PaSh at 1.7 s against bash's 950 s: every
+run, bash included, exits 1 with "No such file or directory" on `outputs/statistics.full/*.txt`. Koala's `execute.sh` creates
+`statistics.$size` (and `ray_tracing_$size` for analytics) with `mkdir -p`; our replay runs each script in a fresh shadow folder and
+skips that, so the redirects fail; bash still streams the 157 GB through `sort` before failing, PaSh's compiled script fails at
+once. The same holds at small size, so **rung 5's "weather win" (2.2x) is an artefact**. Also broken: analytics/ray-tracing (same
+cause, both sizes), oneliners/comm at full size (`gen_comm.py` left `inputs/comm_full/` empty on the cluster), oneliners/diff at full
+size (`diff: memory exhausted` under bash and three of four sets). `report/make_figures.py` now drops any script whose bash runs show
+"No such file or directory" or "memory exhausted", besides the capped and missing-program ones, and records the reason. A rerun of the
+three setup-broken scripts with the folders created is possible (temp-analytics: about 16 min per bash or Caruca run at full size);
+not submitted.
+
+*Full-size results (50 usable scripts, report numbers).* Output same as bash: PaSh's own 50, naive 50, Caruca 41 (spell, Unix50 23,
+26, 28 to 33). Faster than bash: 31 / 20 / 8 of 50; geometric mean against bash 1.48x / 0.74x / 0.66x; best nfa-regex 15.7x (bash
+2,000 s, PaSh 128 s). Against PaSh's own files: naive 1.99x (42 of 50 slower by over 10%), Caruca 2.24x (38). Noise (PaSh's own run
+twice): median 0.4%, max 5.5%. By group (median speedup over bash, own / naive / Caruca): one-liners 6.22 / 3.40 / 1.00, COVID
+2.30 / 1.31 / 0.99, Unix50 1.30 / 0.46 / 0.84, weather (tuft-weather only, falls back) and nginx about 1. *Why slower than PaSh's
+own:* in all 42 slower scripts the naive files let PaSh split `cat` (PaSh's own split 0 of 59 `cat` uses). The compiled script then
+has a second stage of 16 `r_wrap bash -c ' cat '` copies, and `r_wrap` (`src/pash/runtime/r_wrap.c`) forks and execs its command for
+every round-robin block (1 MB): about 3,000 bash + cat starts on a 3 GB input, a floor of about 10 s on Unix50 where PaSh's own files
+take 3.5 s. The naive files win on 2: Unix50 14 (`awk` split, 2.4x) and COVID 5 (`sed`, 1.3x). Caruca: 19 of its 38 slower scripts
+lose the `sort` split PaSh's own files make (Caruca splits 0 of 44 `sort` uses), the other 19 split `cat`; its 3 faster scripts
+(Unix50 26, 30, 31) are wrong answers.
+
+*Report.* `report/report.pdf`, 6 pages, dated 11 December 2026: one-minute version (fix 7 of 9; accuracy 50 / 50 / 41 of 50; faster
+than bash 31 / 20 / 8 of 50; 2.0x slower than PaSh's own, with the `cat` cause), what we did, five figures (fix, accuracy both
+sizes, per-script speed against bash at full size, per-group against bash both sizes, against PaSh's own at full size), the cause
+callout, problems and fixes (now including the scripts that did no work), appendix tables for both sizes with every left-out script
+and its reason.

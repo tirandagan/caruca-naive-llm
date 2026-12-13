@@ -34,7 +34,39 @@ up on a later day than it was made, the bullet gives both dates.
 written into its document and a link to the section that holds the evidence. Never edit an old bullet
 to change its number: add a new bullet and mark the old one "corrected on <date>".
 
+## 2026-12-12
+
+- **Not yet committed · Naive LLM / PaSh · Rung 6 complete at Koala's full input sizes (53 usable scripts, 64 cores, the patched
+  PaSh) after rerunning the three scripts that did no work: PaSh beats bash on 32 of 53 scripts with its own files (geometric mean
+  1.48x, up to 15.7x on nfa-regex), 20 of 53 with the naive LLM's (0.75x), 8 of 53 with Caruca's (0.68x).** Output same as bash: 53,
+  53 and 44 of 53. Against PaSh's own files the naive LLM's are 1.96x slower for the typical script, Caruca's 2.19x. The reruns:
+  weather/temp-analytics 2.77x with PaSh's own files, 0.90x naive, 0.92x Caruca; ray-tracing and comm about 1x under every set.
+  Supersedes the 50-script figures of 2026-12-11. Report (dated 12 December): `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/report/report.pdf`;
+  records `rung6/merged/`; task 025 section 12, "2026-12-12".
+
+- **Not yet committed · Naive LLM / PaSh · Why the naive LLM's files are slower than PaSh's own: every one of the 44 scripts where
+  they are over 10% slower is one where they let PaSh split `cat`,** which PaSh's own files never do. Splitting `cat` gains nothing
+  and adds a stage of 16 copies in which PaSh's `r_wrap` starts `bash` and `cat` again for every 1 MB block (about 3,000 starts on a
+  3 GB input). Caruca's files lose the `sort` split on 20 of their 39 slower scripts and split `cat` on the other 19. The naive LLM's
+  files are faster on 2 scripts, where they let PaSh split `awk` (Unix50 14, 2.4x) and `sed` (COVID 5, 1.3x); Caruca's 3 faster
+  scripts are all wrong answers.
+
+## 2026-12-11
+
+- **Not yet committed · PaSh suite run (our harness) · Four Koala scripts never did their work, even under bash: weather/temp-analytics
+  and analytics/ray-tracing (our replay skipped the output folders Koala's launcher creates), oneliners/comm at full size (Koala's
+  generator left its input empty) and oneliners/diff at full size (`diff` runs out of memory).** PaSh's compiled script failed faster
+  than bash, which looked like a speedup. This corrects the weather win in the 2026-12-10 rung 5 bullet below. The first three were
+  fixed and rerun at full size (2026-12-12 above); at small size the two are left out. Task 025 section 12, "2026-12-11".
+
 ## 2026-12-10
+
+- **Not yet committed · PaSh · The two fixes (B6, B7) recover seven of the nine paper scripts that today's PaSh runs as bash:
+  on the paper's Classics and COVID groups, at the paper's inputs, the patched PaSh reaches 0.76 and 0.39 of the paper's per-script
+  speedups (unpatched 0.49 and 0.14; the 2022 branch 1.11 and 0.58 on the same node).** Recovered: diff, set-diff, shortest-scripts,
+  COVID 1 to 4. Still bash: spell (no `iconv` annotation today, B9) and bi-grams (sourced helper file side-effectful, B10). The rest of
+  the COVID gap is `sort -u` (B8). Where all three versions split they agree within 3%. Rung 3 under the patched copy, job 1325562;
+  task 025 section 12.
 
 - **Not yet committed · Naive LLM / PaSh · The three-way comparison has now run on a PaSh that splits what the paper split
   (today's PaSh with faults B6 and B7 fixed), on 64 cores in the C locale: all 79 runnable Koala scripts at small size.** PaSh's own
@@ -42,7 +74,7 @@ to change its number: add a new bullet and mark the old one "corrected on <date>
   Unix50 scripts). The naive LLM's files split the most (237 of 422 command uses against 148 for PaSh's own; 50 of 63 scripts with a
   parallel part against 47) and ran the slowest (1.30 times PaSh's own); Caruca's split the least (133 uses, 33 scripts) at 1.10.
   At this input size PaSh loses to bash under every set (geometric mean 0.24x / 0.18x / 0.22x) except on COVID (2.2x PaSh's own, 1.3x
-  naive, Caruca falls back) and weather (2.2x / 2.1x / 0.9x); the NLP loops are 3x to 100x slower than bash under every set, with 23
+  naive, Caruca falls back) and weather (2.2x / 2.1x / 0.9x; **corrected on 2026-12-11:** the weather "win" is an artefact, the script's output folder was missing so every run failed and PaSh failed faster, see 2026-12-11); the NLP loops are 3x to 100x slower than bash under every set, with 23
   of 66 PaSh runs over a 30-minute cap, the per-iteration cost of just-in-time compilation. Same ordering of the sets as the November
   VM run; the patched PaSh adds the COVID and weather splits that the unpatched one refused. Tables:
   `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung5/merged/three_sets_by_script.md` (every script) and

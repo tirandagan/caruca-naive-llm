@@ -1,0 +1,12 @@
+oneliners/nfa-regex
+oneliners/sort
+oneliners/top-n
+oneliners/wf
+oneliners/spell
+oneliners/diff
+oneliners/bi-grams
+oneliners/set-diff
+oneliners/sort-sort
+oneliners/uniq-ips
+oneliners/comm
+oneliners/opt-parallel

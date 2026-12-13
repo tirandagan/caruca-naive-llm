@@ -1,0 +1,3510 @@
+{
+ "full": {
+  "groups": {
+   "analytics": {
+    "caruca-pash-all": {
+     "faster": 0,
+     "median": 1.0058394041101248,
+     "n": 2
+    },
+    "naive-sed2": {
+     "faster": 0,
+     "median": 0.9320160318745814,
+     "n": 2
+    },
+    "pash-own": {
+     "faster": 0,
+     "median": 1.0102223225210138,
+     "n": 2
+    }
+   },
+   "covid": {
+    "caruca-pash-all": {
+     "faster": 0,
+     "median": 0.9926252795744424,
+     "n": 5
+    },
+    "naive-sed2": {
+     "faster": 5,
+     "median": 1.3055827220863896,
+     "n": 5
+    },
+    "pash-own": {
+     "faster": 4,
+     "median": 2.3043334709038383,
+     "n": 5
+    }
+   },
+   "oneliners": {
+    "caruca-pash-all": {
+     "faster": 3,
+     "median": 0.9967665229621184,
+     "n": 10
+    },
+    "naive-sed2": {
+     "faster": 8,
+     "median": 2.622136149382478,
+     "n": 10
+    },
+    "pash-own": {
+     "faster": 8,
+     "median": 5.389435779013165,
+     "n": 10
+    }
+   },
+   "unixfun": {
+    "caruca-pash-all": {
+     "faster": 5,
+     "median": 0.8376795632704798,
+     "n": 34
+    },
+    "naive-sed2": {
+     "faster": 7,
+     "median": 0.46095158446746254,
+     "n": 34
+    },
+    "pash-own": {
+     "faster": 19,
+     "median": 1.2966161219598162,
+     "n": 34
+    }
+   },
+   "weather": {
+    "caruca-pash-all": {
+     "faster": 0,
+     "median": 0.93113807434824,
+     "n": 2
+    },
+    "naive-sed2": {
+     "faster": 0,
+     "median": 0.9234424779602979,
+     "n": 2
+    },
+    "pash-own": {
+     "faster": 1,
+     "median": 1.8542327801190737,
+     "n": 2
+    }
+   }
+  },
+  "noise": {
+   "max": 0.054660681278056344,
+   "median": 0.004539800995024712,
+   "n": 53
+  },
+  "per_script": {
+   "analytics/nginx": {
+    "bash": 48.761,
+    "caruca-pash-all": 48.692,
+    "group": "analytics",
+    "naive-sed2": 49.453,
+    "pash-own": 49.231,
+    "pash-own-copy": 51.922,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "analytics/ray-tracing": {
+    "bash": 39.872,
+    "caruca-pash-all": 39.467,
+    "group": "analytics",
+    "naive-sed2": 45.411,
+    "pash-own": 38.711,
+    "pash-own-copy": 37.939,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "sed"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "sed"
+     ]
+    }
+   },
+   "covid/1": {
+    "bash": 27.917,
+    "caruca-pash-all": 28.204,
+    "group": "covid",
+    "naive-sed2": 22.775,
+    "pash-own": 12.115,
+    "pash-own-copy": 12.156,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "covid/2": {
+    "bash": 27.954,
+    "caruca-pash-all": 28.354,
+    "group": "covid",
+    "naive-sed2": 23.03,
+    "pash-own": 12.439,
+    "pash-own-copy": 12.363,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "covid/3": {
+    "bash": 40.639,
+    "caruca-pash-all": 40.891,
+    "group": "covid",
+    "naive-sed2": 23.88,
+    "pash-own": 12.926,
+    "pash-own-copy": 13.022,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "covid/4": {
+    "bash": 32.842,
+    "caruca-pash-all": 33.086,
+    "group": "covid",
+    "naive-sed2": 22.492,
+    "pash-own": 6.67,
+    "pash-own-copy": 6.652,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "covid/5": {
+    "bash": 32.039,
+    "caruca-pash-all": 32.193,
+    "group": "covid",
+    "naive-sed2": 24.54,
+    "pash-own": 32.194,
+    "pash-own-copy": 32.343,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "sed"
+     ],
+     "pash-own": []
+    }
+   },
+   "oneliners/bi-grams": {
+    "bash": 236.234,
+    "caruca-pash-all": 236.56,
+    "group": "oneliners",
+    "naive-sed2": 238.098,
+    "pash-own": 239.589,
+    "pash-own-copy": 238.246,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "oneliners/comm": {
+    "bash": 5.771,
+    "caruca-pash-all": 6.146,
+    "group": "oneliners",
+    "naive-sed2": 6.142,
+    "pash-own": 6.107,
+    "pash-own-copy": 6.153,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "oneliners/nfa-regex": {
+    "bash": 2000.117,
+    "caruca-pash-all": 127.764,
+    "group": "oneliners",
+    "naive-sed2": 127.802,
+    "pash-own": 127.736,
+    "pash-own-copy": 127.719,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/set-diff": {
+    "bash": 51.268,
+    "caruca-pash-all": 34.972,
+    "group": "oneliners",
+    "naive-sed2": 14.617,
+    "pash-own": 8.249,
+    "pash-own-copy": 8.265,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/sort": {
+    "bash": 26.672,
+    "caruca-pash-all": 27.764,
+    "group": "oneliners",
+    "naive-sed2": 15.517,
+    "pash-own": 9.065,
+    "pash-own-copy": 9.166,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort"
+     ],
+     "pash-own": [
+      "sort"
+     ]
+    }
+   },
+   "oneliners/sort-sort": {
+    "bash": 41.798,
+    "caruca-pash-all": 41.923,
+    "group": "oneliners",
+    "naive-sed2": 22.696,
+    "pash-own": 16.771,
+    "pash-own-copy": 16.579,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/spell": {
+    "bash": 294.131,
+    "caruca-pash-all": 166.381,
+    "group": "oneliners",
+    "naive-sed2": 239.431,
+    "pash-own": 32.375,
+    "pash-own-copy": 32.303,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "col",
+      "sed",
+      "tr",
+      "uniq"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sed",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "col",
+      "sed",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/top-n": {
+    "bash": 188.481,
+    "caruca-pash-all": 189.189,
+    "group": "oneliners",
+    "naive-sed2": 36.073,
+    "pash-own": 25.69,
+    "pash-own-copy": 25.659,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/uniq-ips": {
+    "bash": 19.953,
+    "caruca-pash-all": 20.263,
+    "group": "oneliners",
+    "naive-sed2": 5.864,
+    "pash-own": 4.372,
+    "pash-own-copy": 4.449,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "uniq"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort"
+     ],
+     "pash-own": [
+      "sort"
+     ]
+    }
+   },
+   "oneliners/wf": {
+    "bash": 188.421,
+    "caruca-pash-all": 189.08,
+    "group": "oneliners",
+    "naive-sed2": 35.833,
+    "pash-own": 25.884,
+    "pash-own-copy": 25.629,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/1": {
+    "bash": 9.275,
+    "caruca-pash-all": 9.907,
+    "group": "unixfun",
+    "naive-sed2": 9.921,
+    "pash-own": 3.616,
+    "pash-own-copy": 3.63,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut"
+     ],
+     "pash-own": [
+      "cut"
+     ]
+    }
+   },
+   "unixfun/10": {
+    "bash": 11.076,
+    "caruca-pash-all": 11.37,
+    "group": "unixfun",
+    "naive-sed2": 15.601,
+    "pash-own": 11.143,
+    "pash-own-copy": 11.196,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/11": {
+    "bash": 13.147,
+    "caruca-pash-all": 13.437,
+    "group": "unixfun",
+    "naive-sed2": 16.06,
+    "pash-own": 11.582,
+    "pash-own-copy": 11.866,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/12": {
+    "bash": 55.102,
+    "caruca-pash-all": 55.374,
+    "group": "unixfun",
+    "naive-sed2": 21.511,
+    "pash-own": 12.335,
+    "pash-own-copy": 12.327,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/13": {
+    "bash": 5.345,
+    "caruca-pash-all": 10.354,
+    "group": "unixfun",
+    "naive-sed2": 10.385,
+    "pash-own": 3.956,
+    "pash-own-copy": 3.944,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/14": {
+    "bash": 143.641,
+    "caruca-pash-all": 143.859,
+    "group": "unixfun",
+    "naive-sed2": 25.845,
+    "pash-own": 62.795,
+    "pash-own-copy": 62.803,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/15": {
+    "bash": 8.028,
+    "caruca-pash-all": 10.172,
+    "group": "unixfun",
+    "naive-sed2": 10.209,
+    "pash-own": 3.75,
+    "pash-own-copy": 3.724,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/16": {
+    "bash": 38.692,
+    "caruca-pash-all": 39.137,
+    "group": "unixfun",
+    "naive-sed2": 14.17,
+    "pash-own": 7.751,
+    "pash-own-copy": 7.722,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/17": {
+    "bash": 37.195,
+    "caruca-pash-all": 37.599,
+    "group": "unixfun",
+    "naive-sed2": 14.109,
+    "pash-own": 7.641,
+    "pash-own-copy": 7.565,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/18": {
+    "bash": 2.52,
+    "caruca-pash-all": 10.172,
+    "group": "unixfun",
+    "naive-sed2": 12.783,
+    "pash-own": 3.689,
+    "pash-own-copy": 3.697,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/19": {
+    "bash": 3.551,
+    "caruca-pash-all": 9.796,
+    "group": "unixfun",
+    "naive-sed2": 9.93,
+    "pash-own": 3.706,
+    "pash-own-copy": 3.709,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/2": {
+    "bash": 59.736,
+    "caruca-pash-all": 54.518,
+    "group": "unixfun",
+    "naive-sed2": 18.723,
+    "pash-own": 12.231,
+    "pash-own-copy": 12.171,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/20": {
+    "bash": 0.005,
+    "caruca-pash-all": 0.584,
+    "group": "unixfun",
+    "naive-sed2": 0.62,
+    "pash-own": 0.598,
+    "pash-own-copy": 0.596,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/21": {
+    "bash": 214.468,
+    "caruca-pash-all": 214.94,
+    "group": "unixfun",
+    "naive-sed2": 73.943,
+    "pash-own": 64.855,
+    "pash-own-copy": 63.626,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/23": {
+    "bash": 9.657,
+    "caruca-pash-all": 11.089,
+    "group": "unixfun",
+    "naive-sed2": 36.783,
+    "pash-own": 4.713,
+    "pash-own-copy": 4.706,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/24": {
+    "bash": 7.323,
+    "caruca-pash-all": 10.009,
+    "group": "unixfun",
+    "naive-sed2": 16.104,
+    "pash-own": 3.494,
+    "pash-own-copy": 3.514,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "pash-own": [
+      "cut"
+     ]
+    }
+   },
+   "unixfun/25": {
+    "bash": 7.417,
+    "caruca-pash-all": 10.066,
+    "group": "unixfun",
+    "naive-sed2": 17.635,
+    "pash-own": 3.546,
+    "pash-own-copy": 3.543,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "pash-own": [
+      "cut"
+     ]
+    }
+   },
+   "unixfun/26": {
+    "bash": 11.851,
+    "caruca-pash-all": 10.847,
+    "group": "unixfun",
+    "naive-sed2": 32.438,
+    "pash-own": 12.807,
+    "pash-own-copy": 12.664,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/28": {
+    "bash": 10.312,
+    "caruca-pash-all": 11.443,
+    "group": "unixfun",
+    "naive-sed2": 40.638,
+    "pash-own": 11.538,
+    "pash-own-copy": 11.511,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/29": {
+    "bash": 8.083,
+    "caruca-pash-all": 10.88,
+    "group": "unixfun",
+    "naive-sed2": 17.302,
+    "pash-own": 9.702,
+    "pash-own-copy": 9.72,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "tr"
+     ],
+     "pash-own": [
+      "tr"
+     ]
+    }
+   },
+   "unixfun/3": {
+    "bash": 0.004,
+    "caruca-pash-all": 0.606,
+    "group": "unixfun",
+    "naive-sed2": 0.642,
+    "pash-own": 0.48,
+    "pash-own-copy": 0.477,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut"
+     ],
+     "pash-own": [
+      "cut"
+     ]
+    }
+   },
+   "unixfun/30": {
+    "bash": 15.167,
+    "caruca-pash-all": 11.456,
+    "group": "unixfun",
+    "naive-sed2": 39.143,
+    "pash-own": 16.08,
+    "pash-own-copy": 16.007,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/31": {
+    "bash": 15.107,
+    "caruca-pash-all": 11.618,
+    "group": "unixfun",
+    "naive-sed2": 39.084,
+    "pash-own": 16.089,
+    "pash-own-copy": 15.939,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/32": {
+    "bash": 4.126,
+    "caruca-pash-all": 10.359,
+    "group": "unixfun",
+    "naive-sed2": 10.529,
+    "pash-own": 6.235,
+    "pash-own-copy": 6.259,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "sed"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/33": {
+    "bash": 4.301,
+    "caruca-pash-all": 10.364,
+    "group": "unixfun",
+    "naive-sed2": 10.514,
+    "pash-own": 6.234,
+    "pash-own-copy": 6.264,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "sed"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/34": {
+    "bash": 0.005,
+    "caruca-pash-all": 0.86,
+    "group": "unixfun",
+    "naive-sed2": 1.131,
+    "pash-own": 0.304,
+    "pash-own-copy": 0.304,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "pash-own": []
+    }
+   },
+   "unixfun/35": {
+    "bash": 1.3,
+    "caruca-pash-all": 9.932,
+    "group": "unixfun",
+    "naive-sed2": 9.957,
+    "pash-own": 3.552,
+    "pash-own-copy": 3.56,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/36": {
+    "bash": 11.468,
+    "caruca-pash-all": 11.76,
+    "group": "unixfun",
+    "naive-sed2": 11.22,
+    "pash-own": 11.738,
+    "pash-own-copy": 11.767,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": []
+    }
+   },
+   "unixfun/4": {
+    "bash": 58.054,
+    "caruca-pash-all": 58.448,
+    "group": "unixfun",
+    "naive-sed2": 17.97,
+    "pash-own": 11.44,
+    "pash-own-copy": 11.401,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/5": {
+    "bash": 7.798,
+    "caruca-pash-all": 10.046,
+    "group": "unixfun",
+    "naive-sed2": 10.087,
+    "pash-own": 3.616,
+    "pash-own-copy": 3.62,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/6": {
+    "bash": 8.374,
+    "caruca-pash-all": 10.409,
+    "group": "unixfun",
+    "naive-sed2": 19.768,
+    "pash-own": 3.994,
+    "pash-own-copy": 4.001,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/7": {
+    "bash": 12.144,
+    "caruca-pash-all": 10.585,
+    "group": "unixfun",
+    "naive-sed2": 13.286,
+    "pash-own": 4.072,
+    "pash-own-copy": 4.018,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/8": {
+    "bash": 6.661,
+    "caruca-pash-all": 10.762,
+    "group": "unixfun",
+    "naive-sed2": 13.247,
+    "pash-own": 4.331,
+    "pash-own-copy": 4.56,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/9": {
+    "bash": 5.32,
+    "caruca-pash-all": 10.803,
+    "group": "unixfun",
+    "naive-sed2": 13.654,
+    "pash-own": 4.283,
+    "pash-own-copy": 4.4,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "weather/temp-analytics": {
+    "bash": 1302.762,
+    "caruca-pash-all": 1419.844,
+    "group": "weather",
+    "naive-sed2": 1439.695,
+    "pash-own": 471.028,
+    "pash-own-copy": 476.134,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "sort"
+     ]
+    }
+   },
+   "weather/tuft-weather": {
+    "bash": 15.591,
+    "caruca-pash-all": 16.503,
+    "group": "weather",
+    "naive-sed2": 16.551,
+    "pash-own": 16.539,
+    "pash-own-copy": 16.509,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   }
+  },
+  "scripts": 56,
+  "sets": {
+   "caruca-pash-all": {
+    "faster_than_bash": 8,
+    "faster_than_own": 3,
+    "finished": 53,
+    "over_cap": 0,
+    "right": 44,
+    "slower_than_own": 39,
+    "split": 33,
+    "vs_bash_geomean": 0.67535142416219,
+    "vs_bash_n": 53,
+    "vs_own_geomean": 2.1857542433607025,
+    "vs_own_n": 53,
+    "wrong": 9,
+    "wrong_ids": [
+     "oneliners/spell",
+     "unixfun/23",
+     "unixfun/26",
+     "unixfun/28",
+     "unixfun/29",
+     "unixfun/30",
+     "unixfun/31",
+     "unixfun/32",
+     "unixfun/33"
+    ]
+   },
+   "naive-sed2": {
+    "faster_than_bash": 20,
+    "faster_than_own": 2,
+    "finished": 53,
+    "over_cap": 0,
+    "right": 53,
+    "slower_than_own": 44,
+    "split": 49,
+    "vs_bash_geomean": 0.7525337004669398,
+    "vs_bash_n": 53,
+    "vs_own_geomean": 1.9615762592509307,
+    "vs_own_n": 53,
+    "wrong": 0,
+    "wrong_ids": []
+   },
+   "pash-own": {
+    "faster_than_bash": 32,
+    "faster_than_own": 0,
+    "finished": 53,
+    "over_cap": 0,
+    "right": 53,
+    "slower_than_own": 0,
+    "split": 46,
+    "vs_bash_geomean": 1.4761522411222001,
+    "vs_bash_n": 53,
+    "vs_own_geomean": 1.0,
+    "vs_own_n": 53,
+    "wrong": 0,
+    "wrong_ids": []
+   },
+   "pash-own-copy": {
+    "finished": 53,
+    "over_cap": 0,
+    "right": 53,
+    "split": 46,
+    "wrong": 0,
+    "wrong_ids": []
+   }
+  },
+  "unusable": [
+   "analytics/pcaps",
+   "oneliners/diff",
+   "oneliners/opt-parallel"
+  ],
+  "unusable_why": {
+   "analytics/pcaps": "bash itself ran over the 60-minute cap",
+   "oneliners/diff": "diff ran out of memory under bash",
+   "oneliners/opt-parallel": "a program it needs is not installed on the cluster"
+  }
+ },
+ "paper_bash_scripts": {
+  "2022": 0,
+  "patched": 2,
+  "unpatched": 9
+ },
+ "paper_rows": [
+  {
+   "2022": {
+    "right": true,
+    "speedup": 14.113532190959736,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-nfa-regex",
+   "paper": 10.8546,
+   "patched": {
+    "right": true,
+    "speedup": 13.962735519888348,
+    "split": true
+   },
+   "script": "nfa-regex",
+   "unpatched": {
+    "right": true,
+    "speedup": 14.025348364960436,
+    "split": true
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 2.948107644473035,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-sort",
+   "paper": 4.91199,
+   "patched": {
+    "right": true,
+    "speedup": 2.917497638291173,
+    "split": true
+   },
+   "script": "sort",
+   "unpatched": {
+    "right": true,
+    "speedup": 2.9226548485807746,
+    "split": true
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 5.0033872788859615,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-top-n",
+   "paper": 4.45548,
+   "patched": {
+    "right": true,
+    "speedup": 4.938114678047875,
+    "split": true
+   },
+   "script": "top-n",
+   "unpatched": {
+    "right": true,
+    "speedup": 4.960946966166465,
+    "split": true
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 5.462644664191909,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-wf",
+   "paper": 6.42605,
+   "patched": {
+    "right": true,
+    "speedup": 5.464094085350637,
+    "split": true
+   },
+   "script": "wf",
+   "unpatched": {
+    "right": true,
+    "speedup": 5.467013943042516,
+    "split": true
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 7.846441947565544,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-spell",
+   "paper": 5.13479,
+   "patched": {
+    "right": true,
+    "speedup": 0.980852141727236,
+    "split": false
+   },
+   "script": "spell",
+   "unpatched": {
+    "right": true,
+    "speedup": 1.008438329611057,
+    "split": false
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 2.276685193102465,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-diff",
+   "paper": 2.71399,
+   "patched": {
+    "right": true,
+    "speedup": 1.9650787856664838,
+    "split": true
+   },
+   "script": "diff",
+   "unpatched": {
+    "right": true,
+    "speedup": 0.9969279921356599,
+    "split": false
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 3.758490758185244,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-bi-grams",
+   "paper": 6.39491,
+   "patched": {
+    "right": true,
+    "speedup": 0.9946206915101065,
+    "split": false
+   },
+   "script": "bi-grams",
+   "unpatched": {
+    "right": true,
+    "speedup": 0.9939282726610357,
+    "split": false
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 6.33591978035096,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-set-diff",
+   "paper": 5.23918,
+   "patched": {
+    "right": true,
+    "speedup": 6.224228919901489,
+    "split": true
+   },
+   "script": "set-diff",
+   "unpatched": {
+    "right": true,
+    "speedup": 0.9915743456573318,
+    "split": false
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 2.185986604842864,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-sort-sort",
+   "paper": 2.88591,
+   "patched": {
+    "right": true,
+    "speedup": 2.1310899045705676,
+    "split": true
+   },
+   "script": "sort-sort",
+   "unpatched": {
+    "right": true,
+    "speedup": 2.2050926727871127,
+    "split": true
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 8.551830613145126,
+    "split": true
+   },
+   "group": "Classics",
+   "id": "osdi/oneliners-shortest-scripts",
+   "paper": 1.61538,
+   "patched": {
+    "right": true,
+    "speedup": 8.14522134877948,
+    "split": true
+   },
+   "script": "shortest-scripts",
+   "unpatched": {
+    "right": true,
+    "speedup": 0.9924192651741043,
+    "split": false
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 3.7496932515337424,
+    "split": true
+   },
+   "group": "COVID-mts",
+   "id": "osdi/analytics-mts-1",
+   "paper": 9.50934,
+   "patched": {
+    "right": true,
+    "speedup": 2.182903533906399,
+    "split": true
+   },
+   "script": "1",
+   "unpatched": {
+    "right": true,
+    "speedup": 0.9812191457394291,
+    "split": false
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 3.554911059551431,
+    "split": true
+   },
+   "group": "COVID-mts",
+   "id": "osdi/analytics-mts-2",
+   "paper": 8.47257,
+   "patched": {
+    "right": true,
+    "speedup": 2.1131857999077917,
+    "split": true
+   },
+   "script": "2",
+   "unpatched": {
+    "right": true,
+    "speedup": 0.9839021249195106,
+    "split": false
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 4.82120281741015,
+    "split": true
+   },
+   "group": "COVID-mts",
+   "id": "osdi/analytics-mts-3",
+   "paper": 8.22579,
+   "patched": {
+    "right": true,
+    "speedup": 2.9571286141575275,
+    "split": true
+   },
+   "script": "3",
+   "unpatched": {
+    "right": true,
+    "speedup": 0.9888502000296341,
+    "split": false
+   }
+  },
+  {
+   "2022": {
+    "right": true,
+    "speedup": 4.420977011494253,
+    "split": true
+   },
+   "group": "COVID-mts",
+   "id": "osdi/analytics-mts-4",
+   "paper": 3.90195,
+   "patched": {
+    "right": true,
+    "speedup": 4.551578055496717,
+    "split": true
+   },
+   "script": "4",
+   "unpatched": {
+    "right": true,
+    "speedup": 0.9861863240018358,
+    "split": false
+   }
+  }
+ ],
+ "paper_share": {
+  "COVID-mts": {
+   "2022": 0.5757292838723824,
+   "patched": 0.39363607635170145,
+   "unpatched": 0.13813242416843632
+  },
+  "Classics": {
+   "2022": 1.1053137053295947,
+   "patched": 0.7648557780406501,
+   "unpatched": 0.485358386220951
+  }
+ },
+ "slow_causes": {
+  "caruca-pash-all": {
+   "cat_added": 26,
+   "cat_not_sort_lost": 19,
+   "either": 39,
+   "faster": {
+    "unixfun/26": {
+     "extra": [
+      "cat",
+      "sed"
+     ],
+     "x": 1.1806951230755047
+    },
+    "unixfun/30": {
+     "extra": [
+      "cat",
+      "sed"
+     ],
+     "x": 1.403631284916201
+    },
+    "unixfun/31": {
+     "extra": [
+      "cat",
+      "sed"
+     ],
+     "x": 1.3848338784644516
+    }
+   },
+   "slow": 39,
+   "sort_lost": 20,
+   "sort_lost_not_cat": 13
+  },
+  "naive-sed2": {
+   "cat_added": 44,
+   "cat_not_sort_lost": 44,
+   "either": 44,
+   "faster": {
+    "covid/5": {
+     "extra": [
+      "sed"
+     ],
+     "x": 1.3118989405052977
+    },
+    "unixfun/14": {
+     "extra": [
+      "awk",
+      "cat"
+     ],
+     "x": 2.4296769201006
+    }
+   },
+   "slow": 44,
+   "sort_lost": 0,
+   "sort_lost_not_cat": 0
+  }
+ },
+ "small": {
+  "groups": {
+   "analytics": {
+    "caruca-pash-all": {
+     "faster": 0,
+     "median": 0.8407183084117623,
+     "n": 2
+    },
+    "naive-sed2": {
+     "faster": 0,
+     "median": 0.8336831602385352,
+     "n": 2
+    },
+    "pash-own": {
+     "faster": 0,
+     "median": 0.8364763420874666,
+     "n": 2
+    }
+   },
+   "covid": {
+    "caruca-pash-all": {
+     "faster": 0,
+     "median": 0.9845883080435714,
+     "n": 5
+    },
+    "naive-sed2": {
+     "faster": 5,
+     "median": 1.2940110027506877,
+     "n": 5
+    },
+    "pash-own": {
+     "faster": 4,
+     "median": 2.192892186191217,
+     "n": 5
+    }
+   },
+   "nlp": {
+    "caruca-pash-all": {
+     "faster": 0,
+     "median": 0.1093729111052652,
+     "n": 19
+    },
+    "naive-sed2": {
+     "faster": 0,
+     "median": 0.28335116835612967,
+     "n": 11
+    },
+    "pash-own": {
+     "faster": 0,
+     "median": 0.283860379535638,
+     "n": 13
+    }
+   },
+   "oneliners": {
+    "caruca-pash-all": {
+     "faster": 2,
+     "median": 0.501628664495114,
+     "n": 11
+    },
+    "naive-sed2": {
+     "faster": 1,
+     "median": 0.32142857142857145,
+     "n": 11
+    },
+    "pash-own": {
+     "faster": 4,
+     "median": 0.34013605442176875,
+     "n": 11
+    }
+   },
+   "unixfun": {
+    "caruca-pash-all": {
+     "faster": 0,
+     "median": 0.12261177586254984,
+     "n": 34
+    },
+    "naive-sed2": {
+     "faster": 2,
+     "median": 0.08530715682245552,
+     "n": 34
+    },
+    "pash-own": {
+     "faster": 1,
+     "median": 0.14218994522691708,
+     "n": 34
+    }
+   },
+   "weather": {
+    "caruca-pash-all": {
+     "faster": 0,
+     "median": 0.9239117327866876,
+     "n": 1
+    },
+    "naive-sed2": {
+     "faster": 0,
+     "median": 0.9202498198414604,
+     "n": 1
+    },
+    "pash-own": {
+     "faster": 0,
+     "median": 0.9320034059116895,
+     "n": 1
+    }
+   }
+  },
+  "noise": {
+   "max": 0.013307984790874583,
+   "median": 0.0023528915243149484,
+   "n": 63
+  },
+  "per_script": {
+   "analytics/nginx": {
+    "bash": 2.198,
+    "caruca-pash-all": 3.041,
+    "group": "analytics",
+    "naive-sed2": 3.079,
+    "pash-own": 3.048,
+    "pash-own-copy": 3.029,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "analytics/pcaps": {
+    "bash": 119.808,
+    "caruca-pash-all": 124.976,
+    "group": "analytics",
+    "naive-sed2": 125.651,
+    "pash-own": 125.872,
+    "pash-own-copy": 125.653,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "covid/1": {
+    "bash": 18.326,
+    "caruca-pash-all": 18.621,
+    "group": "covid",
+    "naive-sed2": 15.648,
+    "pash-own": 8.357,
+    "pash-own-copy": 8.344,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "covid/2": {
+    "bash": 18.367,
+    "caruca-pash-all": 18.651,
+    "group": "covid",
+    "naive-sed2": 15.938,
+    "pash-own": 8.567,
+    "pash-own-copy": 8.602,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "covid/3": {
+    "bash": 26.719,
+    "caruca-pash-all": 27.035,
+    "group": "covid",
+    "naive-sed2": 16.487,
+    "pash-own": 8.994,
+    "pash-own-copy": 9.026,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "covid/4": {
+    "bash": 21.507,
+    "caruca-pash-all": 22.127,
+    "group": "covid",
+    "naive-sed2": 15.44,
+    "pash-own": 4.668,
+    "pash-own-copy": 4.637,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "covid/5": {
+    "bash": 20.699,
+    "caruca-pash-all": 21.023,
+    "group": "covid",
+    "naive-sed2": 15.996,
+    "pash-own": 21.044,
+    "pash-own-copy": 21.015,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "sed"
+     ],
+     "pash-own": []
+    }
+   },
+   "nlp/bigrams": {
+    "bash": 86.635,
+    "caruca-pash-all": 270.047,
+    "group": "nlp",
+    "naive-sed2": 270.053,
+    "pash-own": 270.193,
+    "pash-own-copy": 270.704,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "nlp/bigrams_appear_twice": {
+    "bash": 111.154,
+    "caruca-pash-all": 295.359,
+    "group": "nlp",
+    "naive-sed2": 295.841,
+    "pash-own": 297.546,
+    "pash-own-copy": 295.753,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "nlp/compare_exodus_genesis": {
+    "bash": 159.171,
+    "caruca-pash-all": 344.276,
+    "group": "nlp",
+    "naive-sed2": 345.008,
+    "pash-own": 344.455,
+    "pash-own-copy": 344.321,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "nlp/count_consonant_seq": {
+    "bash": 75.765,
+    "caruca-pash-all": 851.104,
+    "group": "nlp",
+    "naive-sed2": 1570.966,
+    "pash-own": 1560.033,
+    "pash-own-copy": 1558.508,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/count_morphs": {
+    "bash": 20.656,
+    "caruca-pash-all": 1046.807,
+    "group": "nlp",
+    "naive-sed2": 1547.118,
+    "pash-own": 1556.504,
+    "pash-own-copy": 1555.132,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "sed"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "nlp/count_trigrams": {
+    "bash": 96.7,
+    "caruca-pash-all": 281.595,
+    "group": "nlp",
+    "naive-sed2": 281.385,
+    "pash-own": 284.331,
+    "pash-own-copy": 285.0,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "nlp/count_vowel_seq": {
+    "bash": 16.259,
+    "group": "nlp",
+    "naive-sed2": 1547.835,
+    "pash-own-copy": 1545.155,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/count_words": {
+    "bash": 57.167,
+    "group": "nlp",
+    "pash-own": 1573.523,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/find_anagrams": {
+    "bash": 82.275,
+    "caruca-pash-all": 264.031,
+    "group": "nlp",
+    "naive-sed2": 264.078,
+    "pash-own": 263.932,
+    "pash-own-copy": 264.297,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "nlp/letter_words": {
+    "bash": 67.873,
+    "caruca-pash-all": 1408.508,
+    "group": "nlp",
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "nlp/merge_upper": {
+    "bash": 57.026,
+    "caruca-pash-all": 1380.413,
+    "group": "nlp",
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/sort": {
+    "bash": 252.408,
+    "caruca-pash-all": 309.736,
+    "group": "nlp",
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/sort_words_by_folding": {
+    "bash": 62.378,
+    "caruca-pash-all": 246.77,
+    "group": "nlp",
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/sort_words_by_num_of_syllables": {
+    "bash": 72.817,
+    "caruca-pash-all": 257.032,
+    "group": "nlp",
+    "naive-sed2": 256.985,
+    "pash-own": 256.524,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "nlp/sort_words_by_rhyming": {
+    "bash": 121.922,
+    "caruca-pash-all": 1297.825,
+    "group": "nlp",
+    "pash-own": 303.008,
+    "pash-own-copy": 302.939,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "rev",
+      "sort",
+      "tr"
+     ],
+     "pash-own": []
+    }
+   },
+   "nlp/syllable_words_1": {
+    "bash": 32.582,
+    "caruca-pash-all": 217.305,
+    "group": "nlp",
+    "pash-own": 1796.631,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/syllable_words_2": {
+    "bash": 20.957,
+    "caruca-pash-all": 205.884,
+    "group": "nlp",
+    "pash-own": 1789.497,
+    "pash-own-copy": 1798.941,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/trigram_rec": {
+    "bash": 34.96,
+    "caruca-pash-all": 400.038,
+    "group": "nlp",
+    "naive-sed2": 400.083,
+    "pash-own": 400.327,
+    "pash-own-copy": 399.447,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "nlp/uppercase_by_token": {
+    "bash": 17.121,
+    "caruca-pash-all": 1189.831,
+    "group": "nlp",
+    "naive-sed2": 1709.841,
+    "pash-own-copy": 947.95,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "nlp/verses_2om_3om_2instances": {
+    "bash": 15.667,
+    "group": "nlp",
+    "pash-own-copy": 1173.996,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep"
+     ],
+     "pash-own": [
+      "grep"
+     ]
+    }
+   },
+   "nlp/vowel_sequencies_gr_1K": {
+    "bash": 152.169,
+    "caruca-pash-all": 1391.286,
+    "group": "nlp",
+    "pash-own-copy": 1747.079,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "nlp/words_no_vowels": {
+    "bash": 19.533,
+    "caruca-pash-all": 231.716,
+    "group": "nlp",
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/bi-grams": {
+    "bash": 2.001,
+    "caruca-pash-all": 2.378,
+    "group": "oneliners",
+    "naive-sed2": 2.424,
+    "pash-own": 2.388,
+    "pash-own-copy": 2.381,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "oneliners/comm": {
+    "bash": 0.062,
+    "caruca-pash-all": 0.362,
+    "group": "oneliners",
+    "naive-sed2": 0.396,
+    "pash-own": 0.363,
+    "pash-own-copy": 0.361,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   },
+   "oneliners/diff": {
+    "bash": 0.432,
+    "caruca-pash-all": 1.021,
+    "group": "oneliners",
+    "naive-sed2": 1.579,
+    "pash-own": 1.505,
+    "pash-own-copy": 1.51,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/nfa-regex": {
+    "bash": 20.022,
+    "caruca-pash-all": 1.84,
+    "group": "oneliners",
+    "naive-sed2": 1.876,
+    "pash-own": 1.819,
+    "pash-own-copy": 1.818,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/set-diff": {
+    "bash": 0.45,
+    "caruca-pash-all": 1.125,
+    "group": "oneliners",
+    "naive-sed2": 1.4,
+    "pash-own": 1.323,
+    "pash-own-copy": 1.323,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/sort": {
+    "bash": 0.211,
+    "caruca-pash-all": 0.652,
+    "group": "oneliners",
+    "naive-sed2": 0.812,
+    "pash-own": 0.646,
+    "pash-own-copy": 0.644,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort"
+     ],
+     "pash-own": [
+      "sort"
+     ]
+    }
+   },
+   "oneliners/sort-sort": {
+    "bash": 0.308,
+    "caruca-pash-all": 0.614,
+    "group": "oneliners",
+    "naive-sed2": 1.17,
+    "pash-own": 1.088,
+    "pash-own-copy": 1.09,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/spell": {
+    "bash": 2.635,
+    "caruca-pash-all": 2.494,
+    "group": "oneliners",
+    "naive-sed2": 3.413,
+    "pash-own": 1.408,
+    "pash-own-copy": 1.403,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "col",
+      "sed",
+      "tr",
+      "uniq"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sed",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "col",
+      "sed",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/top-n": {
+    "bash": 1.574,
+    "caruca-pash-all": 1.875,
+    "group": "oneliners",
+    "naive-sed2": 1.704,
+    "pash-own": 1.307,
+    "pash-own-copy": 1.301,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "oneliners/uniq-ips": {
+    "bash": 0.134,
+    "caruca-pash-all": 0.746,
+    "group": "oneliners",
+    "naive-sed2": 0.735,
+    "pash-own": 0.596,
+    "pash-own-copy": 0.599,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "uniq"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort"
+     ],
+     "pash-own": [
+      "sort"
+     ]
+    }
+   },
+   "oneliners/wf": {
+    "bash": 1.572,
+    "caruca-pash-all": 1.877,
+    "group": "oneliners",
+    "naive-sed2": 1.7,
+    "pash-own": 1.297,
+    "pash-own-copy": 1.305,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/1": {
+    "bash": 0.094,
+    "caruca-pash-all": 0.58,
+    "group": "unixfun",
+    "naive-sed2": 0.615,
+    "pash-own": 0.526,
+    "pash-own-copy": 0.533,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut"
+     ],
+     "pash-own": [
+      "cut"
+     ]
+    }
+   },
+   "unixfun/10": {
+    "bash": 0.098,
+    "caruca-pash-all": 0.406,
+    "group": "unixfun",
+    "naive-sed2": 1.712,
+    "pash-own": 1.363,
+    "pash-own-copy": 1.361,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/11": {
+    "bash": 0.11,
+    "caruca-pash-all": 0.417,
+    "group": "unixfun",
+    "naive-sed2": 1.717,
+    "pash-own": 1.363,
+    "pash-own-copy": 1.356,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/12": {
+    "bash": 0.476,
+    "caruca-pash-all": 0.777,
+    "group": "unixfun",
+    "naive-sed2": 1.452,
+    "pash-own": 1.106,
+    "pash-own-copy": 1.112,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/13": {
+    "bash": 0.054,
+    "caruca-pash-all": 0.683,
+    "group": "unixfun",
+    "naive-sed2": 0.713,
+    "pash-own": 0.628,
+    "pash-own-copy": 0.627,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/14": {
+    "bash": 1.311,
+    "caruca-pash-all": 1.619,
+    "group": "unixfun",
+    "naive-sed2": 1.181,
+    "pash-own": 1.384,
+    "pash-own-copy": 1.384,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/15": {
+    "bash": 0.084,
+    "caruca-pash-all": 0.632,
+    "group": "unixfun",
+    "naive-sed2": 0.667,
+    "pash-own": 0.574,
+    "pash-own-copy": 0.575,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/16": {
+    "bash": 0.334,
+    "caruca-pash-all": 0.635,
+    "group": "unixfun",
+    "naive-sed2": 1.105,
+    "pash-own": 1.026,
+    "pash-own-copy": 1.026,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/17": {
+    "bash": 0.313,
+    "caruca-pash-all": 0.619,
+    "group": "unixfun",
+    "naive-sed2": 1.21,
+    "pash-own": 1.132,
+    "pash-own-copy": 1.131,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sed",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sed",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/18": {
+    "bash": 0.029,
+    "caruca-pash-all": 0.632,
+    "group": "unixfun",
+    "naive-sed2": 0.943,
+    "pash-own": 0.571,
+    "pash-own-copy": 0.573,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/19": {
+    "bash": 0.039,
+    "caruca-pash-all": 0.753,
+    "group": "unixfun",
+    "naive-sed2": 0.712,
+    "pash-own": 0.701,
+    "pash-own-copy": 0.697,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "awk",
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/2": {
+    "bash": 0.527,
+    "caruca-pash-all": 0.957,
+    "group": "unixfun",
+    "naive-sed2": 0.907,
+    "pash-own": 0.819,
+    "pash-own-copy": 0.821,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/20": {
+    "bash": 0.005,
+    "caruca-pash-all": 0.588,
+    "group": "unixfun",
+    "naive-sed2": 0.622,
+    "pash-own": 0.603,
+    "pash-own-copy": 0.6,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/21": {
+    "bash": 1.826,
+    "caruca-pash-all": 2.271,
+    "group": "unixfun",
+    "naive-sed2": 1.613,
+    "pash-own": 1.323,
+    "pash-own-copy": 1.324,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat"
+     ],
+     "naive-sed2": [
+      "cat",
+      "sort",
+      "tr"
+     ],
+     "pash-own": [
+      "sort",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/23": {
+    "bash": 0.1,
+    "caruca-pash-all": 0.826,
+    "group": "unixfun",
+    "naive-sed2": 1.889,
+    "pash-own": 0.919,
+    "pash-own-copy": 0.93,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/24": {
+    "bash": 0.077,
+    "caruca-pash-all": 0.627,
+    "group": "unixfun",
+    "naive-sed2": 0.833,
+    "pash-own": 0.523,
+    "pash-own-copy": 0.522,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "pash-own": [
+      "cut"
+     ]
+    }
+   },
+   "unixfun/25": {
+    "bash": 0.077,
+    "caruca-pash-all": 0.629,
+    "group": "unixfun",
+    "naive-sed2": 0.852,
+    "pash-own": 0.522,
+    "pash-own-copy": 0.519,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "pash-own": [
+      "cut"
+     ]
+    }
+   },
+   "unixfun/26": {
+    "bash": 0.121,
+    "caruca-pash-all": 0.783,
+    "group": "unixfun",
+    "naive-sed2": 1.508,
+    "pash-own": 0.852,
+    "pash-own-copy": 0.85,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/28": {
+    "bash": 0.108,
+    "caruca-pash-all": 1.116,
+    "group": "unixfun",
+    "naive-sed2": 1.889,
+    "pash-own": 1.169,
+    "pash-own-copy": 1.167,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/29": {
+    "bash": 0.084,
+    "caruca-pash-all": 0.808,
+    "group": "unixfun",
+    "naive-sed2": 0.85,
+    "pash-own": 0.587,
+    "pash-own-copy": 0.586,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "tr"
+     ],
+     "pash-own": [
+      "tr"
+     ]
+    }
+   },
+   "unixfun/3": {
+    "bash": 0.004,
+    "caruca-pash-all": 0.608,
+    "group": "unixfun",
+    "naive-sed2": 0.642,
+    "pash-own": 0.48,
+    "pash-own-copy": 0.479,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut"
+     ],
+     "pash-own": [
+      "cut"
+     ]
+    }
+   },
+   "unixfun/30": {
+    "bash": 0.155,
+    "caruca-pash-all": 1.222,
+    "group": "unixfun",
+    "naive-sed2": 1.451,
+    "pash-own": 0.897,
+    "pash-own-copy": 0.9,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/31": {
+    "bash": 0.156,
+    "caruca-pash-all": 1.333,
+    "group": "unixfun",
+    "naive-sed2": 1.455,
+    "pash-own": 0.904,
+    "pash-own-copy": 0.901,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "sed",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/32": {
+    "bash": 0.044,
+    "caruca-pash-all": 0.68,
+    "group": "unixfun",
+    "naive-sed2": 0.79,
+    "pash-own": 0.601,
+    "pash-own-copy": 0.601,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "sed"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/33": {
+    "bash": 0.045,
+    "caruca-pash-all": 0.677,
+    "group": "unixfun",
+    "naive-sed2": 0.784,
+    "pash-own": 0.598,
+    "pash-own-copy": 0.598,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "sed"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/34": {
+    "bash": 0.005,
+    "caruca-pash-all": 0.857,
+    "group": "unixfun",
+    "naive-sed2": 1.138,
+    "pash-own": 0.303,
+    "pash-own-copy": 0.304,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "pash-own": []
+    }
+   },
+   "unixfun/35": {
+    "bash": 0.018,
+    "caruca-pash-all": 0.626,
+    "group": "unixfun",
+    "naive-sed2": 0.659,
+    "pash-own": 0.566,
+    "pash-own-copy": 0.568,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep"
+     ],
+     "pash-own": [
+      "cut",
+      "grep"
+     ]
+    }
+   },
+   "unixfun/36": {
+    "bash": 0.116,
+    "caruca-pash-all": 0.422,
+    "group": "unixfun",
+    "naive-sed2": 1.117,
+    "pash-own": 0.415,
+    "pash-own-copy": 0.416,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": []
+    }
+   },
+   "unixfun/4": {
+    "bash": 0.512,
+    "caruca-pash-all": 0.816,
+    "group": "unixfun",
+    "naive-sed2": 1.142,
+    "pash-own": 1.065,
+    "pash-own-copy": 1.065,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "sort"
+     ],
+     "pash-own": [
+      "cut",
+      "sort"
+     ]
+    }
+   },
+   "unixfun/5": {
+    "bash": 0.082,
+    "caruca-pash-all": 0.627,
+    "group": "unixfun",
+    "naive-sed2": 0.663,
+    "pash-own": 0.576,
+    "pash-own-copy": 0.575,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/6": {
+    "bash": 0.088,
+    "caruca-pash-all": 0.728,
+    "group": "unixfun",
+    "naive-sed2": 1.105,
+    "pash-own": 0.763,
+    "pash-own-copy": 0.762,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/7": {
+    "bash": 0.125,
+    "caruca-pash-all": 0.641,
+    "group": "unixfun",
+    "naive-sed2": 0.957,
+    "pash-own": 0.577,
+    "pash-own-copy": 0.577,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/8": {
+    "bash": 0.055,
+    "caruca-pash-all": 0.684,
+    "group": "unixfun",
+    "naive-sed2": 0.998,
+    "pash-own": 0.631,
+    "pash-own-copy": 0.629,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "unixfun/9": {
+    "bash": 0.055,
+    "caruca-pash-all": 0.781,
+    "group": "unixfun",
+    "naive-sed2": 1.155,
+    "pash-own": 0.8,
+    "pash-own-copy": 0.795,
+    "split_commands": {
+     "caruca-pash-all": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "naive-sed2": [
+      "cat",
+      "cut",
+      "grep",
+      "tr"
+     ],
+     "pash-own": [
+      "cut",
+      "grep",
+      "tr"
+     ]
+    }
+   },
+   "weather/tuft-weather": {
+    "bash": 7.662,
+    "caruca-pash-all": 8.293,
+    "group": "weather",
+    "naive-sed2": 8.326,
+    "pash-own": 8.221,
+    "pash-own-copy": 8.247,
+    "split_commands": {
+     "caruca-pash-all": [],
+     "naive-sed2": [],
+     "pash-own": []
+    }
+   }
+  },
+  "scripts": 79,
+  "sets": {
+   "caruca-pash-all": {
+    "faster_than_bash": 2,
+    "faster_than_own": 14,
+    "finished": 72,
+    "over_cap": 3,
+    "right": 62,
+    "slower_than_own": 26,
+    "split": 39,
+    "vs_bash_geomean": 0.20029631488764615,
+    "vs_bash_n": 72,
+    "vs_own_geomean": 1.0152191853668104,
+    "vs_own_n": 65,
+    "wrong": 10,
+    "wrong_ids": [
+     "oneliners/diff",
+     "oneliners/spell",
+     "unixfun/23",
+     "unixfun/26",
+     "unixfun/28",
+     "unixfun/29",
+     "unixfun/30",
+     "unixfun/31",
+     "unixfun/32",
+     "unixfun/33"
+    ]
+   },
+   "naive-sed2": {
+    "faster_than_bash": 8,
+    "faster_than_own": 2,
+    "finished": 64,
+    "over_cap": 11,
+    "right": 64,
+    "slower_than_own": 37,
+    "split": 52,
+    "vs_bash_geomean": 0.1682355103640907,
+    "vs_bash_n": 64,
+    "vs_own_geomean": 1.2989479860704525,
+    "vs_own_n": 62,
+    "wrong": 0,
+    "wrong_ids": []
+   },
+   "pash-own": {
+    "faster_than_bash": 9,
+    "faster_than_own": 0,
+    "finished": 66,
+    "over_cap": 9,
+    "right": 66,
+    "slower_than_own": 0,
+    "split": 50,
+    "vs_bash_geomean": 0.21522932113022505,
+    "vs_bash_n": 66,
+    "vs_own_geomean": 1.0,
+    "vs_own_n": 66,
+    "wrong": 0,
+    "wrong_ids": []
+   },
+   "pash-own-copy": {
+    "finished": 67,
+    "over_cap": 8,
+    "right": 67,
+    "split": 52,
+    "wrong": 0,
+    "wrong_ids": []
+   }
+  },
+  "unusable": [
+   "analytics/ray-tracing",
+   "nlp/uppercase_by_type",
+   "oneliners/opt-parallel",
+   "weather/temp-analytics"
+  ],
+  "unusable_why": {
+   "analytics/ray-tracing": "a folder or input file of its own was missing, so bash never did the work",
+   "nlp/uppercase_by_type": "bash itself ran over the 30-minute cap",
+   "oneliners/opt-parallel": "a program it needs is not installed on the cluster",
+   "weather/temp-analytics": "a folder or input file of its own was missing, so bash never did the work"
+  }
+ }
+}

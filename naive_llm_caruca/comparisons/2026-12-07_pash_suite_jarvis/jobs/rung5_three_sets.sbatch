@@ -31,10 +31,10 @@ if [ -n "${RUNG5_RESUME_DIR:-}" ] && [ -d "$RUNG5_RESUME_DIR" ]; then RES="$RUNG
 mkdir -p "$RES"
 export PY="$HOME/.local/python3.12/bin/python3" WIDTH=${WIDTH:-16} REPS=${REPS:-3}
 export T025_ROOT="$HOME/t025" RUNG5_OUT="$(cd "$RES" && pwd)" PASH_SRC="$HOME/pash-fixed" PASH_LABEL=42a8b87-fixed   # absolute whether RES is relative or a resume folder
-export RUNG5_SHADOW="$HOME/t025/shadow_${RUNG5_NAME:-all}"   # one shadow copy per job: slices of the same group must not share output folders
-PREP="$HOME/t025/rung5_prep"
+export RUNG5_SHADOW="$HOME/t025/shadow_${RUNG5_NAME:-all}"; export KOALA_GROUPS="${KOALA_GROUPS:-oneliners unixfun covid nlp weather analytics}"   # one shadow copy per job: slices of the same group must not share output folders
+PREP="$HOME/t025/${RUNG5_PREP:-rung5_prep}"; export KOALA_SIZE="${KOALA_SIZE:---small}"   # rung 6: RUNG5_PREP=rung6_prep KOALA_SIZE=--full
 echo "=== modes=${RUNG5_MODES:-instrumented plain} bash=$(bash -c 'echo ${BASH_VERSINFO[0]}.${BASH_VERSINFO[1]}.${BASH_VERSINFO[2]}')"
-echo "=== job === host=$(hostname) date=$(date -Is) job=$SLURM_JOB_ID partition=$SLURM_JOB_PARTITION cpus=$SLURM_CPUS_PER_TASK mem_mb=$SLURM_MEM_PER_NODE time_limit=$(squeue -h -j "$SLURM_JOB_ID" -o %l 2>/dev/null) width=$WIDTH reps=$REPS results=$RES pash=$PASH_LABEL groups=${RUNG5_GROUPS:-all} slice=${RUNG5_SLICE:-1/1}"
+echo "=== job === host=$(hostname) date=$(date -Is) job=$SLURM_JOB_ID partition=$SLURM_JOB_PARTITION cpus=$SLURM_CPUS_PER_TASK mem_mb=$SLURM_MEM_PER_NODE time_limit=$(squeue -h -j "$SLURM_JOB_ID" -o %l 2>/dev/null) width=$WIDTH reps=$REPS results=$RES pash=$PASH_LABEL size=$KOALA_SIZE prep=$PREP groups=${RUNG5_GROUPS:-all} slice=${RUNG5_SLICE:-1/1}"
 { echo "locale: LC_ALL=$LC_ALL LANG=$LANG"; echo "nproc=$(nproc)"; grep Cpus_allowed_list /proc/self/status; lscpu | grep -E 'Model name|Thread\(s\) per core|Socket'; free -g | head -2; df -hT /tmp /dev/shm "$HOME" | tail -3; uptime; squeue -w "$SLURMD_NODENAME" -o "%i %u %C %T"; "$PY" --version; cat "$HOME/pash-fixed/.git/HEAD"; echo "pash-fixed = 42a8b87 + rung2c/pash_fixed.diff"; "$PASH_SRC/python_pkgs/bin/python3" -c "import pash, pash_annotations; print(pash.__file__, pash_annotations.__file__)"; ls "$HOME/t025/sets"; } > "$RES/node.txt" 2>&1; cat "$RES/node.txt"
 [ -f "$RES/invocations.jsonl" ] || cp "$PREP/invocations.jsonl" "$PREP/manifest.json" "$PREP/sets.json" "$RES/" || { echo "prep files missing: run rung5/prep_rung5.sh on the login node"; exit 3; }
 IDS=$("$PY" -I - "$RES/invocations.jsonl" "${RUNG5_GROUPS:-}" "${RUNG5_SLICE:-1/1}" "${RUNG5_IDS:-}" <<'PYEOF'

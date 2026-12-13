@@ -1,0 +1,97 @@
+/* ATTRIBUTION-NOTICE:START -- required by LICENSE-TEMPLATES.md, do not remove
+   caruca-naive-llm stylesheet. Created by Tiran Dagan. Copyright (c) 2026 Tiran Dagan.
+   Licensed under the PolyForm Noncommercial License 1.0.0
+   https://polyformproject.org/licenses/noncommercial/1.0.0
+   Noncommercial use only. Commercial use is prohibited.
+   ATTRIBUTION-NOTICE:END
+   Task 025 report: the Caruca document identity (DESIGN.md) with the brief's additions: a highlighter for key phrases and
+   one annotation ink (--pen) for the sketch marks and their notes. Colour tokens arrive from scripts/md-to-pdf/tokens.ts. */
+
+:root {
+  --ink: #0B1F33; --blue: #2563EB; --g7: #374151; --g6: #475569; --g5: #616B73;
+  --rule: #E5E7EB; --rule-strong: #D0D7DE; --tint: #F1F5F9;
+  --src-pash: #4a4a4a; --src-naive: #2563EB; --src-caruca: #e8622b;
+  --pen: #C8102E; --win: #2F7A4A; --hl: #FFF0A8;
+}
+@page { size: Letter; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: "Lexend Deca", -apple-system, "Segoe UI", sans-serif; font-size: 10pt; line-height: 1.5; color: var(--ink);
+       letter-spacing: 0.005em; font-variant-numeric: tabular-nums; margin: 0; }
+::selection { background: #EFF6FF; }
+p { margin: 0 0 7pt; max-width: 72ch; }
+strong { font-weight: 600; }
+code { font-family: "JetBrains Mono", Consolas, monospace; font-size: 8.4pt; }
+
+/* title block */
+.title { margin: 0 0 14pt; }
+.title h1 { font-size: 21pt; line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; margin: 0 0 6pt; max-width: 30ch; text-wrap: balance; }
+.title .line { font-size: 8.6pt; color: var(--g6); }
+.title .line b { color: var(--ink); font-weight: 600; }
+
+h2 { font-size: 13.5pt; line-height: 1.2; letter-spacing: -0.01em; font-weight: 600; color: var(--blue); margin: 20pt 0 6pt; break-after: avoid; }
+h3 { font-size: 10.5pt; font-weight: 600; margin: 12pt 0 4pt; break-after: avoid; }
+
+/* highlighter: a marker swipe behind a key phrase (brief: highlights) */
+mark { background: linear-gradient(transparent 38%, var(--hl) 38%, var(--hl) 96%, transparent 96%); color: inherit; padding: 0 1.5pt; border-radius: 2pt; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* source keys: the source's colour as a small square before its name */
+.src { white-space: nowrap; }
+.src::before { content: ""; display: inline-block; width: 7pt; height: 7pt; border-radius: 1.5pt; margin-right: 4pt; vertical-align: -0.5pt; }
+.src.pash::before { background: var(--src-pash); }
+.src.naive::before { background: var(--src-naive); }
+.src.caruca::before { background: var(--src-caruca); }
+
+/* the one-minute summary: four answers, each a large figure over its basis line, then one sentence */
+.answers { display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); margin: 4pt 0 10pt; }
+.answer { display: grid; grid-template-columns: 2.25in 1fr; gap: 14pt; padding: 9pt 0; border-top: 1px solid var(--rule); break-inside: avoid; }
+.answer:first-child { border-top: 0; }
+.answer .q { font-size: 8.4pt; color: var(--g6); font-weight: 600; margin-bottom: 2pt; }
+.answer .fig { font-size: 20pt; white-space: nowrap; font-weight: 700; letter-spacing: -0.02em; line-height: 1.05; }
+.answer .basis { font-size: 8pt; color: var(--g6); line-height: 1.3; margin-top: 2pt; }
+.answer .say { font-size: 10pt; line-height: 1.45; align-self: center; }
+.answer .say p { margin: 0 0 3pt; }
+.fig .pash { color: var(--src-pash); } .fig .naive { color: var(--src-naive); } .fig .caruca { color: var(--src-caruca); }
+.fig .sep { color: var(--rule-strong); font-weight: 400; }
+.answer .fig.tri { font-size: 15.5pt; letter-spacing: -0.01em; padding-top: 3pt; }
+
+/* what we did: compact two-column facts */
+.facts { display: grid; grid-template-columns: 1.15in 1fr; column-gap: 12pt; row-gap: 5pt; margin: 2pt 0 6pt; font-size: 9.4pt; }
+.facts dt { font-weight: 600; color: var(--g7); }
+.facts dd { margin: 0; }
+
+/* figures */
+figure { margin: 6pt 0 10pt; break-inside: avoid; }
+.block { break-inside: avoid; }
+figure img { width: 100%; display: block; }
+figcaption { font-size: 8.4pt; color: var(--g6); line-height: 1.4; margin-top: 3pt; max-width: 80ch; }
+figcaption b { color: var(--ink); font-weight: 600; }
+.read { font-size: 8.6pt; color: var(--g7); margin: 0 0 4pt; }
+.read::before { content: "How to read it: "; font-weight: 600; color: var(--ink); }
+
+/* callout: a full hairline frame in the annotation ink, a pen glyph, never a side bar (craft floor) */
+.callout { border: 1px solid color-mix(in srgb, var(--pen) 45%, white); border-radius: 6px; padding: 7pt 10pt 6pt 30pt; margin: 6pt 0 12pt;
+           position: relative; break-inside: avoid; font-size: 9.4pt; }
+.callout svg { position: absolute; left: 9pt; top: 8pt; width: 14pt; height: 14pt; }
+.callout p { margin: 0 0 4pt; }
+.callout .lead { color: var(--pen); font-weight: 600; }
+
+/* issues list */
+ul.issues { margin: 2pt 0 8pt; padding-left: 14pt; font-size: 9.4pt; }
+ul.issues li { margin: 0 0 3.5pt; }
+ul.issues li::marker { color: #0E7490; }
+ul.issues b { font-weight: 600; }
+
+/* tables (appendix): source columns capped with their colour, PaSh's own tinted as the reference */
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 4pt 0 8pt; break-inside: avoid; }
+th, td { padding: 3pt 6pt; text-align: right; border-bottom: 1px solid var(--rule); }
+th:first-child, td:first-child { text-align: left; }
+thead th { font-weight: 600; color: var(--g7); border-bottom: 1px solid var(--rule-strong); vertical-align: bottom; }
+thead th.pash { border-top: 3px solid var(--src-pash); background: var(--tint); }
+thead th.naive { border-top: 3px solid var(--src-naive); }
+thead th.caruca { border-top: 3px solid var(--src-caruca); }
+td.ref { background: var(--tint); }
+td.win { color: var(--win); font-weight: 600; }
+td.bad { color: var(--pen); font-weight: 600; }
+tbody tr:last-child td { border-bottom: 1px solid var(--rule-strong); }
+.note { font-size: 8.2pt; color: var(--g6); }
+.page-break { break-before: page; }

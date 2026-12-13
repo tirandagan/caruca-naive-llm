@@ -1,0 +1,6 @@
+{"id": "oneliners/nfa-regex", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "tr"], "started_under_bash": ["cat", "grep", "tr"]}
+{"id": "oneliners/top-n", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "sed", "sort", "tr", "uniq"], "started_under_bash": ["cat", "grep", "sed", "sort", "tr", "uniq"]}
+{"id": "oneliners/spell", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "col", "comm", "sed", "sort", "tr", "uniq"], "started_under_bash": ["cat", "col", "comm", "sed", "sort", "tr", "uniq"]}
+{"id": "oneliners/bi-grams", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "grep", "mkfifo", "mktemp", "paste", "rm", "sed", "sort", "tail", "tee", "tr", "uniq"], "started_under_bash": ["cat", "grep", "mkfifo", "mktemp", "paste", "rm", "sed", "sort", "tail", "tee", "tr", "uniq"]}
+{"id": "oneliners/sort-sort", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["cat", "sort", "tr"], "started_under_bash": ["cat", "sort", "tr"]}
+{"id": "oneliners/comm", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["comm"], "started_under_bash": ["comm"]}

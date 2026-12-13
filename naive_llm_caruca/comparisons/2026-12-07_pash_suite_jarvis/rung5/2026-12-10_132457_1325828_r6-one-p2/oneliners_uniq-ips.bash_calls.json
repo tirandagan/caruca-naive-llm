@@ -1,0 +1,12 @@
+[
+[
+"cat",
+"/mmfs1/home/tdagan/t025/shadow_r6-one-p2/oneliners/inputs/logs-popcount-org_full.txt"
+],
+[
+"sort"
+],
+[
+"uniq"
+]
+]

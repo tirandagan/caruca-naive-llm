@@ -1,0 +1,12 @@
+{"id": "oneliners/nfa-regex", "seconds": 2053.811, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 963879000, "stderr": ""}
+{"id": "oneliners/sort", "seconds": 26.636, "rc": 0, "timed_out": false, "starts": 2, "out_bytes": 3081018000, "stderr": ""}
+{"id": "oneliners/top-n", "seconds": 188.298, "rc": 0, "timed_out": false, "starts": 8, "out_bytes": 1252, "stderr": ""}
+{"id": "oneliners/wf", "seconds": 188.434, "rc": 0, "timed_out": false, "starts": 7, "out_bytes": 165484, "stderr": ""}
+{"id": "oneliners/spell", "seconds": 293.386, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 10809, "stderr": ""}
+{"id": "oneliners/diff", "seconds": 31.19, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 0, "stderr": "/usr/bin/diff: memory exhausted\n"}
+{"id": "oneliners/bi-grams", "seconds": 237.063, "rc": 0, "timed_out": false, "starts": 13, "out_bytes": 968923, "stderr": ""}
+{"id": "oneliners/set-diff", "seconds": 51.255, "rc": 0, "timed_out": false, "starts": 10, "out_bytes": 326364000, "stderr": ""}
+{"id": "oneliners/sort-sort", "seconds": 41.344, "rc": 0, "timed_out": false, "starts": 4, "out_bytes": 3081018000, "stderr": ""}
+{"id": "oneliners/uniq-ips", "seconds": 19.847, "rc": 0, "timed_out": false, "starts": 3, "out_bytes": 709635910, "stderr": ""}
+{"id": "oneliners/comm", "seconds": 0.005, "rc": 1, "timed_out": false, "starts": 1, "out_bytes": 0, "stderr": "/usr/bin/comm: /mmfs1/home/tdagan/t025/shadow_r6-one-inst/oneliners/inputs/comm_full/file1: No such file or directory\n"}
+{"id": "oneliners/opt-parallel", "seconds": 0.012, "rc": 127, "timed_out": false, "starts": 2, "out_bytes": 0, "stderr": "/mmfs1/home/tdagan/t025/shadow_r6-one-inst/oneliners/scripts/opt-parallel.sh: line 3: mawk: command not found\n/usr/bin/xargs: mawk: No such file or directory\n"}

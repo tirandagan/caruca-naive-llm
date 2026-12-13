@@ -1,0 +1,7 @@
+{
+ "web-search": "needs pandoc and Koala's Node.js install (sudo apt)",
+ "file-mod": "needs ffmpeg and ImageMagick built with sudo",
+ "bio": "needs samtools built with sudo",
+ "web-index (paper)": "needs pandoc",
+ "pkg": "excluded by Tiran (needs makedeb, root)"
+}

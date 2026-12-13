@@ -1,0 +1,1 @@
+{"id": "weather/temp-analytics", "listed_by_inventory": [], "listed_not_started": [], "started_not_listed": ["awk", "cat", "cut", "grep", "head", "sort"], "started_under_bash": ["awk", "cat", "cut", "grep", "head", "sort"]}
