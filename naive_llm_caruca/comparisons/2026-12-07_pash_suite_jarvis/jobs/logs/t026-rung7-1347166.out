@@ -1,0 +1,163 @@
+=== modes=plain bash=5.1.8
+=== job === host=c022 date=2026-12-15T11:01:09-05:00 job=1347166 partition=compute-short cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=3 sets="bash pash-own naive-sed2-nocat caruca-pash-all-nocat" results=rung7/2026-12-15_110109_1347166_r7-cwa-p pash=42a8b87-fixed size=--full prep=/home/tdagan/t025/rung7_prep groups=all slice=1/1
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:             251          25         217           0          10         225
+/dev/sda3      xfs     20G  176M   20G   1% /tmp
+tmpfs          tmpfs  201G  184M  201G   1% /dev/shm
+mmfs1          gpfs   1.2P  558T  606T  48% /mmfs1
+ 11:01:09 up 189 days, 22:27,  0 users,  load average: 0.08, 0.02, 0.10
+JOBID USER CPUS STATE
+1347166 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+caruca-pash-all-nocat
+naive-sed2
+naive-sed2-nocat
+pash-own
+pash-own-copy
+=== scripts in this job (9) === covid/1 covid/2 covid/3 covid/4 covid/5 analytics/nginx analytics/ray-tracing weather/temp-analytics weather/tuft-weather
+=== answers === 2026-12-15T11:01:09-05:00
+answers covid/1: 8 distinct command lines
+answers covid/2: 9 distinct command lines
+answers covid/3: 9 distinct command lines
+answers covid/4: 8 distinct command lines
+answers covid/5: 2 distinct command lines
+answers analytics/nginx: 103 distinct command lines
+answers analytics/ray-tracing: 8 distinct command lines
+answers weather/temp-analytics: 7 distinct command lines
+answers weather/tuft-weather: 5684 distinct command lines
+=== batch === 2026-12-15T11:28:19-05:00 answers_rc=0
+covid/1 bash                 plain        r1 reference           28.203s same=True koala=None split=None
+covid/1 pash-own             plain        r1 split               13.679s same=True koala=None split=['cut', 'sed', 'sort']
+covid/1 naive-sed2-nocat     plain        r1 split               11.740s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+covid/1 caruca-pash-all-nocat plain        r1 fell back to bash   28.155s same=True koala=None split=[]
+covid/1 bash                 plain        r2 reference           27.767s same=True koala=None split=None
+covid/1 naive-sed2-nocat     plain        r2 split               11.878s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+covid/1 caruca-pash-all-nocat plain        r2 fell back to bash   28.132s same=True koala=None split=[]
+covid/1 pash-own             plain        r2 split               12.145s same=True koala=None split=['cut', 'sed', 'sort']
+covid/1 bash                 plain        r3 reference           27.771s same=True koala=None split=None
+covid/1 caruca-pash-all-nocat plain        r3 fell back to bash   28.147s same=True koala=None split=[]
+covid/1 pash-own             plain        r3 split               12.150s same=True koala=None split=['cut', 'sed', 'sort']
+covid/1 naive-sed2-nocat     plain        r3 split               11.960s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+{'start': '2026-12-15 11:28:19 -0500', 'end': '2026-12-15 11:32:22 -0500'}
+covid/2 bash                 plain        r1 reference           27.868s same=True koala=None split=None
+covid/2 pash-own             plain        r1 split               12.414s same=True koala=None split=['cut', 'sed', 'sort']
+covid/2 naive-sed2-nocat     plain        r1 split               12.042s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+covid/2 caruca-pash-all-nocat plain        r1 fell back to bash   28.128s same=True koala=None split=[]
+covid/2 bash                 plain        r2 reference           27.782s same=True koala=None split=None
+covid/2 naive-sed2-nocat     plain        r2 split               12.116s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+covid/2 caruca-pash-all-nocat plain        r2 fell back to bash   28.197s same=True koala=None split=[]
+covid/2 pash-own             plain        r2 split               12.371s same=True koala=None split=['cut', 'sed', 'sort']
+covid/2 bash                 plain        r3 reference           27.869s same=True koala=None split=None
+covid/2 caruca-pash-all-nocat plain        r3 fell back to bash   28.075s same=True koala=None split=[]
+covid/2 pash-own             plain        r3 split               12.384s same=True koala=None split=['cut', 'sed', 'sort']
+covid/2 naive-sed2-nocat     plain        r3 split               12.248s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+{'start': '2026-12-15 11:32:22 -0500', 'end': '2026-12-15 11:36:24 -0500'}
+covid/3 bash                 plain        r1 reference           40.601s same=True koala=None split=None
+covid/3 pash-own             plain        r1 split               13.062s same=True koala=None split=['cut', 'sed', 'sort']
+covid/3 naive-sed2-nocat     plain        r1 split               12.795s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+covid/3 caruca-pash-all-nocat plain        r1 fell back to bash   41.031s same=True koala=None split=[]
+covid/3 bash                 plain        r2 reference           40.529s same=True koala=None split=None
+covid/3 naive-sed2-nocat     plain        r2 split               12.934s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+covid/3 caruca-pash-all-nocat plain        r2 fell back to bash   40.824s same=True koala=None split=[]
+covid/3 pash-own             plain        r2 split               13.025s same=True koala=None split=['cut', 'sed', 'sort']
+covid/3 bash                 plain        r3 reference           40.604s same=True koala=None split=None
+covid/3 caruca-pash-all-nocat plain        r3 fell back to bash   40.900s same=True koala=None split=[]
+covid/3 pash-own             plain        r3 split               13.004s same=True koala=None split=['cut', 'sed', 'sort']
+covid/3 naive-sed2-nocat     plain        r3 split               12.934s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+{'start': '2026-12-15 11:36:24 -0500', 'end': '2026-12-15 11:41:48 -0500'}
+covid/4 bash                 plain        r1 reference           32.909s same=True koala=None split=None
+covid/4 pash-own             plain        r1 split                6.736s same=True koala=None split=['cut', 'sed', 'sort']
+covid/4 naive-sed2-nocat     plain        r1 split               11.374s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+covid/4 caruca-pash-all-nocat plain        r1 fell back to bash   33.065s same=True koala=None split=[]
+covid/4 bash                 plain        r2 reference           32.788s same=True koala=None split=None
+covid/4 naive-sed2-nocat     plain        r2 split               11.540s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+covid/4 caruca-pash-all-nocat plain        r2 fell back to bash   33.123s same=True koala=None split=[]
+covid/4 pash-own             plain        r2 split                6.805s same=True koala=None split=['cut', 'sed', 'sort']
+covid/4 bash                 plain        r3 reference           32.896s same=True koala=None split=None
+covid/4 caruca-pash-all-nocat plain        r3 fell back to bash   33.114s same=True koala=None split=[]
+covid/4 pash-own             plain        r3 split                6.624s same=True koala=None split=['cut', 'sed', 'sort']
+covid/4 naive-sed2-nocat     plain        r3 split               11.384s same=True koala=None split=['awk', 'cut', 'sed', 'sort']
+{'start': '2026-12-15 11:41:48 -0500', 'end': '2026-12-15 11:46:01 -0500'}
+covid/5 bash                 plain        r1 reference           31.998s same=True koala=None split=None
+covid/5 pash-own             plain        r1 fell back to bash   32.866s same=True koala=None split=[]
+covid/5 naive-sed2-nocat     plain        r1 split               24.724s same=True koala=None split=['sed']
+covid/5 caruca-pash-all-nocat plain        r1 fell back to bash   32.344s same=True koala=None split=[]
+covid/5 bash                 plain        r2 reference           32.033s same=True koala=None split=None
+covid/5 naive-sed2-nocat     plain        r2 split               24.755s same=True koala=None split=['sed']
+covid/5 caruca-pash-all-nocat plain        r2 fell back to bash   32.340s same=True koala=None split=[]
+covid/5 pash-own             plain        r2 fell back to bash   32.405s same=True koala=None split=[]
+covid/5 bash                 plain        r3 reference           31.997s same=True koala=None split=None
+covid/5 caruca-pash-all-nocat plain        r3 fell back to bash   32.283s same=True koala=None split=[]
+covid/5 pash-own             plain        r3 fell back to bash   32.357s same=True koala=None split=[]
+covid/5 naive-sed2-nocat     plain        r3 split               24.686s same=True koala=None split=['sed']
+{'start': '2026-12-15 11:46:01 -0500', 'end': '2026-12-15 11:52:07 -0500'}
+analytics/nginx bash                 plain        r1 reference           48.658s same=True koala=None split=None
+analytics/nginx pash-own             plain        r1 fell back to bash   49.659s same=True koala=None split=[]
+analytics/nginx naive-sed2-nocat     plain        r1 fell back to bash   49.635s same=True koala=None split=[]
+analytics/nginx caruca-pash-all-nocat plain        r1 fell back to bash   49.794s same=True koala=None split=[]
+analytics/nginx bash                 plain        r2 reference           48.495s same=True koala=None split=None
+analytics/nginx naive-sed2-nocat     plain        r2 fell back to bash   49.313s same=True koala=None split=[]
+analytics/nginx caruca-pash-all-nocat plain        r2 fell back to bash   49.399s same=True koala=None split=[]
+analytics/nginx pash-own             plain        r2 fell back to bash   48.976s same=True koala=None split=[]
+analytics/nginx bash                 plain        r3 reference           48.316s same=True koala=None split=None
+analytics/nginx caruca-pash-all-nocat plain        r3 fell back to bash   49.388s same=True koala=None split=[]
+analytics/nginx pash-own             plain        r3 fell back to bash   49.385s same=True koala=None split=[]
+analytics/nginx naive-sed2-nocat     plain        r3 fell back to bash   49.398s same=True koala=None split=[]
+{'start': '2026-12-15 11:52:07 -0500', 'end': '2026-12-15 12:02:03 -0500'}
+analytics/ray-tracing bash                 plain        r1 reference           69.477s same=True koala=None split=None
+analytics/ray-tracing pash-own             plain        r1 split               62.147s same=True koala=None split=['cut', 'grep', 'sed']
+analytics/ray-tracing naive-sed2-nocat     plain        r1 split               54.831s same=True koala=None split=['cut', 'grep', 'sed']
+analytics/ray-tracing caruca-pash-all-nocat plain        r1 split               37.343s same=True koala=None split=['cut', 'grep']
+analytics/ray-tracing bash                 plain        r2 reference           31.434s same=True koala=None split=None
+analytics/ray-tracing naive-sed2-nocat     plain        r2 split               35.369s same=True koala=None split=['cut', 'grep', 'sed']
+analytics/ray-tracing caruca-pash-all-nocat plain        r2 split               34.677s same=True koala=None split=['cut', 'grep']
+analytics/ray-tracing pash-own             plain        r2 split               34.097s same=True koala=None split=['cut', 'grep', 'sed']
+analytics/ray-tracing bash                 plain        r3 reference           35.376s same=True koala=None split=None
+analytics/ray-tracing caruca-pash-all-nocat plain        r3 split               37.083s same=True koala=None split=['cut', 'grep']
+analytics/ray-tracing pash-own             plain        r3 split               34.996s same=True koala=None split=['cut', 'grep', 'sed']
+analytics/ray-tracing naive-sed2-nocat     plain        r3 split               33.465s same=True koala=None split=['cut', 'grep', 'sed']
+{'start': '2026-12-15 12:02:03 -0500', 'end': '2026-12-15 12:11:12 -0500'}
+weather/temp-analytics bash                 plain        r1 reference          1313.871s same=True koala=None split=None
+weather/temp-analytics pash-own             plain        r1 split              474.981s same=True koala=None split=['cut', 'grep', 'sort']
+weather/temp-analytics naive-sed2-nocat     plain        r1 split              476.801s same=True koala=None split=['cut', 'grep', 'sort']
+weather/temp-analytics caruca-pash-all-nocat plain        r1 split              1102.595s same=True koala=None split=['cut', 'grep']
+weather/temp-analytics bash                 plain        r2 reference          1322.318s same=True koala=None split=None
+weather/temp-analytics naive-sed2-nocat     plain        r2 split              473.764s same=True koala=None split=['cut', 'grep', 'sort']
+weather/temp-analytics caruca-pash-all-nocat plain        r2 split              1104.540s same=True koala=None split=['cut', 'grep']
+weather/temp-analytics pash-own             plain        r2 split              470.523s same=True koala=None split=['cut', 'grep', 'sort']
+weather/temp-analytics bash                 plain        r3 reference          1314.786s same=True koala=None split=None
+weather/temp-analytics caruca-pash-all-nocat plain        r3 split              1105.226s same=True koala=None split=['cut', 'grep']
+weather/temp-analytics pash-own             plain        r3 split              472.496s same=True koala=None split=['cut', 'grep', 'sort']
+weather/temp-analytics naive-sed2-nocat     plain        r3 split              474.367s same=True koala=None split=['cut', 'grep', 'sort']
+{'start': '2026-12-15 12:11:12 -0500', 'end': '2026-12-15 14:59:40 -0500'}
+weather/tuft-weather bash                 plain        r1 reference           15.779s same=True koala=None split=None
+weather/tuft-weather pash-own             plain        r1 fell back to bash   16.621s same=True koala=None split=[]
+weather/tuft-weather naive-sed2-nocat     plain        r1 fell back to bash   16.555s same=True koala=None split=[]
+weather/tuft-weather caruca-pash-all-nocat plain        r1 fell back to bash   16.524s same=True koala=None split=[]
+weather/tuft-weather bash                 plain        r2 reference           15.715s same=True koala=None split=None
+weather/tuft-weather naive-sed2-nocat     plain        r2 fell back to bash   16.537s same=True koala=None split=[]
+weather/tuft-weather caruca-pash-all-nocat plain        r2 fell back to bash   16.542s same=True koala=None split=[]
+weather/tuft-weather pash-own             plain        r2 fell back to bash   16.409s same=True koala=None split=[]
+weather/tuft-weather bash                 plain        r3 reference           15.713s same=True koala=None split=None
+weather/tuft-weather caruca-pash-all-nocat plain        r3 fell back to bash   16.526s same=True koala=None split=[]
+weather/tuft-weather pash-own             plain        r3 fell back to bash   16.548s same=True koala=None split=[]
+weather/tuft-weather naive-sed2-nocat     plain        r3 fell back to bash   16.580s same=True koala=None split=[]
+{'start': '2026-12-15 14:59:40 -0500', 'end': '2026-12-15 15:03:02 -0500'}
+BATCH DONE
+=== rows === 108 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1347166|04:01:54|00:00:00||64|c022|RUNNING
+1347166.batch|04:01:54|00:00:00||64|c022|RUNNING
+1347166.extern|04:01:54|00:00:00||64|c022|RUNNING
+=== exit === answers_rc=0 run_rc=0 results=rung7/2026-12-15_110109_1347166_r7-cwa-p

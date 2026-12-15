@@ -509,6 +509,49 @@ def chart_cat_stage(ex):
 
 
 # ------------------------------------------------------------------ main
+# ------------------------------------------------------------------ chart: rung 7, the cat files withheld (task 026)
+def chart_nocat(nc):
+    """Time against PaSh's own files per script, with cat (13 December run) and with cat withheld (rung 7), each ratio taken
+    within its own run. Only scripts present in both runs."""
+    per = nc["per_script"]
+    rows = [("naive-sed2", "r6", "Naive LLM, with cat", 3), ("naive-sed2-nocat", "r7", "Naive LLM, cat withheld", 2),
+            ("caruca-pash-all", "r6", "Caruca, with cat", 1), ("caruca-pash-all-nocat", "r7", "Caruca, cat withheld", 0)]
+    fig, ax = plt.subplots(figsize=(6.6, 2.5), dpi=DPI)
+    lo, hi = 1 / 4, 8
+    ax.axvspan(1 / 1.1, 1.1, color=TINT, zorder=0)
+    ax.axvline(1, color="#9AA4AE", lw=0.8, zorder=1)
+    rng = np.random.default_rng(17)
+    both = [k for k, r in per.items() if r.get("naive-sed2-nocat") and r.get("pash-own")]
+    gms = {}
+    for s, run, label, y in rows:
+        col = SRC[s.replace("-nocat", "")]
+        if run == "r6":
+            xs = [per[k]["r6_" + s] / per[k]["r6_pash-own"] for k in both if per[k].get("r6_" + s) and per[k].get("r6_pash-own")]
+        else:
+            xs = [per[k][s] / per[k]["pash-own"] for k in both if per[k].get(s)]
+        if not xs:
+            continue
+        gm = statistics.geometric_mean(xs); gms[s] = gm
+        xs = np.clip(xs, lo, hi)
+        ax.scatter(xs, y + rng.uniform(-0.16, 0.16, len(xs)), s=12, color=col, alpha=0.32 if run == "r6" else 0.8, lw=0, zorder=3)
+        ax.plot([gm, gm], [y - 0.3, y + 0.3], color=INK, lw=2.2, zorder=4, solid_capstyle="butt")
+        ax.text(gm, y + 0.33, f"{gm:.2f}×", ha="center", va="bottom", fontsize=8.0, fontweight=600, color=INK)
+    ax.set_xscale("log"); ax.set_xlim(lo, hi); ax.set_ylim(-1.0, 3.75)
+    ax.set_xticks([0.25, 0.5, 1, 2, 4, 8], ["4× faster", "2×", "same", "2×", "4×", "8× slower"])
+    ax.minorticks_off()
+    ax.set_yticks([r[3] for r in rows], [r[2] for r in rows])
+    ax.spines["left"].set_visible(False)
+    ax.text(1, -0.98, f"time against PaSh's own files in the same run; {len(both)} scripts; band ±10%", ha="center",
+            va="bottom", fontsize=7.4, color=GRAY6)
+    fig.subplots_adjust(left=0.24, right=0.95, top=0.97, bottom=0.15)
+    fig.canvas.draw()
+    if "naive-sed2-nocat" in gms:
+        sketch_ring(ax, gms["naive-sed2-nocat"], 2, 30, 15, seed=31)
+        pen_note(ax, 2.6, 2.05, "cat withheld:\nlevel with PaSh's own" if gms["naive-sed2-nocat"] < 1.1 else "cat withheld",
+                 va="center", size=7.8)
+    finish(fig, "nocat.svg")
+
+
 def main():
     small = summarise(RUNS / "rung5/merged/results_all.jsonl", 1799.0)
     full_path = RUNS / "rung6/merged/results_all.jsonl"
@@ -525,6 +568,10 @@ def main():
     ex = explain(full) if full else None
     if ex:
         chart_cat_stage(ex)
+    nc_path = RUNS / "rung7/nocat_comparison.json"
+    nc = json.loads(nc_path.read_text()) if nc_path.exists() else None
+    if nc:
+        chart_nocat(nc)
     def gm(rows, k):
         xs = [r[k]["speedup"] / r["paper"] for r in rows if r.get(k) and r.get("paper")]
         return statistics.geometric_mean(xs) if xs else None
@@ -537,6 +584,9 @@ def main():
     agree = [max(r[k]["speedup"] for k in three) / min(r[k]["speedup"] for k in three)
              for r in paper if all(r.get(k) and r[k]["split"] for k in three)]
     numbers["paper_agree_pct"] = (max(agree) - 1) * 100 if agree else None
+    numbers["nocat"] = nc
+    rg = RUNS / "rung7/residual_gap.json"
+    numbers["residual"] = json.loads(rg.read_text()) if rg.exists() else None
     (HERE / "numbers.json").write_text(json.dumps(numbers, indent=1, sort_keys=True, default=str))
     s = small["sets"]
     print("small:", {k: (v["right"], v["finished"], round(v["vs_own_geomean"] or 0, 2), round(v["vs_bash_geomean"] or 0, 2)) for k, v in s.items() if k in SETS})

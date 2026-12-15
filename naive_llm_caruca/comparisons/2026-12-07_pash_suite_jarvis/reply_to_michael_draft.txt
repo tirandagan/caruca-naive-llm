@@ -1,0 +1,13 @@
+[PARTIAL DATA: 44 of 53 scripts; do not send]
+
+Hi Michael,
+
+I reran the full-size comparison without the cat annotation, for both the naive LLM and Caruca (PaSh's own cat file, which never splits cat, fills in). Same machine and setup as before, 44 scripts, three runs each. Without cat, the naive LLM's annotations go from 1.96x PaSh's own time to 1.25x, and are faster than bash on 22 of 44 scripts (PaSh's own: 26). Caruca's go from 2.19x to 1.35x. The naive LLM's output still matched bash on every script; Caruca's was wrong on 8.
+
+The rest of the naive LLM's gap (17 scripts) is the same kind of thing as cat. Its tr annotation only allows consecutive chunks, where PaSh's own also allows round robin, so PaSh adds a second split stage between commands. That is your point exactly: the annotation is correct, it just doesn't know what is profitable. Caruca's remaining gap is mostly lost splits (sort on 14 scripts).
+
+On the PRs: I have the redirect fix ready, and it also fixes input redirection (< file). While writing tests I found why CI never caught it. Since PaSh moved into src/pash, the compiler tests read input files that no longer exist, the download fetches a "301 Moved" HTML page instead of the text, and the harness ignores PaSh's exit code. So a fallback to bash always passes. And no test checks speedup. I fixed the tests, which pass on main, and the new redirect tests fail without the fix and pass with it. I also wrote a small speedup check (2x on 4 cores, fails when PaSh doesn't parallelize). I'd like to open them in this order: tests, redirect fix, attached-value fix, speedup check. OK?
+
+Updated report attached. Happy to go through it next week.
+
+Tiran

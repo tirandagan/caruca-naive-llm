@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <title>A bug-fixed PaSh, run with the naive LLM's and Caruca's annotations</title>
-<meta name="running-title" content="A bug-fixed PaSh with the naive LLM's and Caruca's annotations · 13 December 2026">
+<meta name="running-title" content="A bug-fixed PaSh with the naive LLM's and Caruca's annotations · 15 December 2026">
 </head><body>
 
 <header class="title">
 <h1>Our bug-fixed PaSh, run with the naive LLM's and Caruca's annotations</h1>
-<div class="line"><b>Tiran Dagan</b> · 13 December 2026 · task 025 · JARVIS cluster, 64-core Intel Xeon nodes ·
+<div class="line"><b>Tiran Dagan</b> · 15 December 2026 · task 025 · JARVIS cluster, 64-core Intel Xeon nodes ·
 Koala benchmark suite: 53 scripts at full input size, 75 at small size · three annotation sets</div>
 </header>
 
@@ -35,13 +35,10 @@ Koala benchmark suite: 53 scripts at full input size, 75 at small size · three 
   At Koala's small sizes only 9 of 66: start-up costs swamp the work.</p></div>
  </div>
  <div class="answer">
-  <div><div class="q">How fast, against PaSh's own files?</div><div class="fig naive">1.96× the time</div>
-  <div class="basis">naive LLM's files, typical script at full size (44 of 53 over
-  1.10× PaSh's own time); Caruca's files 2.19×</div></div>
-  <div class="say"><p><mark>Our runs are mostly slower than PaSh's own.</mark> Every one of the 44 slower scripts is one
-  where the naive LLM's files let PaSh split <code>cat</code>, which does no work: PaSh sends each 1 MB block to one of 16
-  <code>cat</code> copies, joins their output and splits it again (question 2 below). Of Caruca's 39 slower scripts,
-  20 lost the <code>sort</code> split and the other 19 split <code>cat</code>.</p></div>
+  <div><div class="q">How fast, against PaSh's own files?</div><div class="fig naive">1.25× the time</div><div class="basis">naive LLM's files with <code>cat</code> withheld, typical script at full size (17 of 44 over 1.10× PaSh's own); with <code>cat</code> 1.96×; Caruca 1.35× without, 2.19× with</div></div>
+  <div class="say"><p>With every split the files allow, our runs were mostly slower than PaSh's own: each of the 44
+  slower scripts is one where the naive LLM's files let PaSh split <code>cat</code>, a correct split that costs time here
+  (question 2). <mark>With its own <code>cat</code> files withheld, the naive LLM's files run at 1.25× PaSh's own time</mark> (question 5). Caruca's take 1.35× (with <code>cat</code> 2.19×); of its 17 scripts still over 1.10×, 14 lose the <code>sort</code> split PaSh's own files make.</p></div>
  </div>
 </div>
 
@@ -71,7 +68,7 @@ margin. Why don't they?"</span></p>
 PaSh's own files either; the other 13 all split <code>cat</code> with the naive LLM's files (temp-analytics:
 471 s became 1,440 s,
 enough to lose to bash at 1,303 s).</p>
-<p><mark>The naive LLM's files add a stage.</mark> They tell PaSh that <code>cat</code> may be split, which is true and useless:
+<p><mark>The naive LLM's files add a stage.</mark> They tell PaSh that <code>cat</code> may be split, which is true but, in these scripts, not profitable:
 <code>cat</code> only passes data along. PaSh has no notion of cost, so given the permission it splits the input across 16 copies
 of <code>cat</code>, one <code>cat</code> start per 1 MB block, joins the 16 streams into one, and splits that again for the next
 command (Figure 1). That is three extra passes over every byte and about 3,000 process starts per 3 GB, for
@@ -112,29 +109,44 @@ than PaSh's own files (49 against 46 of 53) and more commands
 (<code>awk</code> in 6 scripts, <code>cut</code> in 2, <code>tr</code> in 3, <code>grep</code>, <code>sed</code> and <code>sort</code> in 1 each). Where the extra permission lands on the heavy step it beats PaSh's own files:
 Unix50 14 (<code>awk</code>, 2.4× faster than PaSh's own) and COVID 5 (<code>sed</code>, 1.3×). And it refused to split <code>col</code>, which PaSh's own files split although a split <code>col</code> can
 change the output.</p>
-<p><b>For the worse.</b> Every one of the 44 scripts where it took over 1.10× PaSh's own time splits <code>cat</code>;
-so do 4 that did not. The worst cases are Unix50 23 at 7.8× and spell at
-7.4× (a split <code>cat</code> and an unsplit <code>col</code>).</p>
-<p><mark>By design, the naive LLM was asked which commands could safely run in pieces and how to join them, with no advice on
-which splits would save time.</mark> Its files matched bash on all 53 full-size scripts and all
-64 completed small-size scripts, and let PaSh split more scripts than PaSh's own files. What they lack is what
-PaSh's own files carry and PaSh itself does not have: a sense of cost (PaSh's own files never split <code>cat</code>). That is the
-expected shape for a control given no guidance, safe and thorough rather than economical; what an agent's files would need on top
-is cost knowledge, not safety.</p>
+<p><b>Where it cost time.</b> Every one of the 44 scripts where it took over 1.10× PaSh's own time splits
+<code>cat</code>; so do 4 that did not. The worst cases are Unix50 23 at 7.8× and
+spell at 7.4× (a split <code>cat</code> and an unsplit <code>col</code>).</p>
+<p><mark>The annotations answer one question: what may be split, and how the pieces are joined.</mark> They do not say which splits
+are profitable; that is a separate kind of annotation, deferred for now (Michael Greenberg, 15 December). On the question they do
+answer, the naive LLM's files are right throughout, <code>cat</code> included: they matched bash on all 53
+full-size scripts and all 64 completed small-size scripts, and allowed more splits than PaSh's own files. It was
+given no guidance on cost, by design. The time it lost is the price of making every correct split, which PaSh's own files avoid for
+<code>cat</code> by leaving it out. Rerun without that permission, its files take 1.25× PaSh's own time and are faster than bash on 22 of 44 scripts (question 5).</p>
 </div>
 
 <div class="item">
 <p class="q"><span class="n">5</span><span>"Is the <code>cat</code> explanation proven?"</span></p>
-<p>No, not yet. It fits: all 44 slower scripts split <code>cat</code>, PaSh's compiled plans show the extra stage, and
-without that split 4 scripts came within 1% of PaSh's own time and COVID 5 was faster.
-But no run isolates the cost: Unix50 14 splits <code>cat</code> too and still wins on <code>awk</code>. The test: the naive LLM's
-files with only the <code>cat</code> permission withheld (the files themselves stay as written), rerun on the slower scripts, to
-measure how much of each gap disappears. Not run yet: one node, about half a day.</p>
+<p><mark>Yes.</mark> We reran the full-size comparison with the naive LLM's and Caruca's own <code>cat</code> files withheld (PaSh's
+own <code>cat</code> file, which never splits it, filled in, as it does for any command a set has no file for), on the same kind of
+node, with PaSh's own files and bash run again beside them. Each ratio is taken within one run; PaSh's own times agreed with the
+first run to a geometric mean of 0.988 (0.57 to 1.08).
+<b>Partial: 44 of 53 scripts so far.</b></p>
+<table class="compact"><thead><tr><th></th><th>Typical time vs PaSh's own</th><th>Slower than PaSh's own (over 1.10×)</th><th>Faster than bash (over 5%)</th></tr></thead><tbody><tr><td class="naive">Naive LLM, with cat (13 Dec)</td><td>1.96×</td><td>44 of 53</td><td>20 of 53</td></tr><tr><td class="naive">Naive LLM, cat withheld</td><td>1.25×</td><td>17 of 44</td><td>22 of 44</td></tr><tr><td class="caruca">Caruca, with cat (13 Dec)</td><td>2.19×</td><td>39 of 53</td><td>8 of 53</td></tr><tr><td class="caruca">Caruca, cat withheld</td><td>1.35×</td><td>17 of 44</td><td>19 of 44</td></tr></tbody></table>
+<figure><img src="figures/nocat.svg" alt="Time against PaSh's own files per script, with and without the cat files">
+<figcaption><b>Figure 2.</b> Each dot is a script's time against PaSh's own files in the same run; bars mark the typical script.
+With <code>cat</code> withheld, the naive LLM's files take 1.25× PaSh's own time and Caruca's 1.35×; of its 17 scripts still over 1.10×, 14 lose the <code>sort</code> split PaSh's own files make.
+</figcaption></figure>
+<p>Outputs still matched bash: every script under the naive LLM's files,
+8 wrong under Caruca's (Unix50 23, Unix50 26, Unix50 28, Unix50 29, Unix50 30, Unix50 31, Unix50 32, Unix50 33).
+No run of either no-cat set split <code>cat</code>.</p>
+<p><b>What is left.</b> The naive LLM's files are still over 1.10× PaSh's own time on 17 scripts. On
+17 of them PaSh's compiled plan shows the same kind of cost as <code>cat</code>, one step smaller: the naive LLM's file
+for <code>tr</code> (16 scripts), <code>uniq</code> (3 scripts) offers PaSh only consecutive chunks, where PaSh's own files also offer round robin. PaSh then splits the
+input for that command with a second splitter and must join and split again before the next command, instead of running the
+pipeline as one parallel stage. Again a correct recipe, chosen without knowing what it costs. Caruca's files are still over 1.10× on
+17: on 14 they lose splits PaSh's own files make (<code>sort</code> (14 scripts), <code>cut</code> (11 scripts), <code>sed</code> (5 scripts), <code>tr</code> (4 scripts), <code>grep</code> (3 scripts)), on 2 they split more, and Unix50 23 shows no difference in splits or recipes and is not explained yet.</p>
 </div>
 </div>
 
 <h2>What we did</h2>
 <dl class="facts">
+ <dt>The rerun without <code>cat</code></dt><dd>15 December, Michael Greenberg's request: the same 53 full-size scripts, bash, PaSh's own files, and the naive LLM's and Caruca's files with their own <code>cat</code> files withheld; three timed repeats and one instrumented pass each, same PaSh, width, locale and node class.</dd>
  <dt>The three sets</dt><dd>PaSh's own annotation files. The naive LLM's: written by a fresh Claude Code session given a problem
  statement, two format descriptions and four worked examples, with no guidance on what is worth splitting; PaSh's own files fill
  the commands it has none for. Caruca's: its PaSh files for every command it converts, PaSh's own filling the gaps.</dd>
@@ -155,7 +167,7 @@ measure how much of each gap disappears. Not run yet: one node, about half a day
 <p class="read">each row is one script from the PaSh paper; further right is faster than bash. A hollow dot is today's PaSh, a
 black dot our fixed copy; a red ring marks a script the fix turned from plain bash into a parallel run.</p>
 <figure><img src="figures/fix.svg" alt="Speedup over bash of the paper's 14 Classics and COVID scripts under today's PaSh, the fixed copy and the 2022 code">
-<figcaption><b>Figure 2.</b> The paper's Classics and COVID scripts at the paper's input sizes. Today's PaSh runs
+<figcaption><b>Figure 3.</b> The paper's Classics and COVID scripts at the paper's input sizes. Today's PaSh runs
 9 of 14 as plain bash; the fixed copy only 2: spell, whose
 <code>iconv</code> has no annotation today, and bi-grams, which sources a helper file. On COVID the fixed copy stays below the
 2022 code because today's sort annotation also refuses to parallelize <code>sort -u</code>, a third difference we have not changed.
@@ -165,7 +177,7 @@ Where all three versions run in parallel their speedups agree within 4%.</figcap
 <p class="read">each bar is the share of completed scripts whose output was exactly bash's output. A full bar means every
 completed script matched bash.</p>
 <figure><img src="figures/accuracy.svg" alt="Share of scripts with bash's output, per annotation set, small and full inputs">
-<figcaption><b>Figure 3.</b> Scripts that ran to completion under each set; left: Koala's small inputs, right: full inputs.
+<figcaption><b>Figure 4.</b> Scripts that ran to completion under each set; left: Koala's small inputs, right: full inputs.
 Caruca's wrong answers at full size (spell, Unix50 23, Unix50 26, Unix50 28, Unix50 29, Unix50 30, Unix50 31, Unix50 32, Unix50 33) have the same shapes as in our November run on 8 cores:
 its files let PaSh split <code>sed</code> line addresses, <code>uniq</code> and <code>tr -d</code> in ways that change the output.</figcaption></figure></section>
 
@@ -173,13 +185,13 @@ its files let PaSh split <code>sed</code> line addresses, <code>uniq</code> and 
 <p class="read">each dot is one script at full input size. Right of the "bash" line (the green side) is faster than plain bash; the
 black tick is the typical script; the number on the right counts the scripts faster than bash by more than 5%.</p>
 <figure><img src="figures/scripts_vs_bash_full.svg" alt="Speed of each script against plain bash at full input size, per annotation set">
-<figcaption><b>Figure 4.</b> Koala's full inputs (1 to 157 GB), 53 scripts. Typical script: PaSh's own files
+<figcaption><b>Figure 5.</b> Koala's full inputs (1 to 157 GB), 53 scripts. Typical script: PaSh's own files
 1.48×, the naive LLM's 0.75×, Caruca's
 0.68× the speed of bash.</figcaption></figure></section>
 <section class="block">
 <p class="read">each dot is the typical script of one group under one set; left panel small inputs, right panel full inputs.</p>
 <figure><img src="figures/vs_bash.svg" alt="Typical speed against bash per group of scripts, per annotation set, small and full inputs">
-<figcaption><b>Figure 5.</b> PaSh needs work to amortize: about half a second to start a script and about a third of a second for
+<figcaption><b>Figure 6.</b> PaSh needs work to amortize: about half a second to start a script and about a third of a second for
 each loop pass it compiles. At small sizes (10 to 130 MB for most scripts) that cost dominates and only COVID gains; the 1,060-pass
 NLP loops lose badly under every set (the 2022 PaSh too) and have no full-size run. At full size the one-liners gain most,
 5.4× with PaSh's own files.</figcaption></figure></section>
@@ -188,7 +200,7 @@ NLP loops lose badly under every set (the 2022 PaSh too) and have no full-size r
 <p class="read">each dot is one script at full input size. The shaded band is "as fast as PaSh's own files"; dots to the right took
 longer. The black tick is the typical script.</p>
 <figure><img src="figures/vs_own_full.svg" alt="Time of each script under the naive LLM's and Caruca's files, divided by its time under PaSh's own files">
-<figcaption><b>Figure 6.</b> Time under each set divided by the time under PaSh's own files, Koala's full inputs,
+<figcaption><b>Figure 7.</b> Time under each set divided by the time under PaSh's own files, Koala's full inputs,
 53 scripts. At small size the gap is smaller: 1.30× for the naive LLM's
 files, 1.02× for Caruca's.</figcaption></figure></section>
 <div class="callout"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.2 13.6c1.6-.4 2.9-1.2 4.1-2.4l6.3-6.4c.6-.6.6-1.5 0-2.1-.6-.6-1.5-.6-2.1 0L4.2 9c-1.1 1.1-1.9 2.5-2.3 4.1z" fill="none" stroke="#C8102E" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.6 3.6l2.6 2.6" stroke="#C8102E" stroke-width="1.3" stroke-linecap="round"/></svg>

@@ -168,7 +168,7 @@ regions compiled. *(Corrected 2026-11-20: this paragraph first said the debug lo
 ## C. Things PaSh declines that are limits, not bugs
 
 - **Input redirection** (`cut -d , -f 1 < in.txt`): `NotImplementedError` at
-  `ir_defs/dfg_node.py:210`. Falls back to `bash`.
+  `ir_defs/dfg_node.py:210`. Falls back to `bash`. *(2026-12-15: not a limit; the same fault as B7, see section G.)*
 - **A merge command with a value-taking option:** `assert isinstance(x, Flag)` at
   `AggregatorSpec.py:275` in the annotations library. Reached only with the naive LLM's sort files
   (9 runs); PaSh's own sort file avoids it.
@@ -298,6 +298,41 @@ capability the paper's numbers relied on. Not sent.
 `pure_func` (Koala's analytics/nginx, 8 regions) and for `.` (sourcing `bi-gram.aux.sh` in bi-grams). The 2022 branch compiled 21
 of encrypt_files' 23 regions on the same node class (task 025, rung 2b), so it treated these calls differently; how is not yet traced
 in the 2022 preprocessor. Seen 2026-12-08/09 on JARVIS. Not sent.
+
+## G. 2026-12-15: Greenberg's reply; B7 prepared as a pull request; what PaSh's CI can and cannot see
+
+Michael Greenberg asked (reply to the 13 December note) for the fixes as pull requests, the redirect fix first, and whether CI
+checks that PaSh gets some speedup on simple examples. Task 026 (`ai_docs/tasks/026_greenberg_feedback_nocat_rerun_and_pash_prs.md`).
+
+- **B7 also covers input redirection.** Section C lists `cut -d , -f 1 < in.txt` as a limit. It is the same fault:
+  `dfg_node.py`'s `apply_redirections` handles `< file` only when `is_for_stdin()` holds, and that test compares shasta's
+  `('fixed', 0)` with `0`. Measured in the `pash` VM on `42a8b87` (76 MB input, width 8): `cat in.txt | sort -n > out.txt`,
+  `tr a-z A-Z < in.txt | grep WORD7 > out.txt` and two more each log "Unhandled redirection" and run as bash; with the fix all
+  four split and write bash's file (`sort -n`: bash 0.68 s, unfixed 0.78 s, fixed 0.41 s).
+- **Prepared, not sent:** branch `fix-redirection-fd` (worktree `~/dev/stevens/pash-redir`, from upstream `main` = `42a8b87`):
+  `redirection.py` reads the number out of the pair before the stdout/stdin tests; two regression tests
+  (`evaluation/tests/redir_to_file.sh`, `redir_from_file.sh`); the compiler test harness also fails a test when PaSh's exit code
+  differs from bash's, and the pipeline tests add `--assert_compiler_success`.
+- **Why CI never caught B6/B7.** (1) The harness compares outputs only and ignores PaSh's exit code, and a fallback gives the right
+  output. (2) `--assert_all_regions_parallelizable`, which the pipeline tests pass, exits 0 when a region raises during compilation
+  (the compiler catches `NotImplementedError` and other exceptions without marking the region unparallelizable); only
+  `--assert_compiler_success` exits 1. Measured: with the new tests and the stronger flag but the old harness, the suite passes
+  108 of 108 on unfixed PaSh. (3) No pipeline test uses `> file` or `< file`, and `shortest_scripts.sh` was rewritten around B6
+  (its comments say `cut -d: -f1` became `cut -d : -f 1` and `head -15` became `head -n 15`).
+- **No CI check on speed.** The harness records bash and PaSh times and never compares them; the tight-loop workflow uploads
+  timings with no threshold; `scripts/ci/ci-perf.sh` is called by no workflow. A draft speedup smoke test is on branch
+  `ci-speedup-smoke` (worktree `~/dev/stevens/pash-speedup`).
+- **Pull requests from forks get no CI run.** #795's checks still fail within seconds at checkout (2026-12-15).
+- **The compiler tests read no real input (found later the same day).** Since PaSh moved into `src/pash` (#783, 2026-01-22) the
+  env files and 8 test scripts name their input under `$PASH_TOP/evaluation/…`, which no longer exists: 23 of the 27 compiler
+  tests read nothing and compare empty outputs. The inputs that `setup.sh` does fetch are a 376-byte "301 Moved Permanently"
+  page (`http` without `-L`), dictionary included. With paths, download and exit-code check repaired, `main` passes 100 of 100
+  runs on real inputs, and the new B7 and B6 tests fail without their fixes and pass with them. All four pull requests are
+  drafted in `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/pash_prs/`.
+- **A correction to consider for #795.** Its description says PaSh's compiler suite passed "100 of 100 before and 100 of 100
+  after". Those runs used this harness on missing inputs, and the `pash` command runs its own installed tree regardless of
+  `PASH_TOP`, so they show nothing either way. The other evidence in #795 (bi-grams 0 of 2 regions compiled before, 1 of 2 after;
+  2.0 s against 4.7 s on a 79 MB text) stands. Tiran's call whether to amend the description.
 
 ## How these were established
 

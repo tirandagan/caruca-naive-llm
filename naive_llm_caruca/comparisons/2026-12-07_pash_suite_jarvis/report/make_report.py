@@ -12,6 +12,7 @@ PaSh run with the naive LLM's and Caruca's annotations; very brief setup; a one-
 results explained for a reader who does not read charts; a short list of problems and fixes. Every number here is read
 from numbers.json; nothing is typed by hand. Build the PDF afterwards with build.ts."""
 import datetime, json, math
+from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -186,11 +187,91 @@ def splits_phrase(counts):
     return ", ".join(parts)
 
 
+NC = N.get("nocat")  # rung 7 (task 026): the naive LLM's and Caruca's own cat files withheld; None before the run exists
+if NC:
+    n7, c7 = NC["sets"]["naive-sed2-nocat"], NC["sets"]["caruca-pash-all-nocat"]
+    n6, c6 = NC["sets"]["naive-sed2"], NC["sets"]["caruca-pash-all"]
+    V7 = NC["validation"]
+    n7_wrong, c7_wrong = NC["sets"]["naive-sed2-nocat"]["wrong_output"], NC["sets"]["caruca-pash-all-nocat"]["wrong_output"]
+    own_drift = V7["own_rung7_over_rung6"]
+    _lost = NC["sets"]["caruca-pash-all-nocat"].get("slower_by_split_lost", {})
+    _sort = len(_lost.get("sort", []))
+    RG = N.get("residual") or {}
+    def _residual(setname):
+        rows = (RG.get(setname) or {}).get("scripts", {})
+        cons = Counter(c for r in rows.values() for c in r["no_round_robin_where_own_offers_it"])
+        n_cons = sum(1 for r in rows.values() if r["no_round_robin_where_own_offers_it"] and not r["split_only_own"])
+        lost = sum(1 for r in rows.values() if r["split_only_own"])
+        lost_cmd = Counter(c for r in rows.values() for c in r["split_only_own"])
+        more = sum(1 for r in rows.values() if r["cause"].startswith("splits more"))
+        unexpl = sorted(k for k, r in rows.items() if r["cause"].startswith("same splits"))
+        return {"n": len(rows), "cons": cons, "n_cons": n_cons, "lost": lost, "lost_cmd": lost_cmd, "more": more, "unexplained": unexpl}
+    RN, RC = _residual("naive-sed2-nocat"), _residual("caruca-pash-all-nocat")
+    caruca_gap = (f"; of its {len(NC['sets']['caruca-pash-all-nocat']['slower_ids'])} scripts still over 1.10×, {_sort} lose the "
+                  f"<code>sort</code> split PaSh's own files make" if _sort else "")
+    n7_complete = NC["scripts_with_rows"] == NC["scripts_in_report"] and not V7["missing_timed"]
+
+
+def cmds_phrase(counter):
+    items = counter.most_common()
+    return ", ".join(f"<code>{c}</code> ({n} script{'s' if n != 1 else ''})" for c, n in items) if items else "no command"
+
+
+def nocat_rows():
+    h = "<tr><th></th><th>Typical time vs PaSh's own</th><th>Slower than PaSh's own (over 1.10×)</th><th>Faster than bash (over 5%)</th></tr>"
+    def r(label, v, cls):
+        return (f'<tr><td class="{cls}">{label}</td><td>{x(v["vs_own_geomean"])}</td><td>{v["slower_than_own"]} of {v["n"]}</td>'
+                f'<td>{v["faster_than_bash"]} of {v["n"]}</td></tr>')
+    return ('<table class="compact"><thead>' + h + "</thead><tbody>" + r("Naive LLM, with cat (13 Dec)", n6, "naive")
+            + r("Naive LLM, cat withheld", n7, "naive") + r("Caruca, with cat (13 Dec)", c6, "caruca")
+            + r("Caruca, cat withheld", c7, "caruca") + "</tbody></table>")
+
+
 wins_phrase = ", ".join(f"{nm(w['id'])} {w['x']:.1f}×" for w in ex["big_wins"])
 fast_items = sorted(nfast.items(), key=lambda kv: -kv[1]["x"])
 faster_phrase = " and ".join(f"{nm(k)} (<code>{[c for c in v['extra'] if c != 'cat'][0]}</code>, {v['x']:.1f}×"
                              + (" faster than PaSh's own)" if i == 0 else ")") for i, (k, v) in enumerate(fast_items))
 q1, q3 = ex["cat_slow_quartiles"][0], ex["cat_slow_quartiles"][2]
+
+
+if NC:
+    minute_fig = (f'<div class="fig naive">{x(n7["vs_own_geomean"])} the time</div><div class="basis">naive LLM\'s files with '
+                  f'<code>cat</code> withheld, typical script at full size ({n7["slower_than_own"]} of {n7["n"]} over 1.10× PaSh\'s own); '
+                  f'with <code>cat</code> {x(n6["vs_own_geomean"])}; Caruca {x(c7["vs_own_geomean"])} without, {x(c6["vs_own_geomean"])} with</div>')
+    nocat_say = (f'<mark>With its own <code>cat</code> files withheld, the naive LLM\'s files run at {x(n7["vs_own_geomean"])} '
+                 f'PaSh\'s own time</mark> (question 5). Caruca\'s take {x(c7["vs_own_geomean"])} (with <code>cat</code> {x(c6["vs_own_geomean"])})'
+                 f'{caruca_gap}.')
+    q4_nocat = (f' Rerun without that permission, its files take {x(n7["vs_own_geomean"])} PaSh\'s own time and are faster than '
+                f'bash on {n7["faster_than_bash"]} of {n7["n"]} scripts (question 5).')
+    q5_html = f"""<p class="q"><span class="n">5</span><span>"Is the <code>cat</code> explanation proven?"</span></p>
+<p><mark>Yes.</mark> We reran the full-size comparison with the naive LLM's and Caruca's own <code>cat</code> files withheld (PaSh's
+own <code>cat</code> file, which never splits it, filled in, as it does for any command a set has no file for), on the same kind of
+node, with PaSh's own files and bash run again beside them. Each ratio is taken within one run; PaSh's own times agreed with the
+first run to a geometric mean of {own_drift["geomean"]:.3f} ({own_drift["min"]:.2f} to {own_drift["max"]:.2f}).
+{"" if n7_complete else "<b>Partial: " + str(NC["scripts_with_rows"]) + " of " + str(NC["scripts_in_report"]) + " scripts so far.</b>"}</p>
+{nocat_rows()}
+<figure><img src="figures/nocat.svg" alt="Time against PaSh's own files per script, with and without the cat files">
+<figcaption><b>Figure 2.</b> Each dot is a script's time against PaSh's own files in the same run; bars mark the typical script.
+With <code>cat</code> withheld, the naive LLM's files take {x(n7["vs_own_geomean"])} PaSh's own time and Caruca's {x(c7["vs_own_geomean"])}{caruca_gap}.
+</figcaption></figure>
+<p>Outputs still matched bash: {"every script" if not n7_wrong else str(len(n7_wrong)) + " differ"} under the naive LLM's files,
+{"every script" if not c7_wrong else str(len(c7_wrong)) + " wrong"} under Caruca's{" (" + ", ".join(nm(k) for k in c7_wrong) + ")" if c7_wrong else ""}.
+No run of either no-cat set split <code>cat</code>.</p>
+<p><b>What is left.</b> The naive LLM's files are still over 1.10× PaSh's own time on {RN["n"]} scripts. On
+{RN["n_cons"]} of them PaSh's compiled plan shows the same kind of cost as <code>cat</code>, one step smaller: the naive LLM's file
+for {cmds_phrase(RN["cons"])} offers PaSh only consecutive chunks, where PaSh's own files also offer round robin. PaSh then splits the
+input for that command with a second splitter and must join and split again before the next command, instead of running the
+pipeline as one parallel stage. Again a correct recipe, chosen without knowing what it costs. Caruca's files are still over 1.10× on
+{RC["n"]}: on {RC["lost"]} they lose splits PaSh's own files make ({cmds_phrase(RC["lost_cmd"])}){", on " + str(RC["more"]) + " they split more" if RC["more"] else ""}{", and " + ", ".join(nm(k) for k in RC["unexplained"]) + " shows no difference in splits or recipes and is not explained yet" if RC["unexplained"] else ""}.</p>"""
+    facts_rung7 = (f'<dt>The rerun without <code>cat</code></dt><dd>15 December, Michael Greenberg\'s request: the same {NC["scripts_in_report"]}'
+                   f' full-size scripts, bash, PaSh\'s own files, and the naive LLM\'s and Caruca\'s files with their own <code>cat</code>'
+                   f' files withheld; three timed repeats and one instrumented pass each, same PaSh, width, locale and node class.</dd>')
+else:
+    minute_fig = (f'<div class="fig naive">{x(naive_own["vs_own_geomean"])} the time</div><div class="basis">naive LLM\'s files, '
+                  f'typical script at full size ({naive_own["slower_than_own"]} of {naive_own["vs_own_n"]} over 1.10× PaSh\'s own time); '
+                  f'Caruca\'s files {x(caruca_own["vs_own_geomean"])}</div>')
+    nocat_say = q4_nocat = facts_rung7 = ""
+    q5_html = '<p class="q"><span class="n">5</span><span>"Is the <code>cat</code> explanation proven?"</span></p><p>Not yet run.</p>'
 
 
 html = f"""<!doctype html>
@@ -230,13 +311,10 @@ Koala benchmark suite: {nf} scripts at full input size, {ns} at small size · th
   At Koala's small sizes only {ss["pash-own"]["faster_than_bash"]} of {ss["pash-own"]["vs_bash_n"]}: start-up costs swamp the work.</p></div>
  </div>
  <div class="answer">
-  <div><div class="q">How fast, against PaSh's own files?</div><div class="fig naive">{x(naive_own["vs_own_geomean"])} the time</div>
-  <div class="basis">naive LLM's files, typical script at full size ({naive_own["slower_than_own"]} of {naive_own["vs_own_n"]} over
-  1.10× PaSh's own time); Caruca's files {x(caruca_own["vs_own_geomean"])}</div></div>
-  <div class="say"><p><mark>Our runs are mostly slower than PaSh's own.</mark> Every one of the {cn["slow"]} slower scripts is one
-  where the naive LLM's files let PaSh split <code>cat</code>, which does no work: PaSh sends each 1 MB block to one of 16
-  <code>cat</code> copies, joins their output and splits it again (question 2 below). Of Caruca's {cc["slow"]} slower scripts,
-  {cc["sort_lost"]} lost the <code>sort</code> split and the other {cc["cat_not_sort_lost"]} split <code>cat</code>.</p></div>
+  <div><div class="q">How fast, against PaSh's own files?</div>{minute_fig}</div>
+  <div class="say"><p>With every split the files allow, our runs were mostly slower than PaSh's own: each of the {cn["slow"]}
+  slower scripts is one where the naive LLM's files let PaSh split <code>cat</code>, a correct split that costs time here
+  (question 2). {nocat_say}</p></div>
  </div>
 </div>
 
@@ -266,7 +344,7 @@ margin. Why don't they?"</span></p>
 PaSh's own files either; the other {ex["naive_miss_only"]} all split <code>cat</code> with the naive LLM's files (temp-analytics:
 {secs(ex["examples"]["weather/temp-analytics"]["pash-own"])} became {secs(ex["examples"]["weather/temp-analytics"]["naive-sed2"])},
 enough to lose to bash at {secs(ex["examples"]["weather/temp-analytics"]["bash"])}).</p>
-<p><mark>The naive LLM's files add a stage.</mark> They tell PaSh that <code>cat</code> may be split, which is true and useless:
+<p><mark>The naive LLM's files add a stage.</mark> They tell PaSh that <code>cat</code> may be split, which is true but, in these scripts, not profitable:
 <code>cat</code> only passes data along. PaSh has no notion of cost, so given the permission it splits the input across 16 copies
 of <code>cat</code>, one <code>cat</code> start per 1 MB block, joins the 16 streams into one, and splits that again for the next
 command (Figure 1). That is three extra passes over every byte and about {ex["starts_per_3gb"]:,.0f} process starts per 3 GB, for
@@ -307,29 +385,25 @@ than PaSh's own files ({fs["naive-sed2"]["split"]} against {fs["pash-own"]["spli
 ({splits_phrase(ex["naive_only_splits"])}). Where the extra permission lands on the heavy step it beats PaSh's own files:
 {faster_phrase}. And it refused to split <code>col</code>, which PaSh's own files split although a split <code>col</code> can
 change the output.</p>
-<p><b>For the worse.</b> Every one of the {cn["slow"]} scripts where it took over 1.10× PaSh's own time splits <code>cat</code>;
-so do {ex["cat_split_not_slower"]} that did not. The worst cases are {nm(ex["worst_id"])} at {ex["worst"]:.1f}× and spell at
-{ex["spell"]:.1f}× (a split <code>cat</code> and an unsplit <code>col</code>).</p>
-<p><mark>By design, the naive LLM was asked which commands could safely run in pieces and how to join them, with no advice on
-which splits would save time.</mark> Its files matched bash on all {F["naive-sed2"][1]} full-size scripts and all
-{S["naive-sed2"][1]} completed small-size scripts, and let PaSh split more scripts than PaSh's own files. What they lack is what
-PaSh's own files carry and PaSh itself does not have: a sense of cost (PaSh's own files never split <code>cat</code>). That is the
-expected shape for a control given no guidance, safe and thorough rather than economical; what an agent's files would need on top
-is cost knowledge, not safety.</p>
+<p><b>Where it cost time.</b> Every one of the {cn["slow"]} scripts where it took over 1.10× PaSh's own time splits
+<code>cat</code>; so do {ex["cat_split_not_slower"]} that did not. The worst cases are {nm(ex["worst_id"])} at {ex["worst"]:.1f}× and
+spell at {ex["spell"]:.1f}× (a split <code>cat</code> and an unsplit <code>col</code>).</p>
+<p><mark>The annotations answer one question: what may be split, and how the pieces are joined.</mark> They do not say which splits
+are profitable; that is a separate kind of annotation, deferred for now (Michael Greenberg, 15 December). On the question they do
+answer, the naive LLM's files are right throughout, <code>cat</code> included: they matched bash on all {F["naive-sed2"][1]}
+full-size scripts and all {S["naive-sed2"][1]} completed small-size scripts, and allowed more splits than PaSh's own files. It was
+given no guidance on cost, by design. The time it lost is the price of making every correct split, which PaSh's own files avoid for
+<code>cat</code> by leaving it out.{q4_nocat}</p>
 </div>
 
 <div class="item">
-<p class="q"><span class="n">5</span><span>"Is the <code>cat</code> explanation proven?"</span></p>
-<p>No, not yet. It fits: all {cn["slow"]} slower scripts split <code>cat</code>, PaSh's compiled plans show the extra stage, and
-without that split {ex["no_cat_level"]} scripts came within {ex["no_cat_level_pct"]}% of PaSh's own time and COVID 5 was faster.
-But no run isolates the cost: Unix50 14 splits <code>cat</code> too and still wins on <code>awk</code>. The test: the naive LLM's
-files with only the <code>cat</code> permission withheld (the files themselves stay as written), rerun on the slower scripts, to
-measure how much of each gap disappears. Not run yet: one node, about half a day.</p>
+{q5_html}
 </div>
 </div>
 
 <h2>What we did</h2>
 <dl class="facts">
+ {facts_rung7}
  <dt>The three sets</dt><dd>PaSh's own annotation files. The naive LLM's: written by a fresh Claude Code session given a problem
  statement, two format descriptions and four worked examples, with no guidance on what is worth splitting; PaSh's own files fill
  the commands it has none for. Caruca's: its PaSh files for every command it converts, PaSh's own filling the gaps.</dd>
@@ -350,7 +424,7 @@ measure how much of each gap disappears. Not run yet: one node, about half a day
 <p class="read">each row is one script from the PaSh paper; further right is faster than bash. A hollow dot is today's PaSh, a
 black dot our fixed copy; a red ring marks a script the fix turned from plain bash into a parallel run.</p>
 <figure><img src="figures/fix.svg" alt="Speedup over bash of the paper's 14 Classics and COVID scripts under today's PaSh, the fixed copy and the 2022 code">
-<figcaption><b>Figure 2.</b> The paper's Classics and COVID scripts at the paper's input sizes. Today's PaSh runs
+<figcaption><b>Figure 3.</b> The paper's Classics and COVID scripts at the paper's input sizes. Today's PaSh runs
 {N["paper_bash_scripts"]["unpatched"]} of 14 as plain bash; the fixed copy only {N["paper_bash_scripts"]["patched"]}: spell, whose
 <code>iconv</code> has no annotation today, and bi-grams, which sources a helper file. On COVID the fixed copy stays below the
 2022 code because today's sort annotation also refuses to parallelize <code>sort -u</code>, a third difference we have not changed.
@@ -360,7 +434,7 @@ Where all three versions run in parallel their speedups agree within {math.ceil(
 <p class="read">each bar is the share of completed scripts whose output was exactly bash's output. A full bar means every
 completed script matched bash.</p>
 <figure><img src="figures/accuracy.svg" alt="Share of scripts with bash's output, per annotation set, small and full inputs">
-<figcaption><b>Figure 3.</b> Scripts that ran to completion under each set; left: Koala's small inputs, right: full inputs.
+<figcaption><b>Figure 4.</b> Scripts that ran to completion under each set; left: Koala's small inputs, right: full inputs.
 Caruca's wrong answers at full size ({short(fs["caruca-pash-all"]["wrong_ids"])}) have the same shapes as in our November run on 8 cores:
 its files let PaSh split <code>sed</code> line addresses, <code>uniq</code> and <code>tr -d</code> in ways that change the output.</figcaption></figure></section>
 
@@ -368,13 +442,13 @@ its files let PaSh split <code>sed</code> line addresses, <code>uniq</code> and 
 <p class="read">each dot is one script at full input size. Right of the "bash" line (the green side) is faster than plain bash; the
 black tick is the typical script; the number on the right counts the scripts faster than bash by more than 5%.</p>
 <figure><img src="figures/scripts_vs_bash_full.svg" alt="Speed of each script against plain bash at full input size, per annotation set">
-<figcaption><b>Figure 4.</b> Koala's full inputs (1 to 157 GB), {nf} scripts. Typical script: PaSh's own files
+<figcaption><b>Figure 5.</b> Koala's full inputs (1 to 157 GB), {nf} scripts. Typical script: PaSh's own files
 {x(fs["pash-own"]["vs_bash_geomean"])}, the naive LLM's {x(fs["naive-sed2"]["vs_bash_geomean"])}, Caruca's
 {x(fs["caruca-pash-all"]["vs_bash_geomean"])} the speed of bash.</figcaption></figure></section>
 <section class="block">
 <p class="read">each dot is the typical script of one group under one set; left panel small inputs, right panel full inputs.</p>
 <figure><img src="figures/vs_bash.svg" alt="Typical speed against bash per group of scripts, per annotation set, small and full inputs">
-<figcaption><b>Figure 5.</b> PaSh needs work to amortize: about half a second to start a script and about a third of a second for
+<figcaption><b>Figure 6.</b> PaSh needs work to amortize: about half a second to start a script and about a third of a second for
 each loop pass it compiles. At small sizes (10 to 130 MB for most scripts) that cost dominates and only COVID gains; the 1,060-pass
 NLP loops lose badly under every set (the 2022 PaSh too) and have no full-size run. At full size the one-liners gain most,
 {x(full["groups"]["oneliners"]["pash-own"]["median"], 1)} with PaSh's own files.</figcaption></figure></section>
@@ -383,7 +457,7 @@ NLP loops lose badly under every set (the 2022 PaSh too) and have no full-size r
 <p class="read">each dot is one script at full input size. The shaded band is "as fast as PaSh's own files"; dots to the right took
 longer. The black tick is the typical script.</p>
 <figure><img src="figures/vs_own_full.svg" alt="Time of each script under the naive LLM's and Caruca's files, divided by its time under PaSh's own files">
-<figcaption><b>Figure 6.</b> Time under each set divided by the time under PaSh's own files, Koala's full inputs,
+<figcaption><b>Figure 7.</b> Time under each set divided by the time under PaSh's own files, Koala's full inputs,
 {naive_own["vs_own_n"]} scripts. At small size the gap is smaller: {x(ss["naive-sed2"]["vs_own_geomean"])} for the naive LLM's
 files, {x(ss["caruca-pash-all"]["vs_own_geomean"])} for Caruca's.</figcaption></figure></section>
 <div class="callout">{pen_svg}

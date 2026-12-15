@@ -1,0 +1,513 @@
+=== modes=plain bash=5.1.8
+=== job === host=b004 date=2026-12-15T11:01:09-05:00 job=1347164 partition=bigmem cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=3 sets="bash pash-own naive-sed2-nocat caruca-pash-all-nocat" results=rung7/2026-12-15_110109_1347164_r7-unix-p pash=42a8b87-fixed size=--full prep=/home/tdagan/t025/rung7_prep groups=unixfun slice=1/1
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          33         612           0         367         973
+/dev/sda3      xfs     20G  5.7G   15G  29% /tmp
+tmpfs          tmpfs  806G   12M  806G   1% /dev/shm
+mmfs1          gpfs   1.2P  558T  606T  48% /mmfs1
+ 11:01:09 up 189 days, 22:19,  1 user,  load average: 54.09, 54.04, 52.12
+JOBID USER CPUS STATE
+1347164 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+caruca-pash-all-nocat
+naive-sed2
+naive-sed2-nocat
+pash-own
+pash-own-copy
+=== scripts in this job (34) === unixfun/1 unixfun/2 unixfun/3 unixfun/4 unixfun/5 unixfun/6 unixfun/7 unixfun/8 unixfun/9 unixfun/10 unixfun/11 unixfun/12 unixfun/13 unixfun/14 unixfun/15 unixfun/16 unixfun/17 unixfun/18 unixfun/19 unixfun/20 unixfun/21 unixfun/23 unixfun/24 unixfun/25 unixfun/26 unixfun/28 unixfun/29 unixfun/30 unixfun/31 unixfun/32 unixfun/33 unixfun/34 unixfun/35 unixfun/36
+=== answers === 2026-12-15T11:01:09-05:00
+answers unixfun/1: 2 distinct command lines
+answers unixfun/2: 3 distinct command lines
+answers unixfun/3: 3 distinct command lines
+answers unixfun/4: 5 distinct command lines
+answers unixfun/5: 3 distinct command lines
+answers unixfun/6: 5 distinct command lines
+answers unixfun/7: 4 distinct command lines
+answers unixfun/8: 5 distinct command lines
+answers unixfun/9: 7 distinct command lines
+answers unixfun/10: 10 distinct command lines
+answers unixfun/11: 10 distinct command lines
+answers unixfun/12: 10 distinct command lines
+answers unixfun/13: 4 distinct command lines
+answers unixfun/14: 4 distinct command lines
+answers unixfun/15: 4 distinct command lines
+answers unixfun/16: 8 distinct command lines
+answers unixfun/17: 6 distinct command lines
+answers unixfun/18: 4 distinct command lines
+answers unixfun/19: 5 distinct command lines
+answers unixfun/20: 5 distinct command lines
+answers unixfun/21: 4 distinct command lines
+answers unixfun/23: 6 distinct command lines
+answers unixfun/24: 3 distinct command lines
+answers unixfun/25: 3 distinct command lines
+answers unixfun/26: 6 distinct command lines
+answers unixfun/28: 8 distinct command lines
+answers unixfun/29: 4 distinct command lines
+answers unixfun/30: 9 distinct command lines
+answers unixfun/31: 9 distinct command lines
+answers unixfun/32: 5 distinct command lines
+answers unixfun/33: 4 distinct command lines
+answers unixfun/34: 8 distinct command lines
+answers unixfun/35: 3 distinct command lines
+answers unixfun/36: 9 distinct command lines
+=== batch === 2026-12-15T11:14:59-05:00 answers_rc=0
+unixfun/1 bash                 plain        r1 reference            9.100s same=True koala=False split=None
+unixfun/1 pash-own             plain        r1 split                4.051s same=True koala=False split=['cut']
+unixfun/1 naive-sed2-nocat     plain        r1 split                3.745s same=True koala=False split=['cut']
+unixfun/1 caruca-pash-all-nocat plain        r1 split                3.839s same=True koala=False split=['cut']
+unixfun/1 bash                 plain        r2 reference            9.055s same=True koala=False split=None
+unixfun/1 naive-sed2-nocat     plain        r2 split                3.678s same=True koala=False split=['cut']
+unixfun/1 caruca-pash-all-nocat plain        r2 split                3.695s same=True koala=False split=['cut']
+unixfun/1 pash-own             plain        r2 split                3.631s same=True koala=False split=['cut']
+unixfun/1 bash                 plain        r3 reference            9.053s same=True koala=False split=None
+unixfun/1 caruca-pash-all-nocat plain        r3 split                3.592s same=True koala=False split=['cut']
+unixfun/1 pash-own             plain        r3 split                3.629s same=True koala=False split=['cut']
+unixfun/1 naive-sed2-nocat     plain        r3 split                3.672s same=True koala=False split=['cut']
+{'start': '2026-12-15 11:14:59 -0500', 'end': '2026-12-15 11:16:24 -0500'}
+unixfun/2 bash                 plain        r1 reference           59.531s same=True koala=False split=None
+unixfun/2 pash-own             plain        r1 split               12.132s same=True koala=False split=['cut', 'sort']
+unixfun/2 naive-sed2-nocat     plain        r1 split               12.241s same=True koala=False split=['cut', 'sort']
+unixfun/2 caruca-pash-all-nocat plain        r1 split               54.959s same=True koala=False split=['cut']
+unixfun/2 bash                 plain        r2 reference           59.747s same=True koala=False split=None
+unixfun/2 naive-sed2-nocat     plain        r2 split               12.196s same=True koala=False split=['cut', 'sort']
+unixfun/2 caruca-pash-all-nocat plain        r2 split               54.569s same=True koala=False split=['cut']
+unixfun/2 pash-own             plain        r2 split               12.166s same=True koala=False split=['cut', 'sort']
+unixfun/2 bash                 plain        r3 reference           59.794s same=True koala=False split=None
+unixfun/2 caruca-pash-all-nocat plain        r3 split               54.647s same=True koala=False split=['cut']
+unixfun/2 pash-own             plain        r3 split               12.241s same=True koala=False split=['cut', 'sort']
+unixfun/2 naive-sed2-nocat     plain        r3 split               12.324s same=True koala=False split=['cut', 'sort']
+{'start': '2026-12-15 11:16:24 -0500', 'end': '2026-12-15 11:23:44 -0500'}
+unixfun/3 bash                 plain        r1 reference            0.070s same=True koala=True split=None
+unixfun/3 pash-own             plain        r1 split                0.493s same=True koala=True split=['cut']
+unixfun/3 naive-sed2-nocat     plain        r1 split                0.521s same=True koala=True split=['cut']
+unixfun/3 caruca-pash-all-nocat plain        r1 split                0.488s same=True koala=True split=['cut']
+unixfun/3 bash                 plain        r2 reference            0.005s same=True koala=True split=None
+unixfun/3 naive-sed2-nocat     plain        r2 split                0.521s same=True koala=True split=['cut']
+unixfun/3 caruca-pash-all-nocat plain        r2 split                0.484s same=True koala=True split=['cut']
+unixfun/3 pash-own             plain        r2 split                0.483s same=True koala=True split=['cut']
+unixfun/3 bash                 plain        r3 reference            0.005s same=True koala=True split=None
+unixfun/3 caruca-pash-all-nocat plain        r3 split                0.484s same=True koala=True split=['cut']
+unixfun/3 pash-own             plain        r3 split                0.485s same=True koala=True split=['cut']
+unixfun/3 naive-sed2-nocat     plain        r3 split                0.522s same=True koala=True split=['cut']
+{'start': '2026-12-15 11:23:44 -0500', 'end': '2026-12-15 11:23:49 -0500'}
+unixfun/4 bash                 plain        r1 reference           58.029s same=True koala=False split=None
+unixfun/4 pash-own             plain        r1 split               11.416s same=True koala=False split=['cut', 'sort']
+unixfun/4 naive-sed2-nocat     plain        r1 split               11.417s same=True koala=False split=['cut', 'sort']
+unixfun/4 caruca-pash-all-nocat plain        r1 fell back to bash   58.504s same=True koala=False split=[]
+unixfun/4 bash                 plain        r2 reference           58.148s same=True koala=False split=None
+unixfun/4 naive-sed2-nocat     plain        r2 split               11.451s same=True koala=False split=['cut', 'sort']
+unixfun/4 caruca-pash-all-nocat plain        r2 fell back to bash   58.413s same=True koala=False split=[]
+unixfun/4 pash-own             plain        r2 split               11.419s same=True koala=False split=['cut', 'sort']
+unixfun/4 bash                 plain        r3 reference           57.894s same=True koala=False split=None
+unixfun/4 caruca-pash-all-nocat plain        r3 fell back to bash   58.391s same=True koala=False split=[]
+unixfun/4 pash-own             plain        r3 split               11.394s same=True koala=False split=['cut', 'sort']
+unixfun/4 naive-sed2-nocat     plain        r3 split               11.492s same=True koala=False split=['cut', 'sort']
+{'start': '2026-12-15 11:23:49 -0500', 'end': '2026-12-15 11:30:48 -0500'}
+unixfun/5 bash                 plain        r1 reference            7.873s same=True koala=False split=None
+unixfun/5 pash-own             plain        r1 split                3.618s same=True koala=False split=['cut', 'tr']
+unixfun/5 naive-sed2-nocat     plain        r1 split                3.631s same=True koala=False split=['cut', 'tr']
+unixfun/5 caruca-pash-all-nocat plain        r1 split                3.624s same=True koala=False split=['cut', 'tr']
+unixfun/5 bash                 plain        r2 reference            7.763s same=True koala=False split=None
+unixfun/5 naive-sed2-nocat     plain        r2 split                3.655s same=True koala=False split=['cut', 'tr']
+unixfun/5 caruca-pash-all-nocat plain        r2 split                3.612s same=True koala=False split=['cut', 'tr']
+unixfun/5 pash-own             plain        r2 split                3.642s same=True koala=False split=['cut', 'tr']
+unixfun/5 bash                 plain        r3 reference            7.759s same=True koala=False split=None
+unixfun/5 caruca-pash-all-nocat plain        r3 split                3.621s same=True koala=False split=['cut', 'tr']
+unixfun/5 pash-own             plain        r3 split                3.609s same=True koala=False split=['cut', 'tr']
+unixfun/5 naive-sed2-nocat     plain        r3 split                3.648s same=True koala=False split=['cut', 'tr']
+{'start': '2026-12-15 11:30:48 -0500', 'end': '2026-12-15 11:31:50 -0500'}
+unixfun/6 bash                 plain        r1 reference            9.016s same=True koala=False split=None
+unixfun/6 pash-own             plain        r1 split                4.148s same=True koala=False split=['cut', 'tr']
+unixfun/6 naive-sed2-nocat     plain        r1 split               13.386s same=True koala=False split=['cat', 'cut', 'tr']
+unixfun/6 caruca-pash-all-nocat plain        r1 split                3.913s same=True koala=False split=['cut', 'tr']
+unixfun/6 bash                 plain        r2 reference            8.425s same=True koala=False split=None
+unixfun/6 naive-sed2-nocat     plain        r2 split               13.288s same=True koala=False split=['cat', 'cut', 'tr']
+unixfun/6 caruca-pash-all-nocat plain        r2 split                3.887s same=True koala=False split=['cut', 'tr']
+unixfun/6 pash-own             plain        r2 split                4.048s same=True koala=False split=['cut', 'tr']
+unixfun/6 bash                 plain        r3 reference            8.464s same=True koala=False split=None
+unixfun/6 caruca-pash-all-nocat plain        r3 split                3.876s same=True koala=False split=['cut', 'tr']
+unixfun/6 pash-own             plain        r3 split                4.058s same=True koala=False split=['cut', 'tr']
+unixfun/6 naive-sed2-nocat     plain        r3 split               13.358s same=True koala=False split=['cat', 'cut', 'tr']
+{'start': '2026-12-15 11:31:50 -0500', 'end': '2026-12-15 11:33:23 -0500'}
+unixfun/7 bash                 plain        r1 reference           12.008s same=True koala=False split=None
+unixfun/7 pash-own             plain        r1 split                4.141s same=True koala=False split=['grep', 'tr']
+unixfun/7 naive-sed2-nocat     plain        r1 split                5.606s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/7 caruca-pash-all-nocat plain        r1 split                4.063s same=True koala=False split=['grep', 'tr']
+unixfun/7 bash                 plain        r2 reference           12.013s same=True koala=False split=None
+unixfun/7 naive-sed2-nocat     plain        r2 split                5.819s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/7 caruca-pash-all-nocat plain        r2 split                4.059s same=True koala=False split=['grep', 'tr']
+unixfun/7 pash-own             plain        r2 split                4.030s same=True koala=False split=['grep', 'tr']
+unixfun/7 bash                 plain        r3 reference           12.031s same=True koala=False split=None
+unixfun/7 caruca-pash-all-nocat plain        r3 split                4.079s same=True koala=False split=['grep', 'tr']
+unixfun/7 pash-own             plain        r3 split                4.084s same=True koala=False split=['grep', 'tr']
+unixfun/7 naive-sed2-nocat     plain        r3 split                5.776s same=True koala=False split=['cat', 'grep', 'tr']
+{'start': '2026-12-15 11:33:23 -0500', 'end': '2026-12-15 11:34:42 -0500'}
+unixfun/8 bash                 plain        r1 reference            5.093s same=True koala=False split=None
+unixfun/8 pash-own             plain        r1 split                4.133s same=True koala=False split=['grep', 'tr']
+unixfun/8 naive-sed2-nocat     plain        r1 split                5.880s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/8 caruca-pash-all-nocat plain        r1 split                4.110s same=True koala=False split=['grep', 'tr']
+unixfun/8 bash                 plain        r2 reference            5.303s same=True koala=False split=None
+unixfun/8 naive-sed2-nocat     plain        r2 split                5.732s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/8 caruca-pash-all-nocat plain        r2 split                4.029s same=True koala=False split=['grep', 'tr']
+unixfun/8 pash-own             plain        r2 split                4.040s same=True koala=False split=['grep', 'tr']
+unixfun/8 bash                 plain        r3 reference            5.399s same=True koala=False split=None
+unixfun/8 caruca-pash-all-nocat plain        r3 split                4.045s same=True koala=False split=['grep', 'tr']
+unixfun/8 pash-own             plain        r3 split                4.102s same=True koala=False split=['grep', 'tr']
+unixfun/8 naive-sed2-nocat     plain        r3 split                5.726s same=True koala=False split=['cat', 'grep', 'tr']
+{'start': '2026-12-15 11:34:42 -0500', 'end': '2026-12-15 11:35:40 -0500'}
+unixfun/9 bash                 plain        r1 reference            5.356s same=True koala=False split=None
+unixfun/9 pash-own             plain        r1 split                4.547s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/9 naive-sed2-nocat     plain        r1 split                6.041s same=True koala=False split=['cat', 'cut', 'grep', 'tr']
+unixfun/9 caruca-pash-all-nocat plain        r1 split                4.552s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/9 bash                 plain        r2 reference            5.485s same=True koala=False split=None
+unixfun/9 naive-sed2-nocat     plain        r2 split                6.044s same=True koala=False split=['cat', 'cut', 'grep', 'tr']
+unixfun/9 caruca-pash-all-nocat plain        r2 split                4.399s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/9 pash-own             plain        r2 split                4.304s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/9 bash                 plain        r3 reference            5.413s same=True koala=False split=None
+unixfun/9 caruca-pash-all-nocat plain        r3 split                4.317s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/9 pash-own             plain        r3 split                4.273s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/9 naive-sed2-nocat     plain        r3 split                6.085s same=True koala=False split=['cat', 'cut', 'grep', 'tr']
+{'start': '2026-12-15 11:35:40 -0500', 'end': '2026-12-15 11:36:42 -0500'}
+unixfun/10 bash                 plain        r1 reference           11.083s same=True koala=False split=None
+unixfun/10 pash-own             plain        r1 split                6.355s same=True koala=False split=['cut', 'grep', 'sort', 'tr']
+unixfun/10 naive-sed2-nocat     plain        r1 split                8.081s same=True koala=False split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/10 caruca-pash-all-nocat plain        r1 fell back to bash   11.678s same=True koala=False split=[]
+unixfun/10 bash                 plain        r2 reference           11.155s same=True koala=False split=None
+unixfun/10 naive-sed2-nocat     plain        r2 split                8.197s same=True koala=False split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/10 caruca-pash-all-nocat plain        r2 fell back to bash   11.526s same=True koala=False split=[]
+unixfun/10 pash-own             plain        r2 split               11.274s same=True koala=False split=['cut', 'grep', 'sort', 'tr']
+unixfun/10 bash                 plain        r3 reference           11.032s same=True koala=False split=None
+unixfun/10 caruca-pash-all-nocat plain        r3 fell back to bash   11.524s same=True koala=False split=[]
+unixfun/10 pash-own             plain        r3 split                6.407s same=True koala=False split=['cut', 'grep', 'sort', 'tr']
+unixfun/10 naive-sed2-nocat     plain        r3 split                8.025s same=True koala=False split=['cat', 'cut', 'grep', 'sort', 'tr']
+{'start': '2026-12-15 11:36:42 -0500', 'end': '2026-12-15 11:38:40 -0500'}
+unixfun/11 bash                 plain        r1 reference           13.225s same=True koala=False split=None
+unixfun/11 pash-own             plain        r1 split               12.059s same=True koala=False split=['cut', 'grep', 'sort', 'tr']
+unixfun/11 naive-sed2-nocat     plain        r1 split                8.397s same=True koala=False split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/11 caruca-pash-all-nocat plain        r1 fell back to bash   13.475s same=True koala=False split=[]
+unixfun/11 bash                 plain        r2 reference           13.158s same=True koala=False split=None
+unixfun/11 naive-sed2-nocat     plain        r2 split                8.740s same=True koala=False split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/11 caruca-pash-all-nocat plain        r2 fell back to bash   13.550s same=True koala=False split=[]
+unixfun/11 pash-own             plain        r2 split               11.955s same=True koala=False split=['cut', 'grep', 'sort', 'tr']
+unixfun/11 bash                 plain        r3 reference           13.292s same=True koala=False split=None
+unixfun/11 caruca-pash-all-nocat plain        r3 fell back to bash   13.581s same=True koala=False split=[]
+unixfun/11 pash-own             plain        r3 split               12.029s same=True koala=False split=['cut', 'grep', 'sort', 'tr']
+unixfun/11 naive-sed2-nocat     plain        r3 split                8.475s same=True koala=False split=['cat', 'cut', 'grep', 'sort', 'tr']
+{'start': '2026-12-15 11:38:40 -0500', 'end': '2026-12-15 11:41:03 -0500'}
+unixfun/12 bash                 plain        r1 reference           55.019s same=True koala=True split=None
+unixfun/12 pash-own             plain        r1 split               12.424s same=True koala=True split=['cut', 'grep', 'sort', 'tr']
+unixfun/12 naive-sed2-nocat     plain        r1 split               14.114s same=True koala=True split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/12 caruca-pash-all-nocat plain        r1 fell back to bash   55.454s same=True koala=True split=[]
+unixfun/12 bash                 plain        r2 reference           55.106s same=True koala=True split=None
+unixfun/12 naive-sed2-nocat     plain        r2 split               13.892s same=True koala=True split=['cat', 'cut', 'grep', 'sort', 'tr']
+unixfun/12 caruca-pash-all-nocat plain        r2 fell back to bash   55.440s same=True koala=True split=[]
+unixfun/12 pash-own             plain        r2 split               12.373s same=True koala=True split=['cut', 'grep', 'sort', 'tr']
+unixfun/12 bash                 plain        r3 reference           55.258s same=True koala=True split=None
+unixfun/12 caruca-pash-all-nocat plain        r3 fell back to bash   55.590s same=True koala=True split=[]
+unixfun/12 pash-own             plain        r3 split               12.352s same=True koala=True split=['cut', 'grep', 'sort', 'tr']
+unixfun/12 naive-sed2-nocat     plain        r3 split               14.006s same=True koala=True split=['cat', 'cut', 'grep', 'sort', 'tr']
+{'start': '2026-12-15 11:41:03 -0500', 'end': '2026-12-15 11:47:55 -0500'}
+unixfun/13 bash                 plain        r1 reference            5.603s same=True koala=False split=None
+unixfun/13 pash-own             plain        r1 split                3.953s same=True koala=False split=['cut', 'grep']
+unixfun/13 naive-sed2-nocat     plain        r1 split                4.017s same=True koala=False split=['cut', 'grep']
+unixfun/13 caruca-pash-all-nocat plain        r1 split                3.980s same=True koala=False split=['cut', 'grep']
+unixfun/13 bash                 plain        r2 reference            5.593s same=True koala=False split=None
+unixfun/13 naive-sed2-nocat     plain        r2 split                4.005s same=True koala=False split=['cut', 'grep']
+unixfun/13 caruca-pash-all-nocat plain        r2 split                3.968s same=True koala=False split=['cut', 'grep']
+unixfun/13 pash-own             plain        r2 split                3.971s same=True koala=False split=['cut', 'grep']
+unixfun/13 bash                 plain        r3 reference            5.440s same=True koala=False split=None
+unixfun/13 caruca-pash-all-nocat plain        r3 split                3.963s same=True koala=False split=['cut', 'grep']
+unixfun/13 pash-own             plain        r3 split                3.992s same=True koala=False split=['cut', 'grep']
+unixfun/13 naive-sed2-nocat     plain        r3 split                3.997s same=True koala=False split=['cut', 'grep']
+{'start': '2026-12-15 11:47:55 -0500', 'end': '2026-12-15 11:49:00 -0500'}
+unixfun/14 bash                 plain        r1 reference          143.479s same=True koala=False split=None
+unixfun/14 pash-own             plain        r1 split               63.883s same=True koala=False split=['cut', 'sort']
+unixfun/14 naive-sed2-nocat     plain        r1 split               20.444s same=True koala=False split=['awk', 'cut', 'sort']
+unixfun/14 caruca-pash-all-nocat plain        r1 fell back to bash  144.290s same=True koala=False split=[]
+unixfun/14 bash                 plain        r2 reference          143.620s same=True koala=False split=None
+unixfun/14 naive-sed2-nocat     plain        r2 split               20.254s same=True koala=False split=['awk', 'cut', 'sort']
+unixfun/14 caruca-pash-all-nocat plain        r2 fell back to bash  144.115s same=True koala=False split=[]
+unixfun/14 pash-own             plain        r2 split               62.874s same=True koala=False split=['cut', 'sort']
+unixfun/14 bash                 plain        r3 reference          147.213s same=True koala=False split=None
+unixfun/14 caruca-pash-all-nocat plain        r3 fell back to bash  144.041s same=True koala=False split=[]
+unixfun/14 pash-own             plain        r3 split               62.697s same=True koala=False split=['cut', 'sort']
+unixfun/14 naive-sed2-nocat     plain        r3 split               20.424s same=True koala=False split=['awk', 'cut', 'sort']
+{'start': '2026-12-15 11:49:00 -0500', 'end': '2026-12-15 12:07:57 -0500'}
+unixfun/15 bash                 plain        r1 reference            8.128s same=True koala=False split=None
+unixfun/15 pash-own             plain        r1 split                3.766s same=True koala=False split=['cut', 'grep']
+unixfun/15 naive-sed2-nocat     plain        r1 split                3.803s same=True koala=False split=['cut', 'grep']
+unixfun/15 caruca-pash-all-nocat plain        r1 split                3.799s same=True koala=False split=['cut', 'grep']
+unixfun/15 bash                 plain        r2 reference            8.544s same=True koala=False split=None
+unixfun/15 naive-sed2-nocat     plain        r2 split                3.817s same=True koala=False split=['cut', 'grep']
+unixfun/15 caruca-pash-all-nocat plain        r2 split                3.831s same=True koala=False split=['cut', 'grep']
+unixfun/15 pash-own             plain        r2 split                3.849s same=True koala=False split=['cut', 'grep']
+unixfun/15 bash                 plain        r3 reference            8.416s same=True koala=False split=None
+unixfun/15 caruca-pash-all-nocat plain        r3 split                3.792s same=True koala=False split=['cut', 'grep']
+unixfun/15 pash-own             plain        r3 split                3.780s same=True koala=False split=['cut', 'grep']
+unixfun/15 naive-sed2-nocat     plain        r3 split                3.765s same=True koala=False split=['cut', 'grep']
+{'start': '2026-12-15 12:07:57 -0500', 'end': '2026-12-15 12:08:58 -0500'}
+unixfun/16 bash                 plain        r1 reference           38.599s same=True koala=True split=None
+unixfun/16 pash-own             plain        r1 split                7.601s same=True koala=True split=['cut', 'sort']
+unixfun/16 naive-sed2-nocat     plain        r1 split                7.647s same=True koala=True split=['cut', 'sort']
+unixfun/16 caruca-pash-all-nocat plain        r1 fell back to bash   38.884s same=True koala=True split=[]
+unixfun/16 bash                 plain        r2 reference           38.528s same=True koala=True split=None
+unixfun/16 naive-sed2-nocat     plain        r2 split                7.578s same=True koala=True split=['cut', 'sort']
+unixfun/16 caruca-pash-all-nocat plain        r2 fell back to bash   38.954s same=True koala=True split=[]
+unixfun/16 pash-own             plain        r2 split                7.583s same=True koala=True split=['cut', 'sort']
+unixfun/16 bash                 plain        r3 reference           38.738s same=True koala=True split=None
+unixfun/16 caruca-pash-all-nocat plain        r3 fell back to bash   38.977s same=True koala=True split=[]
+unixfun/16 pash-own             plain        r3 split                7.539s same=True koala=True split=['cut', 'sort']
+unixfun/16 naive-sed2-nocat     plain        r3 split                7.630s same=True koala=True split=['cut', 'sort']
+{'start': '2026-12-15 12:08:58 -0500', 'end': '2026-12-15 12:13:37 -0500'}
+unixfun/17 bash                 plain        r1 reference           37.218s same=True koala=True split=None
+unixfun/17 pash-own             plain        r1 split                7.579s same=True koala=True split=['cut', 'sed', 'sort']
+unixfun/17 naive-sed2-nocat     plain        r1 split                7.793s same=True koala=True split=['cut', 'sed', 'sort']
+unixfun/17 caruca-pash-all-nocat plain        r1 fell back to bash   37.733s same=True koala=True split=[]
+unixfun/17 bash                 plain        r2 reference           37.375s same=True koala=True split=None
+unixfun/17 naive-sed2-nocat     plain        r2 split                7.649s same=True koala=True split=['cut', 'sed', 'sort']
+unixfun/17 caruca-pash-all-nocat plain        r2 fell back to bash   37.527s same=True koala=True split=[]
+unixfun/17 pash-own             plain        r2 split                7.532s same=True koala=True split=['cut', 'sed', 'sort']
+unixfun/17 bash                 plain        r3 reference           37.496s same=True koala=True split=None
+unixfun/17 caruca-pash-all-nocat plain        r3 fell back to bash   37.500s same=True koala=True split=[]
+unixfun/17 pash-own             plain        r3 split                7.612s same=True koala=True split=['cut', 'sed', 'sort']
+unixfun/17 naive-sed2-nocat     plain        r3 split                7.616s same=True koala=True split=['cut', 'sed', 'sort']
+{'start': '2026-12-15 12:13:37 -0500', 'end': '2026-12-15 12:18:09 -0500'}
+unixfun/18 bash                 plain        r1 reference            2.672s same=True koala=False split=None
+unixfun/18 pash-own             plain        r1 split                3.699s same=True koala=False split=['grep', 'tr']
+unixfun/18 naive-sed2-nocat     plain        r1 split                5.573s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/18 caruca-pash-all-nocat plain        r1 split                3.748s same=True koala=False split=['grep', 'tr']
+unixfun/18 bash                 plain        r2 reference            3.120s same=True koala=False split=None
+unixfun/18 naive-sed2-nocat     plain        r2 split                5.430s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/18 caruca-pash-all-nocat plain        r2 split                3.682s same=True koala=False split=['grep', 'tr']
+unixfun/18 pash-own             plain        r2 split                3.673s same=True koala=False split=['grep', 'tr']
+unixfun/18 bash                 plain        r3 reference            3.298s same=True koala=False split=None
+unixfun/18 caruca-pash-all-nocat plain        r3 split                3.753s same=True koala=False split=['grep', 'tr']
+unixfun/18 pash-own             plain        r3 split                3.737s same=True koala=False split=['grep', 'tr']
+unixfun/18 naive-sed2-nocat     plain        r3 split                5.351s same=True koala=False split=['cat', 'grep', 'tr']
+{'start': '2026-12-15 12:18:09 -0500', 'end': '2026-12-15 12:18:57 -0500'}
+unixfun/19 bash                 plain        r1 reference            3.445s same=True koala=False split=None
+unixfun/19 pash-own             plain        r1 split                3.633s same=True koala=False split=['cut', 'grep']
+unixfun/19 naive-sed2-nocat     plain        r1 split                3.660s same=True koala=False split=['awk', 'cut', 'grep']
+unixfun/19 caruca-pash-all-nocat plain        r1 split                3.676s same=True koala=False split=['cut', 'grep']
+unixfun/19 bash                 plain        r2 reference            3.601s same=True koala=False split=None
+unixfun/19 naive-sed2-nocat     plain        r2 split                3.762s same=True koala=False split=['awk', 'cut', 'grep']
+unixfun/19 caruca-pash-all-nocat plain        r2 split                3.702s same=True koala=False split=['cut', 'grep']
+unixfun/19 pash-own             plain        r2 split                3.682s same=True koala=False split=['cut', 'grep']
+unixfun/19 bash                 plain        r3 reference            3.494s same=True koala=False split=None
+unixfun/19 caruca-pash-all-nocat plain        r3 split                3.686s same=True koala=False split=['cut', 'grep']
+unixfun/19 pash-own             plain        r3 split                3.635s same=True koala=False split=['cut', 'grep']
+unixfun/19 naive-sed2-nocat     plain        r3 split                3.644s same=True koala=False split=['awk', 'cut', 'grep']
+{'start': '2026-12-15 12:18:57 -0500', 'end': '2026-12-15 12:19:42 -0500'}
+unixfun/20 bash                 plain        r1 reference            0.006s same=True koala=True split=None
+unixfun/20 pash-own             plain        r1 split                0.634s same=True koala=True split=['cut', 'grep']
+unixfun/20 naive-sed2-nocat     plain        r1 split                0.640s same=True koala=True split=['cut', 'grep']
+unixfun/20 caruca-pash-all-nocat plain        r1 split                0.604s same=True koala=True split=['cut', 'grep']
+unixfun/20 bash                 plain        r2 reference            0.005s same=True koala=True split=None
+unixfun/20 naive-sed2-nocat     plain        r2 split                0.642s same=True koala=True split=['cut', 'grep']
+unixfun/20 caruca-pash-all-nocat plain        r2 split                0.606s same=True koala=True split=['cut', 'grep']
+unixfun/20 pash-own             plain        r2 split                0.604s same=True koala=True split=['cut', 'grep']
+unixfun/20 bash                 plain        r3 reference            0.005s same=True koala=True split=None
+unixfun/20 caruca-pash-all-nocat plain        r3 split                0.610s same=True koala=True split=['cut', 'grep']
+unixfun/20 pash-own             plain        r3 split                0.619s same=True koala=True split=['cut', 'grep']
+unixfun/20 naive-sed2-nocat     plain        r3 split                0.644s same=True koala=True split=['cut', 'grep']
+{'start': '2026-12-15 12:19:42 -0500', 'end': '2026-12-15 12:19:49 -0500'}
+unixfun/21 bash                 plain        r1 reference          214.251s same=True koala=False split=None
+unixfun/21 pash-own             plain        r1 split               64.856s same=True koala=False split=['sort', 'tr']
+unixfun/21 naive-sed2-nocat     plain        r1 split               66.013s same=True koala=False split=['cat', 'sort', 'tr']
+unixfun/21 caruca-pash-all-nocat plain        r1 compiled, nothing split 214.849s same=True koala=False split=[]
+unixfun/21 bash                 plain        r2 reference          214.279s same=True koala=False split=None
+unixfun/21 naive-sed2-nocat     plain        r2 split               66.140s same=True koala=False split=['cat', 'sort', 'tr']
+unixfun/21 caruca-pash-all-nocat plain        r2 compiled, nothing split 216.066s same=True koala=False split=[]
+unixfun/21 pash-own             plain        r2 split               64.726s same=True koala=False split=['sort', 'tr']
+unixfun/21 bash                 plain        r3 reference          215.420s same=True koala=False split=None
+unixfun/21 caruca-pash-all-nocat plain        r3 compiled, nothing split 215.120s same=True koala=False split=[]
+unixfun/21 pash-own             plain        r3 split               64.696s same=True koala=False split=['sort', 'tr']
+unixfun/21 naive-sed2-nocat     plain        r3 split               65.823s same=True koala=False split=['cat', 'sort', 'tr']
+{'start': '2026-12-15 12:19:49 -0500', 'end': '2026-12-15 12:47:52 -0500'}
+unixfun/23 bash                 plain        r1 reference            9.784s same=True koala=True split=None
+unixfun/23 pash-own             plain        r1 split                4.563s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/23 naive-sed2-nocat     plain        r1 split               29.349s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+unixfun/23 caruca-pash-all-nocat plain        r1 split                7.392s same=False koala=False split=['cut', 'grep', 'tr']
+unixfun/23 bash                 plain        r2 reference            9.577s same=True koala=True split=None
+unixfun/23 naive-sed2-nocat     plain        r2 split               29.458s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+unixfun/23 caruca-pash-all-nocat plain        r2 split                4.605s same=False koala=False split=['cut', 'grep', 'tr']
+unixfun/23 pash-own             plain        r2 split                4.555s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/23 bash                 plain        r3 reference            9.679s same=True koala=True split=None
+unixfun/23 caruca-pash-all-nocat plain        r3 split                8.017s same=False koala=False split=['cut', 'grep', 'tr']
+unixfun/23 pash-own             plain        r3 split                4.581s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/23 naive-sed2-nocat     plain        r3 split               29.457s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+{'start': '2026-12-15 12:47:52 -0500', 'end': '2026-12-15 12:50:24 -0500'}
+unixfun/24 bash                 plain        r1 reference            7.277s same=True koala=False split=None
+unixfun/24 pash-own             plain        r1 split                3.510s same=True koala=False split=['cut']
+unixfun/24 naive-sed2-nocat     plain        r1 split                9.820s same=True koala=False split=['cat', 'cut', 'tr']
+unixfun/24 caruca-pash-all-nocat plain        r1 split                3.584s same=True koala=False split=['cut', 'tr']
+unixfun/24 bash                 plain        r2 reference            7.289s same=True koala=False split=None
+unixfun/24 naive-sed2-nocat     plain        r2 split                9.799s same=True koala=False split=['cat', 'cut', 'tr']
+unixfun/24 caruca-pash-all-nocat plain        r2 split                3.621s same=True koala=False split=['cut', 'tr']
+unixfun/24 pash-own             plain        r2 split                3.523s same=True koala=False split=['cut']
+unixfun/24 bash                 plain        r3 reference            7.285s same=True koala=False split=None
+unixfun/24 caruca-pash-all-nocat plain        r3 split                3.609s same=True koala=False split=['cut', 'tr']
+unixfun/24 pash-own             plain        r3 split                3.489s same=True koala=False split=['cut']
+unixfun/24 naive-sed2-nocat     plain        r3 split                9.837s same=True koala=False split=['cat', 'cut', 'tr']
+{'start': '2026-12-15 12:50:24 -0500', 'end': '2026-12-15 12:51:39 -0500'}
+unixfun/25 bash                 plain        r1 reference            7.483s same=True koala=False split=None
+unixfun/25 pash-own             plain        r1 split                3.527s same=True koala=False split=['cut']
+unixfun/25 naive-sed2-nocat     plain        r1 split               11.332s same=True koala=False split=['cat', 'cut', 'tr']
+unixfun/25 caruca-pash-all-nocat plain        r1 split                3.620s same=True koala=False split=['cut', 'tr']
+unixfun/25 bash                 plain        r2 reference            7.363s same=True koala=False split=None
+unixfun/25 naive-sed2-nocat     plain        r2 split               11.293s same=True koala=False split=['cat', 'cut', 'tr']
+unixfun/25 caruca-pash-all-nocat plain        r2 split                3.623s same=True koala=False split=['cut', 'tr']
+unixfun/25 pash-own             plain        r2 split                3.533s same=True koala=False split=['cut']
+unixfun/25 bash                 plain        r3 reference            7.376s same=True koala=False split=None
+unixfun/25 caruca-pash-all-nocat plain        r3 split                3.607s same=True koala=False split=['cut', 'tr']
+unixfun/25 pash-own             plain        r3 split                3.532s same=True koala=False split=['cut']
+unixfun/25 naive-sed2-nocat     plain        r3 split               11.319s same=True koala=False split=['cat', 'cut', 'tr']
+{'start': '2026-12-15 12:51:39 -0500', 'end': '2026-12-15 12:53:02 -0500'}
+unixfun/26 bash                 plain        r1 reference           11.716s same=True koala=False split=None
+unixfun/26 pash-own             plain        r1 split               13.059s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/26 naive-sed2-nocat     plain        r1 split               25.125s same=True koala=False split=['cat', 'cut', 'grep', 'tr']
+unixfun/26 caruca-pash-all-nocat plain        r1 split                4.389s same=False koala=False split=['cut', 'grep', 'sed', 'tr']
+unixfun/26 bash                 plain        r2 reference           11.950s same=True koala=False split=None
+unixfun/26 naive-sed2-nocat     plain        r2 split               24.765s same=True koala=False split=['cat', 'cut', 'grep', 'tr']
+unixfun/26 caruca-pash-all-nocat plain        r2 split                4.368s same=False koala=False split=['cut', 'grep', 'sed', 'tr']
+unixfun/26 pash-own             plain        r2 split               12.811s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/26 bash                 plain        r3 reference           11.996s same=True koala=False split=None
+unixfun/26 caruca-pash-all-nocat plain        r3 split                4.386s same=False koala=False split=['cut', 'grep', 'sed', 'tr']
+unixfun/26 pash-own             plain        r3 split               12.800s same=True koala=False split=['cut', 'grep', 'tr']
+unixfun/26 naive-sed2-nocat     plain        r3 split               24.669s same=True koala=False split=['cat', 'cut', 'grep', 'tr']
+{'start': '2026-12-15 12:53:02 -0500', 'end': '2026-12-15 12:55:49 -0500'}
+unixfun/28 bash                 plain        r1 reference           10.366s same=True koala=False split=None
+unixfun/28 pash-own             plain        r1 split               11.546s same=True koala=False split=['grep', 'tr']
+unixfun/28 naive-sed2-nocat     plain        r1 split               33.384s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/28 caruca-pash-all-nocat plain        r1 split               16.306s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/28 bash                 plain        r2 reference           10.343s same=True koala=False split=None
+unixfun/28 naive-sed2-nocat     plain        r2 split               33.406s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/28 caruca-pash-all-nocat plain        r2 split               16.068s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/28 pash-own             plain        r2 split               11.551s same=True koala=False split=['grep', 'tr']
+unixfun/28 bash                 plain        r3 reference           10.333s same=True koala=False split=None
+unixfun/28 caruca-pash-all-nocat plain        r3 split               14.966s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/28 pash-own             plain        r3 split               11.537s same=True koala=False split=['grep', 'tr']
+unixfun/28 naive-sed2-nocat     plain        r3 split               33.474s same=True koala=False split=['cat', 'grep', 'tr']
+{'start': '2026-12-15 12:55:49 -0500', 'end': '2026-12-15 12:59:26 -0500'}
+unixfun/29 bash                 plain        r1 reference            8.027s same=True koala=False split=None
+unixfun/29 pash-own             plain        r1 split                9.830s same=True koala=False split=['tr']
+unixfun/29 naive-sed2-nocat     plain        r1 compiled, nothing split  15.781s same=True koala=False split=['cat', 'tr']
+unixfun/29 caruca-pash-all-nocat plain        r1 split                5.357s same=False koala=False split=['sed', 'tr']
+unixfun/29 bash                 plain        r2 reference            8.058s same=True koala=False split=None
+unixfun/29 naive-sed2-nocat     plain        r2 compiled, nothing split  15.944s same=True koala=False split=['cat', 'tr']
+unixfun/29 caruca-pash-all-nocat plain        r2 split                5.350s same=False koala=False split=['sed', 'tr']
+unixfun/29 pash-own             plain        r2 split                9.735s same=True koala=False split=['tr']
+unixfun/29 bash                 plain        r3 reference            8.060s same=True koala=False split=None
+unixfun/29 caruca-pash-all-nocat plain        r3 split                5.291s same=False koala=False split=['sed', 'tr']
+unixfun/29 pash-own             plain        r3 split                9.756s same=True koala=False split=['tr']
+unixfun/29 naive-sed2-nocat     plain        r3 compiled, nothing split  15.988s same=True koala=False split=['cat', 'tr']
+{'start': '2026-12-15 12:59:26 -0500', 'end': '2026-12-15 13:01:30 -0500'}
+unixfun/30 bash                 plain        r1 reference           15.198s same=True koala=False split=None
+unixfun/30 pash-own             plain        r1 split               16.111s same=True koala=False split=['grep', 'tr']
+unixfun/30 naive-sed2-nocat     plain        r1 split               31.569s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/30 caruca-pash-all-nocat plain        r1 split                6.249s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/30 bash                 plain        r2 reference           15.093s same=True koala=False split=None
+unixfun/30 naive-sed2-nocat     plain        r2 split               31.736s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/30 caruca-pash-all-nocat plain        r2 split                6.093s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/30 pash-own             plain        r2 split               15.971s same=True koala=False split=['grep', 'tr']
+unixfun/30 bash                 plain        r3 reference           15.144s same=True koala=False split=None
+unixfun/30 caruca-pash-all-nocat plain        r3 split                6.213s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/30 pash-own             plain        r3 split               16.159s same=True koala=False split=['grep', 'tr']
+unixfun/30 naive-sed2-nocat     plain        r3 split               31.910s same=True koala=False split=['cat', 'grep', 'tr']
+{'start': '2026-12-15 13:01:30 -0500', 'end': '2026-12-15 13:05:02 -0500'}
+unixfun/31 bash                 plain        r1 reference           15.180s same=True koala=False split=None
+unixfun/31 pash-own             plain        r1 split               16.002s same=True koala=False split=['grep', 'tr']
+unixfun/31 naive-sed2-nocat     plain        r1 split               31.683s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/31 caruca-pash-all-nocat plain        r1 split                6.378s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/31 bash                 plain        r2 reference           15.208s same=True koala=False split=None
+unixfun/31 naive-sed2-nocat     plain        r2 split               31.658s same=True koala=False split=['cat', 'grep', 'tr']
+unixfun/31 caruca-pash-all-nocat plain        r2 split                6.459s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/31 pash-own             plain        r2 split               16.042s same=True koala=False split=['grep', 'tr']
+unixfun/31 bash                 plain        r3 reference           15.162s same=True koala=False split=None
+unixfun/31 caruca-pash-all-nocat plain        r3 split                6.353s same=False koala=False split=['grep', 'sed', 'tr']
+unixfun/31 pash-own             plain        r3 split               15.940s same=True koala=False split=['grep', 'tr']
+unixfun/31 naive-sed2-nocat     plain        r3 split               31.624s same=True koala=False split=['cat', 'grep', 'tr']
+{'start': '2026-12-15 13:05:02 -0500', 'end': '2026-12-15 13:08:34 -0500'}
+unixfun/32 bash                 plain        r1 reference            5.231s same=True koala=False split=None
+unixfun/32 pash-own             plain        r1 split                6.461s same=True koala=False split=['cut', 'grep']
+unixfun/32 naive-sed2-nocat     plain        r1 split                6.357s same=True koala=False split=['cut', 'grep']
+unixfun/32 caruca-pash-all-nocat plain        r1 split                3.965s same=False koala=False split=['cut', 'grep', 'sed']
+unixfun/32 bash                 plain        r2 reference            4.080s same=True koala=False split=None
+unixfun/32 naive-sed2-nocat     plain        r2 split                6.482s same=True koala=False split=['cut', 'grep']
+unixfun/32 caruca-pash-all-nocat plain        r2 split                3.982s same=False koala=False split=['cut', 'grep', 'sed']
+unixfun/32 pash-own             plain        r2 split                6.446s same=True koala=False split=['cut', 'grep']
+unixfun/32 bash                 plain        r3 reference            4.418s same=True koala=False split=None
+unixfun/32 caruca-pash-all-nocat plain        r3 split                3.966s same=False koala=False split=['cut', 'grep', 'sed']
+unixfun/32 pash-own             plain        r3 split                6.728s same=True koala=False split=['cut', 'grep']
+unixfun/32 naive-sed2-nocat     plain        r3 split                6.702s same=True koala=False split=['cut', 'grep']
+{'start': '2026-12-15 13:08:34 -0500', 'end': '2026-12-15 13:09:40 -0500'}
+unixfun/33 bash                 plain        r1 reference            4.148s same=True koala=False split=None
+unixfun/33 pash-own             plain        r1 split                6.787s same=True koala=False split=['cut', 'grep']
+unixfun/33 naive-sed2-nocat     plain        r1 split                6.441s same=True koala=False split=['cut', 'grep']
+unixfun/33 caruca-pash-all-nocat plain        r1 split                3.959s same=False koala=False split=['cut', 'grep', 'sed']
+unixfun/33 bash                 plain        r2 reference            4.100s same=True koala=False split=None
+unixfun/33 naive-sed2-nocat     plain        r2 split                6.323s same=True koala=False split=['cut', 'grep']
+unixfun/33 caruca-pash-all-nocat plain        r2 split                4.003s same=False koala=False split=['cut', 'grep', 'sed']
+unixfun/33 pash-own             plain        r2 split                6.265s same=True koala=False split=['cut', 'grep']
+unixfun/33 bash                 plain        r3 reference            4.358s same=True koala=False split=None
+unixfun/33 caruca-pash-all-nocat plain        r3 split                3.942s same=False koala=False split=['cut', 'grep', 'sed']
+unixfun/33 pash-own             plain        r3 split                6.718s same=True koala=False split=['cut', 'grep']
+unixfun/33 naive-sed2-nocat     plain        r3 split                6.660s same=True koala=False split=['cut', 'grep']
+{'start': '2026-12-15 13:09:40 -0500', 'end': '2026-12-15 13:10:45 -0500'}
+unixfun/34 bash                 plain        r1 reference            0.006s same=True koala=True split=None
+unixfun/34 pash-own             plain        r1 fell back to bash    0.309s same=True koala=True split=[]
+unixfun/34 naive-sed2-nocat     plain        r1 split                1.132s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+unixfun/34 caruca-pash-all-nocat plain        r1 split                0.862s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/34 bash                 plain        r2 reference            0.005s same=True koala=True split=None
+unixfun/34 naive-sed2-nocat     plain        r2 split                1.132s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+unixfun/34 caruca-pash-all-nocat plain        r2 split                0.858s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/34 pash-own             plain        r2 fell back to bash    0.307s same=True koala=True split=[]
+unixfun/34 bash                 plain        r3 reference            0.005s same=True koala=True split=None
+unixfun/34 caruca-pash-all-nocat plain        r3 split                0.847s same=True koala=True split=['cut', 'grep', 'tr']
+unixfun/34 pash-own             plain        r3 fell back to bash    0.307s same=True koala=True split=[]
+unixfun/34 naive-sed2-nocat     plain        r3 split                1.130s same=True koala=True split=['cat', 'cut', 'grep', 'tr']
+{'start': '2026-12-15 13:10:45 -0500', 'end': '2026-12-15 13:10:53 -0500'}
+unixfun/35 bash                 plain        r1 reference            1.868s same=True koala=False split=None
+unixfun/35 pash-own             plain        r1 split                3.537s same=True koala=False split=['cut', 'grep']
+unixfun/35 naive-sed2-nocat     plain        r1 split                3.621s same=True koala=False split=['cut', 'grep']
+unixfun/35 caruca-pash-all-nocat plain        r1 split                3.574s same=True koala=False split=['cut', 'grep']
+unixfun/35 bash                 plain        r2 reference            1.914s same=True koala=False split=None
+unixfun/35 naive-sed2-nocat     plain        r2 split                3.617s same=True koala=False split=['cut', 'grep']
+unixfun/35 caruca-pash-all-nocat plain        r2 split                3.583s same=True koala=False split=['cut', 'grep']
+unixfun/35 pash-own             plain        r2 split                3.579s same=True koala=False split=['cut', 'grep']
+unixfun/35 bash                 plain        r3 reference            1.491s same=True koala=False split=None
+unixfun/35 caruca-pash-all-nocat plain        r3 split                3.547s same=True koala=False split=['cut', 'grep']
+unixfun/35 pash-own             plain        r3 split                3.542s same=True koala=False split=['cut', 'grep']
+unixfun/35 naive-sed2-nocat     plain        r3 split                3.604s same=True koala=False split=['cut', 'grep']
+{'start': '2026-12-15 13:10:53 -0500', 'end': '2026-12-15 13:11:31 -0500'}
+unixfun/36 bash                 plain        r1 reference           11.400s same=True koala=False split=None
+unixfun/36 pash-own             plain        r1 fell back to bash   11.686s same=True koala=False split=[]
+unixfun/36 naive-sed2-nocat     plain        r1 split                4.865s same=True koala=False split=['cut', 'sort']
+unixfun/36 caruca-pash-all-nocat plain        r1 fell back to bash   11.690s same=True koala=False split=[]
+unixfun/36 bash                 plain        r2 reference           11.318s same=True koala=False split=None
+unixfun/36 naive-sed2-nocat     plain        r2 split                4.960s same=True koala=False split=['cut', 'sort']
+unixfun/36 caruca-pash-all-nocat plain        r2 fell back to bash   11.718s same=True koala=False split=[]
+unixfun/36 pash-own             plain        r2 fell back to bash   11.711s same=True koala=False split=[]
+unixfun/36 bash                 plain        r3 reference           11.382s same=True koala=False split=None
+unixfun/36 caruca-pash-all-nocat plain        r3 fell back to bash   11.652s same=True koala=False split=[]
+unixfun/36 pash-own             plain        r3 fell back to bash   11.674s same=True koala=False split=[]
+unixfun/36 naive-sed2-nocat     plain        r3 split                4.806s same=True koala=False split=['cut', 'sort']
+{'start': '2026-12-15 13:11:31 -0500', 'end': '2026-12-15 13:13:31 -0500'}
+BATCH DONE
+=== rows === 408 result rows; batch errors: 0
+=== sacct ===
+JobID|Elapsed|TotalCPU|MaxRSS|NCPUS|NodeList|State
+1347164|02:12:22|00:00:00||64|b004|RUNNING
+1347164.batch|02:12:22|00:00:00||64|b004|RUNNING
+1347164.extern|02:12:22|00:00:00||64|b004|RUNNING
+=== exit === answers_rc=0 run_rc=0 results=rung7/2026-12-15_110109_1347164_r7-unix-p

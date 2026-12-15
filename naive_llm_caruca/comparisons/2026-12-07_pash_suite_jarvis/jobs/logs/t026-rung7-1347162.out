@@ -1,0 +1,123 @@
+=== modes=plain bash=5.1.8
+=== job === host=b003 date=2026-12-15T11:01:06-05:00 job=1347162 partition=bigmem cpus=64 mem_mb=256000 time_limit=22:00:00 width=16 reps=3 sets="bash pash-own naive-sed2-nocat caruca-pash-all-nocat" results=rung7/2026-12-15_110106_1347162_r7-one-p pash=42a8b87-fixed size=--full prep=/home/tdagan/t025/rung7_prep groups=oneliners slice=1/1
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          31         596           0         385         976
+/dev/sda3      xfs     20G  3.2G   17G  16% /tmp
+tmpfs          tmpfs  806G   26M  806G   1% /dev/shm
+mmfs1          gpfs   1.2P  558T  606T  48% /mmfs1
+ 11:01:06 up 189 days, 22:19,  0 users,  load average: 0.01, 0.04, 5.97
+JOBID USER CPUS STATE
+1347162 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+caruca-pash-all-nocat
+naive-sed2
+naive-sed2-nocat
+pash-own
+pash-own-copy
+=== scripts in this job (12) === oneliners/nfa-regex oneliners/sort oneliners/top-n oneliners/wf oneliners/spell oneliners/diff oneliners/bi-grams oneliners/set-diff oneliners/sort-sort oneliners/uniq-ips oneliners/comm oneliners/opt-parallel
+=== answers === 2026-12-15T11:01:06-05:00
+answers oneliners/nfa-regex: 3 distinct command lines
+answers oneliners/sort: 2 distinct command lines
+answers oneliners/top-n: 8 distinct command lines
+answers oneliners/wf: 7 distinct command lines
+answers oneliners/spell: 9 distinct command lines
+answers oneliners/diff: 7 distinct command lines
+answers oneliners/bi-grams: 13 distinct command lines
+answers oneliners/set-diff: 7 distinct command lines
+answers oneliners/sort-sort: 4 distinct command lines
+answers oneliners/uniq-ips: 3 distinct command lines
+answers oneliners/comm: 1 distinct command lines
+answers oneliners/opt-parallel: 2 distinct command lines
+=== batch === 2026-12-15T11:52:48-05:00 answers_rc=0
+oneliners/nfa-regex bash                 plain        r1 reference          1999.387s same=True koala=False split=None
+oneliners/nfa-regex pash-own             plain        r1 split              127.760s same=True koala=False split=['grep', 'tr']
+oneliners/nfa-regex naive-sed2-nocat     plain        r1 split              127.791s same=True koala=False split=['grep', 'tr']
+oneliners/nfa-regex caruca-pash-all-nocat plain        r1 split              127.793s same=True koala=False split=['grep', 'tr']
+oneliners/nfa-regex bash                 plain        r2 reference          1998.744s same=True koala=False split=None
+oneliners/nfa-regex naive-sed2-nocat     plain        r2 split              127.801s same=True koala=False split=['grep', 'tr']
+oneliners/nfa-regex caruca-pash-all-nocat plain        r2 split              127.804s same=True koala=False split=['grep', 'tr']
+oneliners/nfa-regex pash-own             plain        r2 split              127.717s same=True koala=False split=['grep', 'tr']
+oneliners/nfa-regex bash                 plain        r3 reference          2000.192s same=True koala=False split=None
+oneliners/nfa-regex caruca-pash-all-nocat plain        r3 split              127.804s same=True koala=False split=['grep', 'tr']
+oneliners/nfa-regex pash-own             plain        r3 split              127.721s same=True koala=False split=['grep', 'tr']
+oneliners/nfa-regex naive-sed2-nocat     plain        r3 split              127.864s same=True koala=False split=['grep', 'tr']
+{'start': '2026-12-15 11:52:48 -0500', 'end': '2026-12-15 13:52:10 -0500'}
+oneliners/sort bash                 plain        r1 reference           27.009s same=True koala=False split=None
+oneliners/sort pash-own             plain        r1 split                8.863s same=True koala=False split=['sort']
+oneliners/sort naive-sed2-nocat     plain        r1 split                9.183s same=True koala=False split=['sort']
+oneliners/sort caruca-pash-all-nocat plain        r1 compiled, nothing split  27.275s same=True koala=False split=[]
+oneliners/sort bash                 plain        r2 reference           27.220s same=True koala=False split=None
+oneliners/sort naive-sed2-nocat     plain        r2 split                9.438s same=True koala=False split=['sort']
+oneliners/sort caruca-pash-all-nocat plain        r2 compiled, nothing split  27.223s same=True koala=False split=[]
+oneliners/sort pash-own             plain        r2 split                9.324s same=True koala=False split=['sort']
+oneliners/sort bash                 plain        r3 reference           27.212s same=True koala=False split=None
+oneliners/sort caruca-pash-all-nocat plain        r3 compiled, nothing split  27.380s same=True koala=False split=[]
+oneliners/sort pash-own             plain        r3 split                9.387s same=True koala=False split=['sort']
+oneliners/sort naive-sed2-nocat     plain        r3 split                9.462s same=True koala=False split=['sort']
+{'start': '2026-12-15 13:52:10 -0500', 'end': '2026-12-15 13:56:27 -0500'}
+oneliners/top-n bash                 plain        r1 reference          189.045s same=True koala=False split=None
+oneliners/top-n pash-own             plain        r1 split               25.455s same=True koala=False split=['grep', 'sort', 'tr']
+oneliners/top-n naive-sed2-nocat     plain        r1 split               28.433s same=True koala=False split=['cat', 'grep', 'sort', 'tr']
+oneliners/top-n caruca-pash-all-nocat plain        r1 fell back to bash  189.360s same=True koala=False split=[]
+oneliners/top-n bash                 plain        r2 reference          189.023s same=True koala=False split=None
+oneliners/top-n naive-sed2-nocat     plain        r2 split               28.770s same=True koala=False split=['cat', 'grep', 'sort', 'tr']
+oneliners/top-n caruca-pash-all-nocat plain        r2 fell back to bash  189.704s same=True koala=False split=[]
+oneliners/top-n pash-own             plain        r2 split               25.539s same=True koala=False split=['grep', 'sort', 'tr']
+oneliners/top-n bash                 plain        r3 reference          188.963s same=True koala=False split=None
+oneliners/top-n caruca-pash-all-nocat plain        r3 fell back to bash  189.642s same=True koala=False split=[]
+oneliners/top-n pash-own             plain        r3 split               25.732s same=True koala=False split=['grep', 'sort', 'tr']
+oneliners/top-n naive-sed2-nocat     plain        r3 split               28.360s same=True koala=False split=['cat', 'grep', 'sort', 'tr']
+{'start': '2026-12-15 13:56:27 -0500', 'end': '2026-12-15 14:18:06 -0500'}
+oneliners/wf bash                 plain        r1 reference          188.815s same=True koala=False split=None
+oneliners/wf pash-own             plain        r1 split               25.773s same=True koala=False split=['grep', 'sort', 'tr']
+oneliners/wf naive-sed2-nocat     plain        r1 split               28.442s same=True koala=False split=['cat', 'grep', 'sort', 'tr']
+oneliners/wf caruca-pash-all-nocat plain        r1 fell back to bash  189.859s same=True koala=False split=[]
+oneliners/wf bash                 plain        r2 reference          189.112s same=True koala=False split=None
+oneliners/wf naive-sed2-nocat     plain        r2 split               28.520s same=True koala=False split=['cat', 'grep', 'sort', 'tr']
+oneliners/wf caruca-pash-all-nocat plain        r2 fell back to bash  189.424s same=True koala=False split=[]
+oneliners/wf pash-own             plain        r2 split               25.726s same=True koala=False split=['grep', 'sort', 'tr']
+oneliners/wf bash                 plain        r3 reference          189.408s same=True koala=False split=None
+oneliners/wf caruca-pash-all-nocat plain        r3 fell back to bash  189.653s same=True koala=False split=[]
+oneliners/wf pash-own             plain        r3 split               25.871s same=True koala=False split=['grep', 'sort', 'tr']
+oneliners/wf naive-sed2-nocat     plain        r3 split               28.442s same=True koala=False split=['cat', 'grep', 'sort', 'tr']
+{'start': '2026-12-15 14:18:06 -0500', 'end': '2026-12-15 14:39:46 -0500'}
+oneliners/spell bash                 plain        r1 reference          295.133s same=True koala=True split=None
+oneliners/spell pash-own             plain        r1 split               32.265s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell naive-sed2-nocat     plain        r1 split              236.047s same=True koala=True split=['sed', 'sort', 'tr']
+oneliners/spell caruca-pash-all-nocat plain        r1 split              170.506s same=False koala=False split=['col', 'sed', 'tr', 'uniq']
+oneliners/spell bash                 plain        r2 reference          292.027s same=True koala=True split=None
+oneliners/spell naive-sed2-nocat     plain        r2 split              249.459s same=True koala=True split=['sed', 'sort', 'tr']
+oneliners/spell caruca-pash-all-nocat plain        r2 split              167.170s same=False koala=False split=['col', 'sed', 'tr', 'uniq']
+oneliners/spell pash-own             plain        r2 split               32.660s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell bash                 plain        r3 reference          293.626s same=True koala=True split=None
+oneliners/spell caruca-pash-all-nocat plain        r3 split              166.696s same=False koala=False split=['col', 'sed', 'tr', 'uniq']
+oneliners/spell pash-own             plain        r3 split               32.454s same=True koala=True split=['col', 'sed', 'sort', 'tr']
+oneliners/spell naive-sed2-nocat     plain        r3 split              240.849s same=True koala=True split=['sed', 'sort', 'tr']
+{'start': '2026-12-15 14:39:46 -0500', 'end': '2026-12-15 15:16:36 -0500'}
+oneliners/diff bash                 plain        r1 reference           31.223s same=True koala=False split=None
+oneliners/diff pash-own             plain        r1 split               15.422s same=True koala=False split=['sort', 'tr']
+oneliners/diff naive-sed2-nocat     plain        r1 split               16.064s same=True koala=False split=['sort', 'tr']
+oneliners/diff caruca-pash-all-nocat plain        r1 split               28.876s same=True koala=False split=['tr']
+oneliners/diff bash                 plain        r2 reference           32.543s same=True koala=False split=None
+oneliners/diff naive-sed2-nocat     plain        r2 split               15.792s same=True koala=False split=['sort', 'tr']
+oneliners/diff caruca-pash-all-nocat plain        r2 split               28.449s same=True koala=False split=['tr']
+oneliners/diff pash-own             plain        r2 split               15.336s same=True koala=False split=['sort', 'tr']
+oneliners/diff bash                 plain        r3 reference           31.448s same=True koala=False split=None
+oneliners/diff caruca-pash-all-nocat plain        r3 split               28.429s same=True koala=False split=['tr']
+oneliners/diff pash-own             plain        r3 split               15.453s same=True koala=False split=['sort', 'tr']
+oneliners/diff naive-sed2-nocat     plain        r3 split               16.186s same=True koala=False split=['sort', 'tr']
+{'start': '2026-12-15 15:16:36 -0500', 'end': '2026-12-15 15:21:13 -0500'}
+oneliners/bi-grams bash                 plain        r1 reference          236.420s same=True koala=True split=None
+oneliners/bi-grams pash-own             plain        r1 fell back to bash  236.571s same=True koala=True split=[]
+oneliners/bi-grams naive-sed2-nocat     plain        r1 fell back to bash  236.481s same=True koala=True split=[]
+oneliners/bi-grams caruca-pash-all-nocat plain        r1 fell back to bash  237.734s same=True koala=True split=[]

@@ -4,6 +4,13 @@ description: 2026-11-24 goal set by Tiran: run PaSh's whole published benchmark 
 metadata:
   type: project
 ---
+**2026-12-15, GREENBERG'S REPLY + RUNG 7 (task 026):** Michael: annotations describe what *can* split, not what is *profitable*;
+performance annotations deferred; rerun without the naive LLM's and Caruca's `cat` annotations. Done as rung 7 on JARVIS (jobs
+1347162/64/66 timed, 1347168/70 instrumented; sets bash, pash-own, `naive-sed2-nocat`, `caruca-pash-all-nocat` = the bundles minus
+`cat`, PaSh's own IO-only `cat` fills in, never split; same node class, width 16, C locale, 1 h cap as rung 6; prep `~/t025/rung7_prep`;
+results `rung7/`, comparison `rung7/compare_nocat.py`). First rows: naive no-cat 1.00-1.07x PaSh's own on Unix50 (rung 6: 1.34-2.74);
+Caruca unchanged where it loses the `sort` split. The 13 Dec report's "for the worse" framing of the cat split must follow Michael's reading.
+
 **2026-12-13, THE CAT TAX MEASURED + Q&A SECTION:** the naive LLM's `cat` split costs about 2 s per GB of input (median 2.1 over 12 scripts with a recorded size; paid per megabyte, so big inputs never amortize it; invisible on nfa-regex at 128 s of work per GB); PaSh's compiled plan for wf shows the stage (r_split → 16 `r_wrap bash -c cat` → `cat` of 16 streams → r_split again → the tr copies; 26 s → 36 s); control: 48 of 53 scripts split `cat`, 44 slower, the 5 without run level (4 within 1%) or faster; Unix50 25 of 34 within 15 s under bash explains the 1.48× typical. Report re-dated 13 December with "What is faster, what is slower, and why" (five of Tiran's questions) and Figure 1 (`figures/cat_stage.svg`, `make_figures.py` `explain`/`chart_cat_stage`); untested next step: a diagnostic set = the naive LLM's files minus the `cat` permission.
 
 **2026-12-12, RUNG 6 COMPLETE (53 usable scripts):** weather/temp-analytics, ray-tracing, comm rerun at full size (jobs 1330692, 1330701, 1330700 timed out at 6 h, 1330940 = weather's third round on a second node, merged as phase `extra-round`); own/naive/Caruca output = bash 53/53/44, faster than bash 32/20/8, vs own 1/1.96/2.19; weather 2.77x own, 0.90x naive; weather part records lost in the kill (runner buffers regions/occurrences: a SIGTERM loses them); report re-dated 12 December. Supersedes the 50-script line below.

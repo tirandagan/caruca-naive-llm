@@ -34,6 +34,20 @@ up on a later day than it was made, the bullet gives both dates.
 written into its document and a link to the section that holds the evidence. Never edit an old bullet
 to change its number: add a new bullet and mark the old one "corrected on <date>".
 
+## 2026-12-15
+
+- **(PaSh) Michael Greenberg's reading: annotations say what can be split, not what is worth splitting.** His reply to the
+  13 December note asks to rerun without the naive LLM's and Caruca's `cat` annotations and to defer performance annotations.
+  The rerun (rung 7: bash, PaSh's own, and both sets with their `cat` files withheld so PaSh's own `cat`, which is never split,
+  fills in) is running on JARVIS under the same conditions as rung 6. Task 026,
+  [ai_docs/tasks/026_greenberg_feedback_nocat_rerun_and_pash_prs.md](../ai_docs/tasks/026_greenberg_feedback_nocat_rerun_and_pash_prs.md).
+- **(PaSh) The redirect fault (B7) also breaks input redirection, and PaSh's CI cannot see either.** Measured in the `pash`
+  VM on PaSh `42a8b87`: `> file` and `< file` at the ends of four pipelines make PaSh run them as bash; with the one-function fix
+  all four split and write bash's output. PaSh's compiler tests compare outputs only and ignore PaSh's exit code, and the flag
+  their pipeline tests use (`--assert_all_regions_parallelizable`) does not count a region that raised during compilation, so a
+  silent fallback passes. No CI job checks speed. Fix and tests prepared on a local branch, not sent:
+  [pash_bugs_for_review.md, section G](comparisons/2026-11-11_pash_annotations_v1_vs_naive/pash_runs/pash_bugs_for_review.md).
+
 ## 2026-12-13
 
 - **Not yet committed · Naive LLM / PaSh · The cost of the naive LLM's `cat` split, measured: about 2 seconds per gigabyte of

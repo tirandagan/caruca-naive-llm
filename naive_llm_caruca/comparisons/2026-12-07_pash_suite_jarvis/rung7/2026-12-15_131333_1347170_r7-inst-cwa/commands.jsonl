@@ -1,0 +1,192 @@
+{"command": "cat", "group": "covid", "id": "covid/1", "script": "1", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "covid", "id": "covid/1", "script": "1", "set": "naive-sed2-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "covid", "id": "covid/1", "script": "1", "set": "caruca-pash-all-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "covid", "id": "covid/1", "script": "1", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "covid", "id": "covid/1", "script": "1", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "covid", "id": "covid/1", "script": "1", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "sed", "group": "covid", "id": "covid/1", "script": "1", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "covid", "id": "covid/1", "script": "1", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "covid", "id": "covid/1", "script": "1", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "sort", "group": "covid", "id": "covid/1", "script": "1", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "covid", "id": "covid/1", "script": "1", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "covid", "id": "covid/1", "script": "1", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "awk", "group": "covid", "id": "covid/1", "script": "1", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "covid", "id": "covid/1", "script": "1", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "covid", "id": "covid/1", "script": "1", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "covid", "id": "covid/1", "script": "1", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "covid", "id": "covid/1", "script": "1", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "covid", "id": "covid/1", "script": "1", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "cat", "group": "covid", "id": "covid/2", "script": "2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "covid", "id": "covid/2", "script": "2", "set": "naive-sed2-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "covid", "id": "covid/2", "script": "2", "set": "caruca-pash-all-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "covid", "id": "covid/2", "script": "2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "covid", "id": "covid/2", "script": "2", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "covid", "id": "covid/2", "script": "2", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "sort", "group": "covid", "id": "covid/2", "script": "2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "covid", "id": "covid/2", "script": "2", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "covid", "id": "covid/2", "script": "2", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "sed", "group": "covid", "id": "covid/2", "script": "2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "covid", "id": "covid/2", "script": "2", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "covid", "id": "covid/2", "script": "2", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "covid", "id": "covid/2", "script": "2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "covid", "id": "covid/2", "script": "2", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "covid", "id": "covid/2", "script": "2", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "awk", "group": "covid", "id": "covid/2", "script": "2", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "covid", "id": "covid/2", "script": "2", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "covid", "id": "covid/2", "script": "2", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "cat", "group": "covid", "id": "covid/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "covid", "id": "covid/3", "script": "3", "set": "naive-sed2-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "covid", "id": "covid/3", "script": "3", "set": "caruca-pash-all-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "covid", "id": "covid/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "covid", "id": "covid/3", "script": "3", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "covid", "id": "covid/3", "script": "3", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "sort", "group": "covid", "id": "covid/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "covid", "id": "covid/3", "script": "3", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "covid", "id": "covid/3", "script": "3", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "covid", "id": "covid/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "covid", "id": "covid/3", "script": "3", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "covid", "id": "covid/3", "script": "3", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "cut", "group": "covid", "id": "covid/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "covid", "id": "covid/3", "script": "3", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "covid", "id": "covid/3", "script": "3", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "awk", "group": "covid", "id": "covid/3", "script": "3", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "covid", "id": "covid/3", "script": "3", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "covid", "id": "covid/3", "script": "3", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "cat", "group": "covid", "id": "covid/4", "script": "4", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "covid", "id": "covid/4", "script": "4", "set": "naive-sed2-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "covid", "id": "covid/4", "script": "4", "set": "caruca-pash-all-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "covid", "id": "covid/4", "script": "4", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "covid", "id": "covid/4", "script": "4", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "covid", "id": "covid/4", "script": "4", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "sort", "group": "covid", "id": "covid/4", "script": "4", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "covid", "id": "covid/4", "script": "4", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "covid", "id": "covid/4", "script": "4", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "cut", "group": "covid", "id": "covid/4", "script": "4", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "covid", "id": "covid/4", "script": "4", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "covid", "id": "covid/4", "script": "4", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "covid", "id": "covid/4", "script": "4", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "covid", "id": "covid/4", "script": "4", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "covid", "id": "covid/4", "script": "4", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "awk", "group": "covid", "id": "covid/4", "script": "4", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "covid", "id": "covid/4", "script": "4", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "covid", "id": "covid/4", "script": "4", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "sed", "group": "covid", "id": "covid/5", "script": "5", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "covid", "id": "covid/5", "script": "5", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "covid", "id": "covid/5", "script": "5", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "awk", "group": "covid", "id": "covid/5", "script": "5", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "covid", "id": "covid/5", "script": "5", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "covid", "id": "covid/5", "script": "5", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "mkdir", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "basename", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "cat", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "mktemp", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mktemp", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_092028_naive-run-mktemp_mktemp_PROMPT_v1"}
+{"command": "mktemp", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (mktemp/pash_grammar/trace_1)"}
+{"command": "cut", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "uniq", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "uniq", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_123910_naive-run-uniq_uniq_PROMPT_v1"}
+{"command": "uniq", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (uniq/pash_grammar/trace_1)"}
+{"command": "sort", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "tee", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tee", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_082342_naive-run-tee_tee_PROMPT_v1"}
+{"command": "tee", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (tee/pash_grammar/trace_1)"}
+{"command": "awk", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "head", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "rm", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "rm", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_105951_naive-run-rm_rm_PROMPT_v1"}
+{"command": "rm", "group": "analytics", "id": "analytics/nginx", "script": "nginx", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (rm/pash_grammar/trace_1)"}
+{"command": "cat", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "head", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "cut", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "sed", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "analytics", "id": "analytics/ray-tracing", "script": "ray-tracing", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "cat", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "naive-sed2-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "caruca-pash-all-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "sort", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "grep", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "head", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "awk", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "weather", "id": "weather/temp-analytics", "script": "temp-analytics", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "git", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "git", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "git", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "awk", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "awk", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_115222_naive-run-awk_awk_PROMPT_v1"}
+{"command": "awk", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (awk/pash_grammar/trace_1)"}
+{"command": "sort", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sort", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_140825_naive-run-sort_sort_PROMPT_v1"}
+{"command": "sort", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sort/pash_grammar/trace_1)"}
+{"command": "tr", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tr", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_114025_naive-run-tr_tr_PROMPT_v1"}
+{"command": "tr", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (tr/pash_grammar/trace_1)"}
+{"command": "mkdir", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "mkdir", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_094955_naive-run-mkdir_mkdir_PROMPT_v1"}
+{"command": "mkdir", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "cat", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cat", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "grep", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_135447_naive-run-grep_grep_PROMPT_v1"}
+{"command": "grep", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (grep/pash_grammar/trace_1)"}
+{"command": "head", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "head", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095255_naive-run-head_head_PROMPT_v1"}
+{"command": "head", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (head/pash_grammar/trace_1)"}
+{"command": "cut", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "cut", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-27_230555_naive-run-cut_cut_PROMPT_v1"}
+{"command": "cut", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (cut/pash_grammar/trace_1)"}
+{"command": "tail", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "tail", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_122555_naive-run-tail_tail_PROMPT_v1"}
+{"command": "tail", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (tail/pash_grammar/trace_1)"}
+{"command": "seq", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "seq", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_095809_naive-run-seq_seq_PROMPT_v1"}
+{"command": "seq", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (seq/pash_grammar/trace_1)"}
+{"command": "comm", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "comm", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_111854_naive-run-comm_comm_PROMPT_v1"}
+{"command": "comm", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (comm/pash_grammar/trace_1)"}
+{"command": "join", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "join", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_132048_naive-run-join_join_PROMPT_v1"}
+{"command": "join", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (join/pash_grammar/trace_1)"}
+{"command": "sed", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "sed", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-11-24_125757_naive-run-sed-r2_sed_PROMPT_v1"}
+{"command": "sed", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (sed/pash_grammar/trace_1)"}
+{"command": "python3", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "python3", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "python3", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "none", "source_detail": "none (PaSh has no files)"}
+{"command": "rm", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "pash-own", "source": "pash-own", "source_detail": "PaSh's own"}
+{"command": "rm", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "naive-sed2-nocat", "source": "ours", "source_detail": "naive LLM, 2026-10-28_105951_naive-run-rm_rm_PROMPT_v1"}
+{"command": "rm", "group": "weather", "id": "weather/tuft-weather", "script": "tuft-weather", "set": "caruca-pash-all-nocat", "source": "ours", "source_detail": "Caruca, pash grammar (rm/pash_grammar/trace_1)"}

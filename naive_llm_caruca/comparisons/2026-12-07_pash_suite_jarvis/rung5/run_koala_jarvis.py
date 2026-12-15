@@ -251,7 +251,16 @@ def sets_wanted():  # jarvis: from the bundles
         "pash-own-copy": {},  # timing control: a second, byte-identical copy of PaSh's own files
         "naive-sed2": {"replace": bundle_set("naive-sed2")},
         "caruca-pash-all": {"replace": bundle_set("caruca-pash-all")},
+        # task 026 (Greenberg, 2026-12-15): the same two sets with their own cat files withheld. PaSh's own cat files fill the gap,
+        # as for every command a set has no files for; they give cat its inputs and outputs and no parallelizer, so cat is never
+        # split. Removing cat's files outright would make cat side-effectful and send every region that starts with it to bash.
+        "naive-sed2-nocat": {"replace": without(bundle_set("naive-sed2"), "cat")},
+        "caruca-pash-all-nocat": {"replace": without(bundle_set("caruca-pash-all"), "cat")},
     }
+
+
+def without(bundle, *cmds):  # task 026
+    return {c: v for c, v in bundle.items() if c not in cmds}
 
 
 MAIN_SETS = ["bash", "pash-own", "naive-sed2", "caruca-pash-all", "pash-own-copy"]  # jarvis
@@ -265,7 +274,10 @@ DISPLAY_NAMES = {"bash": "Plain bash", "pash-own": "PaSh's own files", "naive": 
                  "naive-no-sort": "Control: naive LLM's files, sort's files removed",
                  "naive-col-pash-own": "Control: naive LLM's files, PaSh's own col files",
                  "naive-cat-pash-own": "Control: naive LLM's files, PaSh's own cat files",
-                 "naive-sed-pash-own": "Control: naive LLM's files, PaSh's own sed files"}
+                 "naive-sed-pash-own": "Control: naive LLM's files, PaSh's own sed files",
+                 "naive-sed2-nocat": "Naive LLM's files, own cat files withheld (PaSh's own cat: not split)",  # task 026
+                 "caruca-pash-all-nocat": "Caruca's files, own cat files withheld (PaSh's own cat: not split)"}  # task 026
+RUNG7_SETS = ["bash", "pash-own", "naive-sed2-nocat", "caruca-pash-all-nocat"]  # task 026: the no-cat rerun
 CONTROL_SETS = ["bash", "pash-own"]  # jarvis: the control sets of November need the naive folders; the batch runs with --no-controls
 
 

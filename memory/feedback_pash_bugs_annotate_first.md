@@ -45,3 +45,8 @@ in the review list.
 Related: [[reference-pash-annotations-runtime]], [[feedback-never-modify-v1-source]].
 
 **2026-11-24:** Tiran asked directly to file the operand-quoting issue (PaSh formats a quoted operand as `"…"` before annotation generators see it): filed as binpash/pash#796 with a repro, the code path and two suggested fixes. Listed in `orchestration/judgment_errors.md` of the 2026-11-24 run.
+
+**2026-12-15 (Greenberg + Tiran, task 026):** Michael asked for the fixes as pull requests, the redirect fix (B7) first. Tiran:
+prepare them (branches, tests, descriptions) but do not push, open pull requests or message anyone until he has reviewed them.
+Drafts: `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/pash_prs/`. Fork pull requests get no CI run at binpash/pash
+(checkout refused), so every description carries local test results.

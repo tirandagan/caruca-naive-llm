@@ -1,0 +1,9 @@
+{"id": "covid/1", "seconds": 29.495, "rc": 0, "timed_out": false, "starts": 8, "out_bytes": 8203, "stderr": ""}
+{"id": "covid/2", "seconds": 29.225, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 19646, "stderr": ""}
+{"id": "covid/3", "seconds": 42.054, "rc": 0, "timed_out": false, "starts": 9, "out_bytes": 21660, "stderr": ""}
+{"id": "covid/4", "seconds": 32.729, "rc": 0, "timed_out": false, "starts": 8, "out_bytes": 7376, "stderr": ""}
+{"id": "covid/5", "seconds": 32.029, "rc": 0, "timed_out": false, "starts": 2, "out_bytes": 1976819, "stderr": ""}
+{"id": "analytics/nginx", "seconds": 48.533, "rc": 0, "timed_out": false, "starts": 415, "out_bytes": 0, "stderr": ""}
+{"id": "analytics/ray-tracing", "seconds": 76.379, "rc": 0, "timed_out": false, "starts": 10, "out_bytes": 0, "stderr": ""}
+{"id": "weather/temp-analytics", "seconds": 1299.6, "rc": 0, "timed_out": false, "starts": 14, "out_bytes": 0, "stderr": ""}
+{"id": "weather/tuft-weather", "seconds": 22.275, "rc": 0, "timed_out": false, "starts": 10587, "out_bytes": 0, "stderr": "   import matplotlib.pyplot as plt\nModuleNotFoundError: No module named 'matplotlib'\nTraceback (most recent call last):\n  File \"/mmfs1/home/tdagan/t025/shadow_r7-cwa-p/weather/scripts/plot.py\", line 5, in <module>\n    import matplotlib.pyplot as plt\nModuleNotFoundError: No module named 'matplotlib'\n"}
