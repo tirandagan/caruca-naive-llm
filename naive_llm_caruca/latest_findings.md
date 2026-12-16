@@ -34,13 +34,28 @@ up on a later day than it was made, the bullet gives both dates.
 written into its document and a link to the section that holds the evidence. Never edit an old bullet
 to change its number: add a new bullet and mark the old one "corrected on <date>".
 
+## 2026-12-16
+
+- **(Naive LLM, PaSh) The naive LLM knew round robin and left it out on purpose; our format description's wording is the
+  likely cause, not missing cost knowledge.** Corrects the 15 December reading of the rung 7 remainder. The format description
+  lists round robin (`formats/annotation.md`, lines 112-113) and two of the four worked examples use it (grep, uniq). Its `tr` file
+  offers round robin for `tr A-Z a-z` but drops it whenever a newline is among the characters (`tr ' ' '\n'`, `tr -d '\n'`,
+  `tr -c A-Za-z '\n'`); its `uniq` file never offers it, although the `uniq` example does. The description calls round robin
+  "lines are dealt out to parts in turn" and never says PaSh deals whole blocks and restores their order, so a command that
+  changes line breaks or compares neighbouring lines looks unsafe under it. A correctness judgement drawn from our wording
+  (inferred: the agent did not state its reasons). Raised by Michael Greenberg's 16 December reply ("no annotation can talk about
+  cost"); a corrected sentence and a `tr`/`uniq`-only rerun are offered to him, not done.
+  [report.pdf, question 5](comparisons/2026-12-07_pash_suite_jarvis/report/report.pdf),
+  [the tr file](comparisons/2026-12-07_pash_suite_jarvis/rung5/bundles/naive-sed2/tr/ParallelizabilityInfoGeneratorTr.py).
+
 ## 2026-12-15
 
 - **(PaSh) Without the `cat` permission the naive LLM's annotations run at 1.26x PaSh's own time, down from 1.96x; the rest of
   the gap is the same kind of cost.** Rung 7 (53 full-size scripts, same setup as rung 6): faster than bash on 29 of 53 (PaSh's own
   33); 20 scripts still over 1.10x, 19 because its `tr` or `uniq` file offers PaSh only consecutive chunks (PaSh then adds a second
   splitter and a join-and-resplit stage), and spell because it refuses to split `col`. Correct annotations, no cost knowledge:
-  Michael Greenberg's splittability-versus-profitability point. Caruca 1.57x (2.19x), mostly lost `sort` splits, the same 9 wrong
+  Michael Greenberg's splittability-versus-profitability point. *(Corrected 16 December: the round-robin omission is a
+  correctness judgement from our format description's wording, not missing cost knowledge; see that entry.)* Caruca 1.57x (2.19x), mostly lost `sort` splits, the same 9 wrong
   outputs. [rung7/merged/README.md](comparisons/2026-12-07_pash_suite_jarvis/rung7/merged/README.md),
   [nocat_comparison.md](comparisons/2026-12-07_pash_suite_jarvis/rung7/nocat_comparison.md).
 - **(PaSh) Michael Greenberg's reading: annotations say what can be split, not what is worth splitting.** His reply to the

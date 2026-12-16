@@ -265,7 +265,7 @@ No run of either no-cat set split <code>cat</code>.</p>
 {RN["n_cons"]} of them PaSh's compiled plan shows the same kind of cost as <code>cat</code>, one step smaller: the naive LLM's file
 for {cmds_phrase(RN["cons"])} offers PaSh only consecutive chunks, where PaSh's own files also offer round robin. PaSh then splits the
 input for that command with a second splitter and must join and split again before the next command, instead of running the
-pipeline as one parallel stage. Again a correct recipe, chosen without knowing what it costs.{" On " + ", ".join(nm(k) for k in RN_lost) + " it refuses a split PaSh's own files make (" + ", ".join(sorted({c for k in RN_lost for c in RG["naive-sed2-nocat"]["scripts"][k]["split_only_own"]})) + "), as it did on 13 December; a split <code>col</code> can change the output." if RN_lost else ""} Caruca's files are still over 1.10× on
+pipeline as one parallel stage. It knew round robin (the format description lists it and two of its four worked examples use it) and left it out on purpose: for <code>tr</code> when a newline is among the characters, for <code>uniq</code> always. Our format description calls round robin dealing out lines in turn and never says PaSh deals whole blocks and restores their order, which makes it look unsafe for those commands. A correctness judgement drawn from our wording, not a matter of cost.{" On " + ", ".join(nm(k) for k in RN_lost) + " it refuses a split PaSh's own files make (" + ", ".join(sorted({c for k in RN_lost for c in RG["naive-sed2-nocat"]["scripts"][k]["split_only_own"]})) + "), as it did on 13 December; a split <code>col</code> can change the output." if RN_lost else ""} Caruca's files are still over 1.10× on
 {RC["n"]}: on {RC["lost"]} they lose splits PaSh's own files make ({cmds_phrase(RC["lost_cmd"])}){", on " + str(RC["more"]) + " they split more" if RC["more"] else ""}{", and " + ", ".join(nm(k) for k in RC["unexplained"]) + " shows no difference in splits or recipes and is not explained yet" if RC["unexplained"] else ""}.</p>"""
     facts_rung7 = (f'<dt>The rerun without <code>cat</code></dt><dd>15 December, Michael Greenberg\'s request: the same {NC["scripts_in_report"]}'
                    f' full-size scripts, bash, PaSh\'s own files, and the naive LLM\'s and Caruca\'s files with their own <code>cat</code>'
@@ -392,12 +392,12 @@ change the output.</p>
 <p><b>Where it cost time.</b> Every one of the {cn["slow"]} scripts where it took over 1.10× PaSh's own time splits
 <code>cat</code>; so do {ex["cat_split_not_slower"]} that did not. The worst cases are {nm(ex["worst_id"])} at {ex["worst"]:.1f}× and
 spell at {ex["spell"]:.1f}× (an unsplit <code>col</code>: spell stays as slow with <code>cat</code> withheld).</p>
-<p><mark>The annotations answer one question: what may be split, and how the pieces are joined.</mark> They do not say which splits
-are profitable; that is a separate kind of annotation, deferred for now (Michael Greenberg, 15 December). On the question they do
-answer, the naive LLM's files are right throughout, <code>cat</code> included: they matched bash on all {F["naive-sed2"][1]}
-full-size scripts and all {S["naive-sed2"][1]} completed small-size scripts, and allowed more splits than PaSh's own files. It was
-given no guidance on cost, by design. The time it lost is the price of making every correct split, which PaSh's own files avoid for
-<code>cat</code> by leaving it out.{q4_nocat}</p>
+<p><mark>The annotations answer one question: what may be split, and how the pieces are joined.</mark> No annotation can say what
+a split costs, and PaSh makes every split its files allow (Michael Greenberg, 15 and 16 December). On that question the naive LLM's
+files are right throughout, <code>cat</code> included: they matched bash on all {F["naive-sed2"][1]}
+full-size scripts and all {S["naive-sed2"][1]} completed small-size scripts, and allowed more splits than PaSh's own files.
+Splitting <code>cat</code> is allowed and correct but does no work; PaSh's own files simply leave <code>cat</code> without a
+splitting recipe, so PaSh never splits it.{q4_nocat}</p>
 </div>
 
 <div class="item">
@@ -409,7 +409,7 @@ given no guidance on cost, by design. The time it lost is the price of making ev
 <dl class="facts">
  {facts_rung7}
  <dt>The three sets</dt><dd>PaSh's own annotation files. The naive LLM's: written by a fresh Claude Code session given a problem
- statement, two format descriptions and four worked examples, with no guidance on what is worth splitting; PaSh's own files fill
+ statement, two format descriptions and four worked examples, and nothing else; PaSh's own files fill
  the commands it has none for. Caruca's: its PaSh files for every command it converts, PaSh's own filling the gaps.</dd>
  <dt>What changed</dt><dd>Not the annotation files. We ran a separate copy of today's PaSh (commit <code>42a8b87</code>) with two
  small fixes; the published code is untouched; the fixes are open as pull requests to PaSh (binpash/pash #797 to #800, binpash/annotations #28).</dd>
