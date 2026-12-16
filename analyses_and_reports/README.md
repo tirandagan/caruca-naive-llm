@@ -25,21 +25,23 @@ date the document was finished and ends with its version, so two drafts can neve
 
 | Document | Date | What it is | Status |
 |---|---|---|---|
-| **[Our bug-fixed PaSh, run with the naive LLM's and Caruca's annotations (report v1)](current/2026-12-13_pash_suite_jarvis_full_inputs_report_v1.pdf)** | 13 Dec 2026 | The report for Prof. Greenberg (task 025). PaSh's suite (Koala) on JARVIS, 64-core nodes like the PaSh paper's, under a copy of today's PaSh with two small faults fixed, at Koala's small and full input sizes, with PaSh's own, the naive LLM's and Caruca's annotation files. At full size (53 scripts): output same as bash 53/53/44; faster than bash on 32/20/8 scripts; the naive LLM's files take 1.96x PaSh's own time, because they let PaSh split `cat` (a tax of about 2 s per GB that big inputs never amortize; the report's question-and-answer section explains the results that contradict intuition). Source: `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/report/` | **Current.** Supersedes Draft 2.6 (1 Dec), which ran the same comparison on an 8-CPU virtual machine with small inputs only |
-| **[Latest findings](../naive_llm_caruca/latest_findings.md)** | living, last entry 13 Dec 2026 | Every finding of the project, dated, newest first, each linked to its evidence | **Current, always.** New findings are added here first |
+| **[Our bug-fixed PaSh, run with the naive LLM's and Caruca's annotations (report v2)](current/2026-12-15_pash_suite_jarvis_nocat_report_v2.pdf)** | 15 Dec 2026 | The report for Prof. Greenberg (tasks 025 and 026). PaSh's suite (Koala) on JARVIS's 64-core nodes, under a copy of today's PaSh with two small faults fixed, with PaSh's own, the naive LLM's and Caruca's annotation files, now also rerun with the naive LLM's and Caruca's `cat` files withheld, as Prof. Greenberg asked. At full size (53 scripts): output same as bash 53/53/44; with `cat` withheld the naive LLM's files go from 1.96x to 1.26x PaSh's own time and are faster than bash on 29 of 53 (PaSh's own 33); Caruca's go from 2.19x to 1.57x. What is left is the same kind of cost (its `tr`/`uniq` files allow consecutive chunks only). Framed as Prof. Greenberg put it: annotations say what can split, not what is profitable. The fixes are open as pull requests (binpash/pash #797 to #800, binpash/annotations #28). Source: `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/report/` | **Current.** Supersedes v1 (13 Dec), which had no rerun without `cat` |
+| **[Latest findings](../naive_llm_caruca/latest_findings.md)** | living, last entry 15 Dec 2026 | Every finding of the project, dated, newest first, each linked to its evidence | **Current, always.** New findings are added here first |
 
 ## 2. All reports and analyses, newest first
 
-### 7 to 13 December 2026: the comparison redone on JARVIS (task 025)
+### 7 to 15 December 2026: the comparison redone on JARVIS (tasks 025 and 026)
 
 The question: on the hardware the PaSh paper used (64 cores) and with PaSh's own regressions fixed, how accurate are the naive
 LLM's and Caruca's annotation files and how do they run against bash and against PaSh's own files. Folder:
 [`naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/`](../naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/README.md);
-task log `ai_docs/tasks/025_pash_suite_on_jarvis_64_cores.md`.
+task logs `ai_docs/tasks/025_pash_suite_on_jarvis_64_cores.md` and `026_greenberg_feedback_nocat_rerun_and_pash_prs.md`.
 
 | Document | Date | What it is | Status |
 |---|---|---|---|
-| [Report v1 (PDF)](current/2026-12-13_pash_suite_jarvis_full_inputs_report_v1.pdf) | 13 Dec | As in section 1 | **Current** |
+| [Report v2 (PDF)](current/2026-12-15_pash_suite_jarvis_nocat_report_v2.pdf) | 15 Dec | As in section 1 | **Current** |
+| [`rung7/nocat_comparison.md`](../naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung7/nocat_comparison.md), [`rung7/merged/README.md`](../naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung7/merged/README.md) | 15 Dec | The rerun without `cat`: the comparison table with its checks, and the records of what ran | Current (records) |
+| [Report v1 (PDF)](earlier/2026-12-13_pash_suite_jarvis_full_inputs_report_v1.pdf) | 13 Dec | The version Prof. Greenberg answered on 15 Dec: the full-size comparison and the question-and-answer section, before the rerun without `cat` | **Superseded** by v2; kept frozen (no longer re-published) as the copy he read |
 | [`rung6/merged/README.md`](../naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/rung6/merged/README.md) | 12 Dec | The full-size records behind the report: what ran, what was redone and why | Current (records) |
 | [`pash_2026_vs_2022.md`](../naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/pash_2026_vs_2022.md) | 8 Dec | Why today's PaSh runs as plain bash scripts its 2022 version parallelized, and the fixes | Current |
 

@@ -12,7 +12,7 @@ entry point to the experiment: what to read first, where every piece of evidence
 operator notes. This file only says what the repository is, how it is laid out, and how to set up a
 machine to use it.
 
-**Latest report:** [Our bug-fixed PaSh, run with the naive LLM's and Caruca's annotations, report v1, 13 December 2026 (PDF)](analyses_and_reports/current/2026-12-13_pash_suite_jarvis_full_inputs_report_v1.pdf).
+**Latest report:** [Our bug-fixed PaSh, run with the naive LLM's and Caruca's annotations, report v2, 15 December 2026 (PDF)](analyses_and_reports/current/2026-12-15_pash_suite_jarvis_nocat_report_v2.pdf).
 Every report and analysis, newest first, each marked current or superseded, is catalogued in
 [`analyses_and_reports/README.md`](analyses_and_reports/README.md).
 
@@ -122,7 +122,7 @@ PDFs. The table below says where each kind of result is produced.
 
 | Question | Where |
 |---|---|
-| The current report for the co-authors | [Bug-fixed PaSh with the naive LLM's and Caruca's annotations, report v1 (PDF)](analyses_and_reports/current/2026-12-13_pash_suite_jarvis_full_inputs_report_v1.pdf) |
+| The current report for the co-authors | [Bug-fixed PaSh with the naive LLM's and Caruca's annotations, report v2 (PDF)](analyses_and_reports/current/2026-12-15_pash_suite_jarvis_nocat_report_v2.pdf) |
 | The short answer: which is better, which is faster, how they differ | [`naive_llm_caruca/observations.md`](naive_llm_caruca/observations.md) |
 | Every finding, dated | [`naive_llm_caruca/latest_findings.md`](naive_llm_caruca/latest_findings.md) |
 | What the paper should add (for the co-authors) | [`naive_llm_caruca/white_paper_addendum_naive_llm.pdf`](naive_llm_caruca/white_paper_addendum_naive_llm.pdf) |
