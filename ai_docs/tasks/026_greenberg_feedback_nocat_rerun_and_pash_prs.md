@@ -189,3 +189,14 @@ more, unixfun/23 unexplained. Caruca's 9 wrong outputs are the same 9 scripts as
 ("Mostly"), Figure 2 new, question 4 in Michael's framing (annotations = what may split; profitability deferred), headline = the
 no-cat number. Reply draft generated from the same numbers (`rung7/make_reply.py`). Report not republished through `publish.sh`
 yet (Tiran's call after review).
+
+### 2026-12-16: committed, pushed, PRs opened (Tiran's word)
+
+- Repo: commit f3f2eea pushed to `origin/main`.
+- PaSh (upstream `main` still `42a8b87`): branches committed with DCO sign-off, pushed to `tirandagan/pash`, opened against
+  `binpash/pash`: **#797** redirect fix (opened first, as Michael asked), **#798** test harness, **#799** attached values,
+  **#800** speedup check. Annotations: fork `tirandagan/annotations` created, **binpash/annotations#28**. Bodies = the drafts in
+  `pash_prs/`, unwrapped, "draft N" replaced by PR numbers, no AI credit line. Fork PRs get no CI run (`pull_request_target`),
+  so each body carries the local test results.
+- Reply draft and report updated to name the open PRs (report still 10 pages). Reply still not sent.
+- Discord ping to Konstantinos Kallas drafted for Tiran to post himself (no Discord access from here).

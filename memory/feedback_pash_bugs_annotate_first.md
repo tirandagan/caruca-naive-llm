@@ -50,3 +50,5 @@ Related: [[reference-pash-annotations-runtime]], [[feedback-never-modify-v1-sour
 prepare them (branches, tests, descriptions) but do not push, open pull requests or message anyone until he has reviewed them.
 Drafts: `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/pash_prs/`. Fork pull requests get no CI run at binpash/pash
 (checkout refused), so every description carries local test results.
+
+**2026-12-16:** at Tiran's word the task-026 drafts were opened: binpash/pash #797 (redirect, first), #798 (test harness), #799 (attached values), #800 (speedup check), binpash/annotations #28 (fork `tirandagan/annotations`). Bodies carry local test results because fork PRs get no CI run.

@@ -7,7 +7,7 @@
 
 # Pull requests prepared for PaSh, for Tiran's review (task 026)
 
-**State, 2026-12-15: nothing is pushed and no pull request is open.** Each branch lives in a local worktree of the Mac clone
+**State, 2026-12-16: all opened at Tiran's word:** binpash/pash #797 (redirect, opened first as Michael asked), #798 (test harness), #799 (attached values, pash side), #800 (speedup check), and binpash/annotations #28 (attached values, annotations side; fork `tirandagan/annotations` created for it, the clone's `origin` renamed `upstream`). Bodies are the drafts below, unwrapped, with "draft N" replaced by the PR numbers. **Earlier state, 2026-12-15: nothing pushed, no pull request open.** Each branch lives in a local worktree of the Mac clone
 `~/dev/stevens/pash` (fork `tirandagan/pash` as `origin`, `binpash/pash` as `upstream`) or of the annotations clone
 `~/dev/stevens/pash-annotations-repo`. Every branch starts from upstream `main` as of 2026-12-15 (`binpash/pash` `42a8b87`,
 `binpash/annotations` `207899d`). Michael Greenberg asked for the fixes as pull requests, the redirect fix first.

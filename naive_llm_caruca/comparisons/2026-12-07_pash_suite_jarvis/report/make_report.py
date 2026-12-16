@@ -412,7 +412,7 @@ given no guidance on cost, by design. The time it lost is the price of making ev
  statement, two format descriptions and four worked examples, with no guidance on what is worth splitting; PaSh's own files fill
  the commands it has none for. Caruca's: its PaSh files for every command it converts, PaSh's own filling the gaps.</dd>
  <dt>What changed</dt><dd>Not the annotation files. We ran a separate copy of today's PaSh (commit <code>42a8b87</code>) with two
- small fixes; the published code is untouched; the fixes are prepared as pull requests for the PaSh authors, not yet opened.</dd>
+ small fixes; the published code is untouched; the fixes are open as pull requests to PaSh (binpash/pash #797 to #800, binpash/annotations #28).</dd>
  <dt>The two bugs</dt><dd>Today's parser hands PaSh the file number of a redirection as a pair, <code>('fixed', 1)</code>, while
  PaSh checks for the number 1, so every <code>&gt; file</code> was refused. And options written with their value attached
  (<code>head -n1</code>, <code>awk -v x=1</code>) were read as file names, which left the command without input.</dd>
