@@ -1,7 +1,7 @@
 {
  "caruca-pash-all-nocat": {
   "by_cause": {
-   "loses a split PaSh's own files make": 14,
+   "loses a split PaSh's own files make": 21,
    "same splits and recipes": 1,
    "splits more": 2
   },
@@ -95,6 +95,162 @@
      "cut",
      "sed",
      "sort"
+    ],
+    "split_only_set": []
+   },
+   "oneliners/set-diff": {
+    "cause": "loses a split PaSh's own files make: sort",
+    "no_round_robin_where_own_offers_it": [],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 2,
+     "r_wrap": 48
+    },
+    "plan_set": {
+     "auto_split": 0,
+     "r_merge": 2,
+     "r_split": 2,
+     "r_wrap": 48
+    },
+    "ratio": 4.211159211159211,
+    "split_only_own": [
+     "sort"
+    ],
+    "split_only_set": []
+   },
+   "oneliners/sort": {
+    "cause": "loses a split PaSh's own files make: sort",
+    "no_round_robin_where_own_offers_it": [],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 1,
+     "r_wrap": 0
+    },
+    "plan_set": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 0,
+     "r_wrap": 0
+    },
+    "ratio": 2.925246675246675,
+    "split_only_own": [
+     "sort"
+    ],
+    "split_only_set": []
+   },
+   "oneliners/sort-sort": {
+    "cause": "loses a split PaSh's own files make: sort, tr",
+    "no_round_robin_where_own_offers_it": [],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 2,
+     "r_wrap": 16
+    },
+    "plan_set": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 0,
+     "r_wrap": 0
+    },
+    "ratio": 2.541811637672465,
+    "split_only_own": [
+     "sort",
+     "tr"
+    ],
+    "split_only_set": []
+   },
+   "oneliners/spell": {
+    "cause": "loses a split PaSh's own files make: sort",
+    "no_round_robin_where_own_offers_it": [],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 1,
+     "r_split": 2,
+     "r_wrap": 64
+    },
+    "plan_set": {
+     "auto_split": 0,
+     "r_merge": 3,
+     "r_split": 3,
+     "r_wrap": 80
+    },
+    "ratio": 5.150982929685092,
+    "split_only_own": [
+     "sort"
+    ],
+    "split_only_set": [
+     "uniq"
+    ]
+   },
+   "oneliners/top-n": {
+    "cause": "loses a split PaSh's own files make: grep, sort, tr",
+    "no_round_robin_where_own_offers_it": [],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 2,
+     "r_wrap": 48
+    },
+    "plan_set": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 0,
+     "r_wrap": 0
+    },
+    "ratio": 7.425584400328908,
+    "split_only_own": [
+     "grep",
+     "sort",
+     "tr"
+    ],
+    "split_only_set": []
+   },
+   "oneliners/uniq-ips": {
+    "cause": "loses a split PaSh's own files make: sort",
+    "no_round_robin_where_own_offers_it": [],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 1,
+     "r_wrap": 0
+    },
+    "plan_set": {
+     "auto_split": 0,
+     "r_merge": 1,
+     "r_split": 1,
+     "r_wrap": 16
+    },
+    "ratio": 4.606787330316742,
+    "split_only_own": [
+     "sort"
+    ],
+    "split_only_set": [
+     "uniq"
+    ]
+   },
+   "oneliners/wf": {
+    "cause": "loses a split PaSh's own files make: grep, sort, tr",
+    "no_round_robin_where_own_offers_it": [],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 2,
+     "r_wrap": 48
+    },
+    "plan_set": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 0,
+     "r_wrap": 0
+    },
+    "ratio": 7.358592325301672,
+    "split_only_own": [
+     "grep",
+     "sort",
+     "tr"
     ],
     "split_only_set": []
    },
@@ -390,7 +546,8 @@
  },
  "naive-sed2-nocat": {
   "by_cause": {
-   "offers consecutive chunks only": 17
+   "loses a split PaSh's own files make": 1,
+   "offers consecutive chunks only": 19
   },
   "scripts": {
    "covid/4": {
@@ -415,6 +572,73 @@
     "split_only_set": [
      "awk"
     ]
+   },
+   "oneliners/spell": {
+    "cause": "loses a split PaSh's own files make: col",
+    "no_round_robin_where_own_offers_it": [
+     "uniq"
+    ],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 1,
+     "r_split": 2,
+     "r_wrap": 64
+    },
+    "plan_set": {
+     "auto_split": 0,
+     "r_merge": 1,
+     "r_split": 2,
+     "r_wrap": 48
+    },
+    "ratio": 7.421242373821408,
+    "split_only_own": [
+     "col"
+    ],
+    "split_only_set": []
+   },
+   "oneliners/top-n": {
+    "cause": "offers consecutive chunks only for tr, uniq (extra split stage)",
+    "no_round_robin_where_own_offers_it": [
+     "tr",
+     "uniq"
+    ],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 2,
+     "r_wrap": 48
+    },
+    "plan_set": {
+     "auto_split": 1,
+     "r_merge": 0,
+     "r_split": 2,
+     "r_wrap": 32
+    },
+    "ratio": 1.113316887896942,
+    "split_only_own": [],
+    "split_only_set": []
+   },
+   "oneliners/wf": {
+    "cause": "offers consecutive chunks only for tr, uniq (extra split stage)",
+    "no_round_robin_where_own_offers_it": [
+     "tr",
+     "uniq"
+    ],
+    "plan_own": {
+     "auto_split": 0,
+     "r_merge": 0,
+     "r_split": 2,
+     "r_wrap": 48
+    },
+    "plan_set": {
+     "auto_split": 1,
+     "r_merge": 0,
+     "r_split": 2,
+     "r_wrap": 32
+    },
+    "ratio": 1.1035579870407015,
+    "split_only_own": [],
+    "split_only_set": []
    },
    "unixfun/10": {
     "cause": "offers consecutive chunks only for tr, uniq (extra split stage)",

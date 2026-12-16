@@ -24,11 +24,12 @@ when copying or adapting this file. See `LICENSE-TEMPLATES.md` for the full term
 
 # Task 026: Act on Michael Greenberg's reply to the 13 December status note
 
-> **Status (2026-12-15, afternoon):** rung 7 (the no-cat rerun) is running on JARVIS, five jobs, three timed and two
-> instrumented; first scripts in. Four pull requests are prepared on local branches with drafts in
-> `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/pash_prs/` and tested in the `pash` VM. Nothing is committed, pushed
-> or sent. Next: when the jobs end, pull, merge into `rung7/merged/`, run `rung7/compare_nocat.py`, and record the result here and
-> in `latest_findings.md`. Log in section 6.
+> **Status (2026-12-15, evening): RUNG 7 DONE, report and reply drafted.** All five jobs completed (exit 0, 880 rows, 0 errors);
+> merged into `rung7/merged/` (README there). Without `cat`, the naive LLM's files take 1.26x PaSh's own time (1.96x with it), 20 of
+> 53 still over 1.10x, every one explained (19: its `tr`/`uniq` file offers consecutive chunks only; spell: it refuses `col`);
+> Caruca 1.57x (2.19x), mostly lost `sort` splits, the same 9 wrong outputs. Report rebuilt (10 pages, dated 15 December) with
+> Michael's framing; reply draft `naive_llm_caruca/comparisons/2026-12-07_pash_suite_jarvis/reply_to_michael_draft.txt`, not
+> sent. Pull requests: four local drafts, nothing pushed or opened.
 
 ## 1. What Michael asked (reply to the note of 13 December, read 2026-12-15)
 
@@ -165,3 +166,26 @@ the same exit-blind harness on missing inputs and say nothing either way.
 **2026-12-15: rung 7, first rows.** On the first four Unix50 scripts the naive LLM's files with `cat` withheld take 1.00 to 1.07
 times PaSh's own time (rung 6, with `cat`: 1.34 to 2.74); Caruca's stay at about 4.5x and 5.1x where it loses the `sort` split
 (unixfun/2, /4), as expected. `rung7/compare_nocat.py` writes `rung7/nocat_comparison.md` from whatever rows exist.
+
+**2026-12-15, 16:30 EST: rung 7 complete.** Jobs 1347162/64/66/68/70 all COMPLETED, exit 0 (sacct). 660 timed + 220 instrumented
+rows, as planned; merged with `merge_slices.py`; two 11.9 MB answers files copied gzipped. Counted on the report's 53 scripts:
+
+| Set | Time vs PaSh's own | Over 1.10x | Faster than bash |
+|---|---|---|---|
+| PaSh's own | 1.00 | - | 33 of 53 |
+| Naive LLM, with cat (rung 6) | 1.96 | 44 | 20 |
+| Naive LLM, cat withheld | 1.26 | 20 | 29 |
+| Caruca, with cat (rung 6) | 2.19 | 39 | 8 |
+| Caruca, cat withheld | 1.57 | 24 | 21 |
+
+Checks: no missing or short repeats, no capped runs, every script has an instrumented pass, no `cat` split under a no-cat set. One
+false alarm on the way: the runner's `split_commands` label lists `cat` where PaSh only uses `cat` to join consecutive chunks (20
+pairs; 0 `cat` copies in the plans, 0 answers allowing a split); the check now tests copies and answers. PaSh's own times agree
+with rung 6 (geometric mean 0.991); unixfun/10 is bimodal (6.4 or 11.2 s, same plan, both runs). Residual gap
+(`rung7/residual_gap.py`, from compiled plans and recipes): naive 19 of 20 = its `tr` (18) or `uniq` (6) file offers consecutive
+chunks only, where PaSh's own also offers round robin, so PaSh adds `auto-split` and a join-and-resplit between commands; the 20th
+is spell (refuses `col`, 7.4x with or without `cat`). Caruca: 21 of 24 lose splits (sort 21, cut 11, tr 7, sed 5, grep 5), 2 split
+more, unixfun/23 unexplained. Caruca's 9 wrong outputs are the same 9 scripts as in rung 6. Report rebuilt: question 5 answered
+("Mostly"), Figure 2 new, question 4 in Michael's framing (annotations = what may split; profitability deferred), headline = the
+no-cat number. Reply draft generated from the same numbers (`rung7/make_reply.py`). Report not republished through `publish.sh`
+yet (Tiran's call after review).

@@ -4,6 +4,8 @@ description: 2026-11-24 goal set by Tiran: run PaSh's whole published benchmark 
 metadata:
   type: project
 ---
+**2026-12-15 EVENING, RUNG 7 DONE:** naive no-cat 1.26x PaSh's own (with cat 1.96x), faster than bash 29/53 (own 33); 20 still >1.10x, 19 = its tr/uniq offers consecutive chunks only (PaSh adds auto-split + join/resplit), spell = refuses col; Caruca no-cat 1.57x (2.19x), lost sort splits, same 9 wrong; records `rung7/merged/`, report rebuilt 15 Dec, reply draft `reply_to_michael_draft.txt` (not sent); the runner's split label lists cat where cat only JOINS consecutive chunks (not a split).
+
 **2026-12-15, GREENBERG'S REPLY + RUNG 7 (task 026):** Michael: annotations describe what *can* split, not what is *profitable*;
 performance annotations deferred; rerun without the naive LLM's and Caruca's `cat` annotations. Done as rung 7 on JARVIS (jobs
 1347162/64/66 timed, 1347168/70 instrumented; sets bash, pash-own, `naive-sed2-nocat`, `caruca-pash-all-nocat` = the bundles minus

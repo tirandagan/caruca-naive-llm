@@ -155,46 +155,64 @@
    }
   },
   "oneliners/bi-grams": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 236.852,
+   "caruca-pash-all-nocat": 237.991,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 239.091,
+   "pash-own": 237.627,
    "r6_bash": 236.234,
    "r6_caruca-pash-all": 236.56,
    "r6_naive-sed2": 238.098,
    "r6_pash-own": 239.589,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": true,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "oneliners/comm": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 5.866,
+   "caruca-pash-all-nocat": 6.168,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 6.222,
+   "pash-own": 6.173,
    "r6_bash": 5.771,
    "r6_caruca-pash-all": 6.146,
    "r6_naive-sed2": 6.142,
    "r6_pash-own": 6.107,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": true,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "oneliners/nfa-regex": {
    "bash": 1999.387,
-   "caruca-pash-all-nocat": 127.793,
+   "caruca-pash-all-nocat": 127.804,
    "group": "oneliners",
-   "naive-sed2-nocat": 127.791,
-   "pash-own": 127.76,
+   "naive-sed2-nocat": 127.801,
+   "pash-own": 127.721,
    "r6_bash": 2000.117,
    "r6_caruca-pash-all": 127.764,
    "r6_naive-sed2": 127.802,
    "r6_pash-own": 127.736,
    "repeats": {
-    "bash": 1,
-    "caruca-pash-all-nocat": 1,
-    "naive-sed2-nocat": 1,
-    "pash-own": 1
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
    },
    "right": {
     "caruca-pash-all-nocat": true,
@@ -203,95 +221,158 @@
    }
   },
   "oneliners/set-diff": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 51.338,
+   "caruca-pash-all-nocat": 35.02,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 8.39,
+   "pash-own": 8.316,
    "r6_bash": 51.268,
    "r6_caruca-pash-all": 34.972,
    "r6_naive-sed2": 14.617,
    "r6_pash-own": 8.249,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": true,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "oneliners/sort": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 27.212,
+   "caruca-pash-all-nocat": 27.275,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 9.438,
+   "pash-own": 9.324,
    "r6_bash": 26.672,
    "r6_caruca-pash-all": 27.764,
    "r6_naive-sed2": 15.517,
    "r6_pash-own": 9.065,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": true,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "oneliners/sort-sort": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 42.128,
+   "caruca-pash-all-nocat": 42.372,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 16.778,
+   "pash-own": 16.67,
    "r6_bash": 41.798,
    "r6_caruca-pash-all": 41.923,
    "r6_naive-sed2": 22.696,
    "r6_pash-own": 16.771,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": true,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "oneliners/spell": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 293.626,
+   "caruca-pash-all-nocat": 167.17,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 240.849,
+   "pash-own": 32.454,
    "r6_bash": 294.131,
    "r6_caruca-pash-all": 166.381,
    "r6_naive-sed2": 239.431,
    "r6_pash-own": 32.375,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": false,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "oneliners/top-n": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 189.023,
+   "caruca-pash-all-nocat": 189.642,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 28.433,
+   "pash-own": 25.539,
    "r6_bash": 188.481,
    "r6_caruca-pash-all": 189.189,
    "r6_naive-sed2": 36.073,
    "r6_pash-own": 25.69,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": true,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "oneliners/uniq-ips": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 20.097,
+   "caruca-pash-all-nocat": 20.362,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 4.44,
+   "pash-own": 4.42,
    "r6_bash": 19.953,
    "r6_caruca-pash-all": 20.263,
    "r6_naive-sed2": 5.864,
    "r6_pash-own": 4.372,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": true,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "oneliners/wf": {
-   "bash": null,
-   "caruca-pash-all-nocat": null,
+   "bash": 189.112,
+   "caruca-pash-all-nocat": 189.653,
    "group": "oneliners",
-   "naive-sed2-nocat": null,
-   "pash-own": null,
+   "naive-sed2-nocat": 28.442,
+   "pash-own": 25.773,
    "r6_bash": 188.421,
    "r6_caruca-pash-all": 189.08,
    "r6_naive-sed2": 35.833,
    "r6_pash-own": 25.884,
-   "repeats": {},
-   "right": {}
+   "repeats": {
+    "bash": 3,
+    "caruca-pash-all-nocat": 3,
+    "naive-sed2-nocat": 3,
+    "pash-own": 3
+   },
+   "right": {
+    "caruca-pash-all-nocat": true,
+    "naive-sed2-nocat": true,
+    "pash-own": true
+   }
   },
   "unixfun/1": {
    "bash": 9.055,
@@ -1087,7 +1168,7 @@
   }
  },
  "scripts_in_report": 53,
- "scripts_with_rows": 44,
+ "scripts_with_rows": 53,
  "sets": {
   "caruca-pash-all": {
    "faster_than_bash": 8,
@@ -1098,9 +1179,9 @@
    "vs_own_geomean": 2.1857542433607025
   },
   "caruca-pash-all-nocat": {
-   "faster_than_bash": 19,
+   "faster_than_bash": 21,
    "faster_than_own": 6,
-   "n": 44,
+   "n": 53,
    "slower_by_split_lost": {
     "(none: same splits)": [
      "unixfun/23",
@@ -1121,6 +1202,8 @@
      "unixfun/4"
     ],
     "grep": [
+     "oneliners/top-n",
+     "oneliners/wf",
      "unixfun/10",
      "unixfun/11",
      "unixfun/12"
@@ -1137,6 +1220,13 @@
      "covid/2",
      "covid/3",
      "covid/4",
+     "oneliners/set-diff",
+     "oneliners/sort",
+     "oneliners/sort-sort",
+     "oneliners/spell",
+     "oneliners/top-n",
+     "oneliners/uniq-ips",
+     "oneliners/wf",
      "unixfun/10",
      "unixfun/11",
      "unixfun/12",
@@ -1149,6 +1239,9 @@
      "weather/temp-analytics"
     ],
     "tr": [
+     "oneliners/sort-sort",
+     "oneliners/top-n",
+     "oneliners/wf",
      "unixfun/10",
      "unixfun/11",
      "unixfun/12",
@@ -1160,6 +1253,13 @@
     "covid/2",
     "covid/3",
     "covid/4",
+    "oneliners/set-diff",
+    "oneliners/sort",
+    "oneliners/sort-sort",
+    "oneliners/spell",
+    "oneliners/top-n",
+    "oneliners/uniq-ips",
+    "oneliners/wf",
     "unixfun/10",
     "unixfun/11",
     "unixfun/12",
@@ -1174,10 +1274,11 @@
     "unixfun/4",
     "weather/temp-analytics"
    ],
-   "slower_than_own": 17,
-   "vs_bash_geomean": 0.9347623938188389,
-   "vs_own_geomean": 1.3509471795597667,
+   "slower_than_own": 24,
+   "vs_bash_geomean": 0.9610621414452318,
+   "vs_own_geomean": 1.5682555542542287,
    "wrong_output": [
+    "oneliners/spell",
     "unixfun/23",
     "unixfun/26",
     "unixfun/28",
@@ -1197,12 +1298,14 @@
    "vs_own_geomean": 1.9615762592509307
   },
   "naive-sed2-nocat": {
-   "faster_than_bash": 22,
+   "faster_than_bash": 29,
    "faster_than_own": 4,
-   "n": 44,
+   "n": 53,
    "slower_by_split_lost": {
     "(none: same splits)": [
      "covid/4",
+     "oneliners/top-n",
+     "oneliners/wf",
      "unixfun/10",
      "unixfun/12",
      "unixfun/18",
@@ -1219,10 +1322,16 @@
      "unixfun/7",
      "unixfun/8",
      "unixfun/9"
+    ],
+    "col": [
+     "oneliners/spell"
     ]
    },
    "slower_ids": [
     "covid/4",
+    "oneliners/spell",
+    "oneliners/top-n",
+    "oneliners/wf",
     "unixfun/10",
     "unixfun/12",
     "unixfun/18",
@@ -1240,36 +1349,34 @@
     "unixfun/8",
     "unixfun/9"
    ],
-   "slower_than_own": 17,
-   "vs_bash_geomean": 1.0076316161299945,
-   "vs_own_geomean": 1.2532502943269903,
+   "slower_than_own": 20,
+   "vs_bash_geomean": 1.1975314638448415,
+   "vs_own_geomean": 1.2585815795318658,
    "wrong_output": []
   },
   "pash-own": {
-   "faster_than_bash": 26,
+   "faster_than_bash": 33,
    "faster_than_own": 0,
-   "n": 44,
+   "n": 53,
    "slower_than_own": 0,
-   "vs_bash_geomean": 1.2628146194880965,
+   "vs_bash_geomean": 1.507191041304948,
    "vs_own_geomean": 1.0
   }
  },
  "sources": [
-  "rung7/2026-12-15_110106_1347162_r7-one-p",
-  "rung7/2026-12-15_110109_1347164_r7-unix-p",
-  "rung7/2026-12-15_110109_1347166_r7-cwa-p",
-  "rung7/2026-12-15_111744_1347168_r7-inst-ou",
-  "rung7/2026-12-15_131333_1347170_r7-inst-cwa"
+  "rung7/merged"
  ],
  "validation": {
   "bash_rung7_over_rung6": {
-   "geomean": 1.0126809696698282,
+   "geomean": 1.0116650937873555,
    "max": 1.436923076923077,
    "min": 0.7961267077015464,
-   "n": 44
+   "n": 53
   },
   "capped": [],
-  "cat_split_in_nocat": [
+  "cat_label_only_join": [
+   "oneliners/top-n naive-sed2-nocat",
+   "oneliners/wf naive-sed2-nocat",
    "unixfun/10 naive-sed2-nocat",
    "unixfun/11 naive-sed2-nocat",
    "unixfun/12 naive-sed2-nocat",
@@ -1289,57 +1396,16 @@
    "unixfun/8 naive-sed2-nocat",
    "unixfun/9 naive-sed2-nocat"
   ],
+  "cat_split_in_nocat": [],
   "missing_instrumented": [],
-  "missing_timed": [
-   "oneliners/bi-grams bash",
-   "oneliners/bi-grams caruca-pash-all-nocat",
-   "oneliners/bi-grams naive-sed2-nocat",
-   "oneliners/bi-grams pash-own",
-   "oneliners/comm bash",
-   "oneliners/comm caruca-pash-all-nocat",
-   "oneliners/comm naive-sed2-nocat",
-   "oneliners/comm pash-own",
-   "oneliners/set-diff bash",
-   "oneliners/set-diff caruca-pash-all-nocat",
-   "oneliners/set-diff naive-sed2-nocat",
-   "oneliners/set-diff pash-own",
-   "oneliners/sort bash",
-   "oneliners/sort caruca-pash-all-nocat",
-   "oneliners/sort naive-sed2-nocat",
-   "oneliners/sort pash-own",
-   "oneliners/sort-sort bash",
-   "oneliners/sort-sort caruca-pash-all-nocat",
-   "oneliners/sort-sort naive-sed2-nocat",
-   "oneliners/sort-sort pash-own",
-   "oneliners/spell bash",
-   "oneliners/spell caruca-pash-all-nocat",
-   "oneliners/spell naive-sed2-nocat",
-   "oneliners/spell pash-own",
-   "oneliners/top-n bash",
-   "oneliners/top-n caruca-pash-all-nocat",
-   "oneliners/top-n naive-sed2-nocat",
-   "oneliners/top-n pash-own",
-   "oneliners/uniq-ips bash",
-   "oneliners/uniq-ips caruca-pash-all-nocat",
-   "oneliners/uniq-ips naive-sed2-nocat",
-   "oneliners/uniq-ips pash-own",
-   "oneliners/wf bash",
-   "oneliners/wf caruca-pash-all-nocat",
-   "oneliners/wf naive-sed2-nocat",
-   "oneliners/wf pash-own"
-  ],
+  "missing_timed": [],
   "own_rung7_over_rung6": {
-   "geomean": 0.9881660323746517,
+   "geomean": 0.9908310589255643,
    "max": 1.0776387552133462,
    "min": 0.5749798079511801,
-   "n": 44
+   "n": 53
   },
-  "short_timed": [
-   "oneliners/nfa-regex bash (1)",
-   "oneliners/nfa-regex caruca-pash-all-nocat (1)",
-   "oneliners/nfa-regex naive-sed2-nocat (1)",
-   "oneliners/nfa-regex pash-own (1)"
-  ],
+  "short_timed": [],
   "split_commands": {
    "analytics/nginx": {
     "bash": [],

@@ -36,6 +36,13 @@ to change its number: add a new bullet and mark the old one "corrected on <date>
 
 ## 2026-12-15
 
+- **(PaSh) Without the `cat` permission the naive LLM's annotations run at 1.26x PaSh's own time, down from 1.96x; the rest of
+  the gap is the same kind of cost.** Rung 7 (53 full-size scripts, same setup as rung 6): faster than bash on 29 of 53 (PaSh's own
+  33); 20 scripts still over 1.10x, 19 because its `tr` or `uniq` file offers PaSh only consecutive chunks (PaSh then adds a second
+  splitter and a join-and-resplit stage), and spell because it refuses to split `col`. Correct annotations, no cost knowledge:
+  Michael Greenberg's splittability-versus-profitability point. Caruca 1.57x (2.19x), mostly lost `sort` splits, the same 9 wrong
+  outputs. [rung7/merged/README.md](comparisons/2026-12-07_pash_suite_jarvis/rung7/merged/README.md),
+  [nocat_comparison.md](comparisons/2026-12-07_pash_suite_jarvis/rung7/nocat_comparison.md).
 - **(PaSh) Michael Greenberg's reading: annotations say what can be split, not what is worth splitting.** His reply to the
   13 December note asks to rerun without the naive LLM's and Caruca's `cat` annotations and to defer performance annotations.
   The rerun (rung 7: bash, PaSh's own, and both sets with their `cat` files withheld so PaSh's own `cat`, which is never split,

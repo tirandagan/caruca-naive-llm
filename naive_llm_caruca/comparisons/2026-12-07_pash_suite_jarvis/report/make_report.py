@@ -207,14 +207,16 @@ if NC:
         unexpl = sorted(k for k, r in rows.items() if r["cause"].startswith("same splits"))
         return {"n": len(rows), "cons": cons, "n_cons": n_cons, "lost": lost, "lost_cmd": lost_cmd, "more": more, "unexplained": unexpl}
     RN, RC = _residual("naive-sed2-nocat"), _residual("caruca-pash-all-nocat")
+    RN_lost = sorted(k for k, r in (RG.get("naive-sed2-nocat") or {}).get("scripts", {}).items() if r["split_only_own"])
+    bimodal = NC["validation"].get("bimodal_note")
     caruca_gap = (f"; of its {len(NC['sets']['caruca-pash-all-nocat']['slower_ids'])} scripts still over 1.10×, {_sort} lose the "
                   f"<code>sort</code> split PaSh's own files make" if _sort else "")
     n7_complete = NC["scripts_with_rows"] == NC["scripts_in_report"] and not V7["missing_timed"]
 
 
 def cmds_phrase(counter):
-    items = counter.most_common()
-    return ", ".join(f"<code>{c}</code> ({n} script{'s' if n != 1 else ''})" for c, n in items) if items else "no command"
+    items = [f"<code>{c}</code> ({n} script{'s' if n != 1 else ''})" for c, n in counter.most_common()]
+    return (", ".join(items[:-1]) + " and " + items[-1]) if len(items) > 1 else (items[0] if items else "no command")
 
 
 def nocat_rows():
@@ -244,10 +246,12 @@ if NC:
     q4_nocat = (f' Rerun without that permission, its files take {x(n7["vs_own_geomean"])} PaSh\'s own time and are faster than '
                 f'bash on {n7["faster_than_bash"]} of {n7["n"]} scripts (question 5).')
     q5_html = f"""<p class="q"><span class="n">5</span><span>"Is the <code>cat</code> explanation proven?"</span></p>
-<p><mark>Yes.</mark> We reran the full-size comparison with the naive LLM's and Caruca's own <code>cat</code> files withheld (PaSh's
+<p><mark>Mostly.</mark> Withholding <code>cat</code> takes the naive LLM's files from {x(n6["vs_own_geomean"])} to {x(n7["vs_own_geomean"])}
+PaSh's own time; what is left is explained below. We reran the full-size comparison with the naive LLM's and Caruca's own <code>cat</code> files withheld (PaSh's
 own <code>cat</code> file, which never splits it, filled in, as it does for any command a set has no file for), on the same kind of
 node, with PaSh's own files and bash run again beside them. Each ratio is taken within one run; PaSh's own times agreed with the
-first run to a geometric mean of {own_drift["geomean"]:.3f} ({own_drift["min"]:.2f} to {own_drift["max"]:.2f}).
+first run to a geometric mean of {own_drift["geomean"]:.3f} ({own_drift["min"]:.2f} to {own_drift["max"]:.2f}; the low end is Unix50 10,
+where PaSh's own runs take either 6.4 or 11.2 seconds with the same plan in both runs, so its median depends on the draw).
 {"" if n7_complete else "<b>Partial: " + str(NC["scripts_with_rows"]) + " of " + str(NC["scripts_in_report"]) + " scripts so far.</b>"}</p>
 {nocat_rows()}
 <figure><img src="figures/nocat.svg" alt="Time against PaSh's own files per script, with and without the cat files">
@@ -261,7 +265,7 @@ No run of either no-cat set split <code>cat</code>.</p>
 {RN["n_cons"]} of them PaSh's compiled plan shows the same kind of cost as <code>cat</code>, one step smaller: the naive LLM's file
 for {cmds_phrase(RN["cons"])} offers PaSh only consecutive chunks, where PaSh's own files also offer round robin. PaSh then splits the
 input for that command with a second splitter and must join and split again before the next command, instead of running the
-pipeline as one parallel stage. Again a correct recipe, chosen without knowing what it costs. Caruca's files are still over 1.10× on
+pipeline as one parallel stage. Again a correct recipe, chosen without knowing what it costs.{" On " + ", ".join(nm(k) for k in RN_lost) + " it refuses a split PaSh's own files make (" + ", ".join(sorted({c for k in RN_lost for c in RG["naive-sed2-nocat"]["scripts"][k]["split_only_own"]})) + "), as it did on 13 December; a split <code>col</code> can change the output." if RN_lost else ""} Caruca's files are still over 1.10× on
 {RC["n"]}: on {RC["lost"]} they lose splits PaSh's own files make ({cmds_phrase(RC["lost_cmd"])}){", on " + str(RC["more"]) + " they split more" if RC["more"] else ""}{", and " + ", ".join(nm(k) for k in RC["unexplained"]) + " shows no difference in splits or recipes and is not explained yet" if RC["unexplained"] else ""}.</p>"""
     facts_rung7 = (f'<dt>The rerun without <code>cat</code></dt><dd>15 December, Michael Greenberg\'s request: the same {NC["scripts_in_report"]}'
                    f' full-size scripts, bash, PaSh\'s own files, and the naive LLM\'s and Caruca\'s files with their own <code>cat</code>'
@@ -387,7 +391,7 @@ than PaSh's own files ({fs["naive-sed2"]["split"]} against {fs["pash-own"]["spli
 change the output.</p>
 <p><b>Where it cost time.</b> Every one of the {cn["slow"]} scripts where it took over 1.10× PaSh's own time splits
 <code>cat</code>; so do {ex["cat_split_not_slower"]} that did not. The worst cases are {nm(ex["worst_id"])} at {ex["worst"]:.1f}× and
-spell at {ex["spell"]:.1f}× (a split <code>cat</code> and an unsplit <code>col</code>).</p>
+spell at {ex["spell"]:.1f}× (an unsplit <code>col</code>: spell stays as slow with <code>cat</code> withheld).</p>
 <p><mark>The annotations answer one question: what may be split, and how the pieces are joined.</mark> They do not say which splits
 are profitable; that is a separate kind of annotation, deferred for now (Michael Greenberg, 15 December). On the question they do
 answer, the naive LLM's files are right throughout, <code>cat</code> included: they matched bash on all {F["naive-sed2"][1]}
@@ -408,7 +412,7 @@ given no guidance on cost, by design. The time it lost is the price of making ev
  statement, two format descriptions and four worked examples, with no guidance on what is worth splitting; PaSh's own files fill
  the commands it has none for. Caruca's: its PaSh files for every command it converts, PaSh's own filling the gaps.</dd>
  <dt>What changed</dt><dd>Not the annotation files. We ran a separate copy of today's PaSh (commit <code>42a8b87</code>) with two
- small fixes; the published code is untouched and the fixes are written up for the PaSh authors, not sent.</dd>
+ small fixes; the published code is untouched; the fixes are prepared as pull requests for the PaSh authors, not yet opened.</dd>
  <dt>The two bugs</dt><dd>Today's parser hands PaSh the file number of a redirection as a pair, <code>('fixed', 1)</code>, while
  PaSh checks for the number 1, so every <code>&gt; file</code> was refused. And options written with their value attached
  (<code>head -n1</code>, <code>awk -v x=1</code>) were read as file names, which left the command without input.</dd>

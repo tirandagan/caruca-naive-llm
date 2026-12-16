@@ -80,12 +80,36 @@ isplit = defaultdict(dict)
 for r in inst:
     if r["id"] in r6:
         isplit[r["id"]][r["set"]] = r.get("split_commands") or []
+import gzip, re
+
+
+def cat_split(sid, s):
+    stem = sid.replace("/", "_")
+    for d in dirs:
+        for f in (d / "answers" / f"{stem}.jsonl", d / "answers" / f"{stem}.jsonl.gz"):
+            if f.exists():
+                op = gzip.open if f.suffix == ".gz" else open
+                for l in op(f, "rt"):
+                    if '"cat"' in l:
+                        r = json.loads(l)
+                        if r.get("set") == s and r.get("command") == "cat" and r.get("allows_split"):
+                            return True
+        g = d / "logs" / f"{stem}__{s}__instrumented.log.gz"
+        if g.exists() and re.search(r"r_wrap bash -c ' cat '", gzip.open(g, "rt", errors="replace").read()):
+            return True
+    return False
+
+
 val = {"missing_timed": sorted(f"{k} {s}" for k in r6 for s in SETS7 if len(by.get(k, {}).get(s, [])) == 0),
        "short_timed": sorted(f"{k} {s} ({len(by[k][s])})" for k in by for s in SETS7 if 0 < len(by[k].get(s, [])) < 3),
        "capped": sorted(f"{k} {s}" for k in by for s in SETS7 if by[k].get(s) and med(by[k][s]) is None),
        "missing_instrumented": sorted(k for k in r6 if not isplit.get(k)),
-       "cat_split_in_nocat": sorted(f"{k} {s}" for k, d in isplit.items() for s in NEW if "cat" in d.get(s, [])
-                                    or any("cat" in (r.get("split_commands") or []) for r in by.get(k, {}).get(s, []))),
+       # cat split = the set's answers let cat split, or PaSh's plan runs cat copies (`r_wrap bash -c ' cat '`). The runner's own
+       # split_commands label also lists cat when PaSh only uses cat to JOIN consecutive chunks (checked 2026-12-15 on all 20 such
+       # plans: 0 copies, 0 answers allowing a split), so that label is reported separately and is not a failure.
+       "cat_split_in_nocat": sorted(f"{k} {s}" for k in r6 for s in NEW if cat_split(k, s)),
+       "cat_label_only_join": sorted(f"{k} {s}" for k in r6 for s in NEW if not cat_split(k, s) and (
+           "cat" in isplit.get(k, {}).get(s, []) or any("cat" in (r.get("split_commands") or []) for r in by.get(k, {}).get(s, [])))),
        "split_commands": {k: d for k, d in sorted(isplit.items())}}
 drift = [per[k]["pash-own"] / per[k]["r6_pash-own"] for k in per if per[k]["pash-own"] and per[k]["r6_pash-own"]]
 bdrift = [per[k]["bash"] / per[k]["r6_bash"] for k in per if per[k]["bash"] and per[k]["r6_bash"]]
@@ -127,6 +151,8 @@ L += ["", "## Checks", "",
       f"- Timed rows missing (script and set): {len(v['missing_timed'])}; fewer than 3 repeats: {len(v['short_timed'])}; "
       f"over the one-hour cap: {len(v['capped'])}; scripts without an instrumented pass: {len(v['missing_instrumented'])}.",
       f"- `cat` split under a no-cat set: {len(v['cat_split_in_nocat'])}{' (' + ', '.join(v['cat_split_in_nocat']) + ')' if v['cat_split_in_nocat'] else ''}.",
+      f"- The runner's split label lists `cat` on {len(v['cat_label_only_join'])} more script-and-set pairs where PaSh only uses `cat` "
+      "to join consecutive chunks (no `cat` copies in the plan, no answer allowing a split).",
       "- Same node class, two runs: PaSh's own time, rung 7 ÷ rung 6, geometric mean "
       + (f"{v['own_rung7_over_rung6']['geomean']:.3f} ({v['own_rung7_over_rung6']['min']:.2f} to {v['own_rung7_over_rung6']['max']:.2f}, "
          f"{v['own_rung7_over_rung6']['n']} scripts); bash {v['bash_rung7_over_rung6']['geomean']:.3f} "

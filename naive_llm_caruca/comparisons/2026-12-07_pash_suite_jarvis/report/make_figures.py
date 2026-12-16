@@ -547,8 +547,9 @@ def chart_nocat(nc):
     fig.canvas.draw()
     if "naive-sed2-nocat" in gms:
         sketch_ring(ax, gms["naive-sed2-nocat"], 2, 30, 15, seed=31)
-        pen_note(ax, 2.6, 2.05, "cat withheld:\nlevel with PaSh's own" if gms["naive-sed2-nocat"] < 1.1 else "cat withheld",
-                 va="center", size=7.8)
+        sketch_arrow(ax, (0.62, 2.5), (gms["naive-sed2-nocat"] * 0.88, 2.15), seed=9, bend=0.25)
+        pen_note(ax, 0.3, 2.55, "cat withheld:\nlevel with PaSh's own" if gms["naive-sed2-nocat"] < 1.1
+                 else f"cat withheld: {gms['naive-sed2-nocat']:.2f}×", va="center", size=7.8)
     finish(fig, "nocat.svg")
 
 

@@ -1,0 +1,24 @@
+locale: LC_ALL=C LANG=C
+nproc=64
+Cpus_allowed_list:	0-63
+Model name:                      Intel(R) Xeon(R) Platinum 8358 CPU @ 2.60GHz
+Thread(s) per core:              1
+Socket(s):                       2
+               total        used        free      shared  buff/cache   available
+Mem:            1007          31         596           0         385         976
+/dev/sda3      xfs     20G  3.2G   17G  16% /tmp
+tmpfs          tmpfs  806G   26M  806G   1% /dev/shm
+mmfs1          gpfs   1.2P  558T  606T  48% /mmfs1
+ 11:01:06 up 189 days, 22:19,  0 users,  load average: 0.01, 0.04, 5.97
+JOBID USER CPUS STATE
+1347162 tdagan 64 RUNNING
+Python 3.12.16
+42a8b87c84555c11708a1d90c509b518f20f997c
+pash-fixed = 42a8b87 + rung2c/pash_fixed.diff
+/mmfs1/home/tdagan/pash-fixed/src/pash/__init__.py /home/tdagan/pash-fixed/python_pkgs/lib/python3.12/site-packages/pash_annotations/__init__.py
+caruca-pash-all
+caruca-pash-all-nocat
+naive-sed2
+naive-sed2-nocat
+pash-own
+pash-own-copy

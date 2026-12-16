@@ -21,14 +21,17 @@ complete = NC["scripts_with_rows"] == NC["scripts_in_report"] and not NC["valida
 rn = RG["naive-sed2-nocat"]["scripts"]
 cons = Counter(c for r in rn.values() for c in r["no_round_robin_where_own_offers_it"])
 rc = RG["caruca-pash-all-nocat"]["scripts"]
+n_cons = sum(1 for r in rn.values() if r["no_round_robin_where_own_offers_it"] and not r["split_only_own"])
 lost_sort = sum(1 for r in rc.values() if "sort" in r["split_only_own"])
 wrong = c7["wrong_output"]
+OLD = set(json.loads((HERE.parent / 'report/numbers.json').read_text())['full']['sets']['caruca-pash-all']['wrong_ids'])
+same_wrong = ', the same scripts as before' if set(wrong) == OLD else ''
 
 text = f"""Hi Michael,
 
-I reran the full-size comparison without the cat annotation, for both the naive LLM and Caruca (PaSh's own cat file, which never splits cat, fills in). Same machine and setup as before, {n7['n']} scripts, three runs each. Without cat, the naive LLM's annotations go from {n6['vs_own_geomean']:.2f}x PaSh's own time to {n7['vs_own_geomean']:.2f}x, and are faster than bash on {n7['faster_than_bash']} of {n7['n']} scripts (PaSh's own: {own['faster_than_bash']}). Caruca's go from {c6['vs_own_geomean']:.2f}x to {c7['vs_own_geomean']:.2f}x. The naive LLM's output still matched bash on every script; Caruca's was wrong on {len(wrong)}.
+I reran the full-size comparison without the cat annotation, for both the naive LLM and Caruca (PaSh's own cat file, which never splits cat, fills in). Same machine and setup as before, {n7['n']} scripts, three runs each. Without cat, the naive LLM's annotations go from {n6['vs_own_geomean']:.2f}x PaSh's own time to {n7['vs_own_geomean']:.2f}x, and are faster than bash on {n7['faster_than_bash']} of {n7['n']} scripts (PaSh's own: {own['faster_than_bash']}). Caruca's go from {c6['vs_own_geomean']:.2f}x to {c7['vs_own_geomean']:.2f}x. The naive LLM's output still matched bash on every script; Caruca's was wrong on {len(wrong)}{same_wrong}.
 
-The rest of the naive LLM's gap ({len(rn)} scripts) is the same kind of thing as cat. Its tr annotation only allows consecutive chunks, where PaSh's own also allows round robin, so PaSh adds a second split stage between commands. That is your point exactly: the annotation is correct, it just doesn't know what is profitable. Caruca's remaining gap is mostly lost splits (sort on {lost_sort} scripts).
+What is left of the naive LLM's gap is the same kind of thing as cat. On {n_cons} of the {len(rn)} scripts still slower, its tr (or uniq) annotation only allows consecutive chunks, where PaSh's own also allows round robin, so PaSh adds a second split stage between commands. That is your point exactly: the annotation is correct, it just doesn't know what is profitable. The other one is spell, where it refuses to split col. Caruca's remaining gap is mostly lost splits (sort on {lost_sort} scripts).
 
 On the PRs: I have the redirect fix ready, and it also fixes input redirection (< file). While writing tests I found why CI never caught it. Since PaSh moved into src/pash, the compiler tests read input files that no longer exist, the download fetches a "301 Moved" HTML page instead of the text, and the harness ignores PaSh's exit code. So a fallback to bash always passes. And no test checks speedup. I fixed the tests, which pass on main, and the new redirect tests fail without the fix and pass with it. I also wrote a small speedup check (2x on 4 cores, fails when PaSh doesn't parallelize). I'd like to open them in this order: tests, redirect fix, attached-value fix, speedup check. OK?
 

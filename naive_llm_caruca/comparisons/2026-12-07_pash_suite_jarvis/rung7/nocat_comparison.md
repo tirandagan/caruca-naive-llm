@@ -1,28 +1,29 @@
 # Rung 7: the full-size comparison with the `cat` files withheld (task 026)
 
-Sources: rung7/2026-12-15_110106_1347162_r7-one-p, rung7/2026-12-15_110109_1347164_r7-unix-p, rung7/2026-12-15_110109_1347166_r7-cwa-p, rung7/2026-12-15_111744_1347168_r7-inst-ou, rung7/2026-12-15_131333_1347170_r7-inst-cwa. Scripts: the 53 the 13 December report counted; 44 have rung 7 rows so far. Each set's ratios are taken within its own run.
+Sources: rung7/merged. Scripts: the 53 the 13 December report counted; 53 have rung 7 rows so far. Each set's ratios are taken within its own run.
 
 | Set | Scripts | Time vs PaSh's own (geometric mean) | Slower than PaSh's own (>1.10x) | Faster than PaSh's own | Speed vs bash (geometric mean) | Faster than bash (>1.05x) |
 |---|---|---|---|---|---|---|
-| PaSh's own files | 44 | 1.00 | 0 | 0 | 1.26x | 26 |
+| PaSh's own files | 53 | 1.00 | 0 | 0 | 1.51x | 33 |
 | Naive LLM (rung 6, with cat) | 53 | 1.96 | 44 | 2 | 0.75x | 20 |
-| Naive LLM, cat withheld | 44 | 1.25 | 17 | 4 | 1.01x | 22 |
+| Naive LLM, cat withheld | 53 | 1.26 | 20 | 4 | 1.20x | 29 |
 | Caruca (rung 6, with cat) | 53 | 2.19 | 39 | 3 | 0.68x | 8 |
-| Caruca, cat withheld | 44 | 1.35 | 17 | 6 | 0.93x | 19 |
+| Caruca, cat withheld | 53 | 1.57 | 24 | 6 | 0.96x | 21 |
 
-Naive LLM, cat withheld: slower than PaSh's own on 17; split PaSh's own files make and this set does not: (none: same splits) 17.
+Naive LLM, cat withheld: slower than PaSh's own on 20; split PaSh's own files make and this set does not: (none: same splits) 19; col 1.
 
 Naive LLM, cat withheld: output differs from bash on 0 script(s).
 
-Caruca, cat withheld: slower than PaSh's own on 17; split PaSh's own files make and this set does not: (none: same splits) 3; cut 11; grep 3; sed 5; sort 14; tr 4.
+Caruca, cat withheld: slower than PaSh's own on 24; split PaSh's own files make and this set does not: (none: same splits) 3; cut 11; grep 5; sed 5; sort 21; tr 7.
 
-Caruca, cat withheld: output differs from bash on 8 script(s): unixfun/23, unixfun/26, unixfun/28, unixfun/29, unixfun/30, unixfun/31, unixfun/32, unixfun/33.
+Caruca, cat withheld: output differs from bash on 9 script(s): oneliners/spell, unixfun/23, unixfun/26, unixfun/28, unixfun/29, unixfun/30, unixfun/31, unixfun/32, unixfun/33.
 
 ## Checks
 
-- Timed rows missing (script and set): 36; fewer than 3 repeats: 4; over the one-hour cap: 0; scripts without an instrumented pass: 0.
-- `cat` split under a no-cat set: 18 (unixfun/10 naive-sed2-nocat, unixfun/11 naive-sed2-nocat, unixfun/12 naive-sed2-nocat, unixfun/18 naive-sed2-nocat, unixfun/21 naive-sed2-nocat, unixfun/23 naive-sed2-nocat, unixfun/24 naive-sed2-nocat, unixfun/25 naive-sed2-nocat, unixfun/26 naive-sed2-nocat, unixfun/28 naive-sed2-nocat, unixfun/29 naive-sed2-nocat, unixfun/30 naive-sed2-nocat, unixfun/31 naive-sed2-nocat, unixfun/34 naive-sed2-nocat, unixfun/6 naive-sed2-nocat, unixfun/7 naive-sed2-nocat, unixfun/8 naive-sed2-nocat, unixfun/9 naive-sed2-nocat).
-- Same node class, two runs: PaSh's own time, rung 7 ÷ rung 6, geometric mean 0.988 (0.57 to 1.08, 44 scripts); bash 1.013 (0.80 to 1.44).
+- Timed rows missing (script and set): 0; fewer than 3 repeats: 0; over the one-hour cap: 0; scripts without an instrumented pass: 0.
+- `cat` split under a no-cat set: 0.
+- The runner's split label lists `cat` on 20 more script-and-set pairs where PaSh only uses `cat` to join consecutive chunks (no `cat` copies in the plan, no answer allowing a split).
+- Same node class, two runs: PaSh's own time, rung 7 ÷ rung 6, geometric mean 0.991 (0.57 to 1.08, 53 scripts); bash 1.012 (0.80 to 1.44).
 
 ## Per script (seconds, median of the repeats)
 
@@ -35,16 +36,16 @@ Caruca, cat withheld: output differs from bash on 8 script(s): unixfun/23, unixf
 | covid/3 | 40.6 | 13.0 | 12.9 | 0.99 | 1.85 | 40.9 | 3.14 | 3.16 |
 | covid/4 | 32.9 | 6.7 | 11.4 | 1.69 | 3.37 | 33.1 | 4.92 | 4.96 |
 | covid/5 | 32.0 | 32.4 | 24.7 | 0.76 | 0.76 | 32.3 | 1.00 | 1.00 |
-| oneliners/bi-grams | – | – | – | – | 0.99 | – | – | 0.99 |
-| oneliners/comm | – | – | – | – | 1.01 | – | – | 1.01 |
-| oneliners/nfa-regex | 1999.4 | 127.8 | 127.8 | 1.00 | 1.00 | 127.8 | 1.00 | 1.00 |
-| oneliners/set-diff | – | – | – | – | 1.77 | – | – | 4.24 |
-| oneliners/sort | – | – | – | – | 1.71 | – | – | 3.06 |
-| oneliners/sort-sort | – | – | – | – | 1.35 | – | – | 2.50 |
-| oneliners/spell | – | – | – | – | 7.40 | – | – | 5.14 |
-| oneliners/top-n | – | – | – | – | 1.40 | – | – | 7.36 |
-| oneliners/uniq-ips | – | – | – | – | 1.34 | – | – | 4.63 |
-| oneliners/wf | – | – | – | – | 1.38 | – | – | 7.30 |
+| oneliners/bi-grams | 236.9 | 237.6 | 239.1 | 1.01 | 0.99 | 238.0 | 1.00 | 0.99 |
+| oneliners/comm | 5.9 | 6.2 | 6.2 | 1.01 | 1.01 | 6.2 | 1.00 | 1.01 |
+| oneliners/nfa-regex | 1999.4 | 127.7 | 127.8 | 1.00 | 1.00 | 127.8 | 1.00 | 1.00 |
+| oneliners/set-diff | 51.3 | 8.3 | 8.4 | 1.01 | 1.77 | 35.0 | 4.21 | 4.24 |
+| oneliners/sort | 27.2 | 9.3 | 9.4 | 1.01 | 1.71 | 27.3 | 2.93 | 3.06 |
+| oneliners/sort-sort | 42.1 | 16.7 | 16.8 | 1.01 | 1.35 | 42.4 | 2.54 | 2.50 |
+| oneliners/spell | 293.6 | 32.5 | 240.8 | 7.42 | 7.40 | 167.2 | 5.15 | 5.14 |
+| oneliners/top-n | 189.0 | 25.5 | 28.4 | 1.11 | 1.40 | 189.6 | 7.43 | 7.36 |
+| oneliners/uniq-ips | 20.1 | 4.4 | 4.4 | 1.00 | 1.34 | 20.4 | 4.61 | 4.63 |
+| oneliners/wf | 189.1 | 25.8 | 28.4 | 1.10 | 1.38 | 189.7 | 7.36 | 7.30 |
 | unixfun/1 | 9.1 | 3.6 | 3.7 | 1.01 | 2.74 | 3.7 | 1.02 | 2.74 |
 | unixfun/10 | 11.1 | 6.4 | 8.1 | 1.26 | 1.40 | 11.5 | 1.80 | 1.02 |
 | unixfun/11 | 13.2 | 12.0 | 8.5 | 0.70 | 1.39 | 13.6 | 1.13 | 1.16 |

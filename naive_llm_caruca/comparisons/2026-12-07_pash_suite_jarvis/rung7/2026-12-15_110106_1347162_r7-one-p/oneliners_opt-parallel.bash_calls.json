@@ -1,0 +1,19 @@
+[
+[
+"find",
+"/mmfs1/home/tdagan/t025/shadow_r7-one-p/oneliners/inputs/chessdata",
+"-type",
+"f",
+"-name",
+"*.pgn",
+"-print0"
+],
+[
+"xargs",
+"-0",
+"-n4",
+"-P4",
+"mawk",
+"/Result/ { split($0, a, \"-\"); res = substr(a[1], length(a[1]), 1); if (res == 1) white++; if (res == 0) black++; if (res == 2) draw++ } END { print white+black+draw, white, black, draw }"
+]
+]
